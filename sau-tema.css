@@ -120,12 +120,44 @@ html.demo-pecuario #publicNavbar .btn-gold-action,
 html.demo-pecuario .main-app-navbar .btn-gold-action {
   background: var(--sy-grad-cafe) !important; border: 1px solid rgba(48, 34, 23, 0.8) !important; color: #fff !important;
 }
-/* El logotipo tiene letras negras: sobre la barra oscura va en una placa cerámica */
-html.demo-pecuario #publicNavbar .app-brand-logo {
-  background: linear-gradient(180deg, #E8DBC7 0%, #CEBDA3 100%) !important; border-radius: 12px !important; padding: 4px 12px !important;
-  border: 1px solid rgba(144, 113, 81, 0.6) !important; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+/* ---------------------------------------------------------------- Barra pública: marca a la izquierda, menú y acceso a la derecha */
+html.demo-pecuario #publicNavbar {
+  display: flex !important; align-items: center !important; justify-content: flex-start !important; flex-wrap: nowrap !important;
+  gap: 14px !important; min-height: 72px !important; padding: 10px 32px !important;
 }
-html.demo-pecuario #publicNavbar .app-brand-logo img { filter: none !important; }
+html.demo-pecuario #publicNavbar .navbar-brand-row { display: contents !important; }
+html.demo-pecuario #publicNavbar .app-brand-logo { order: 1; }
+html.demo-pecuario #publicNavbar .demo-entorno-badge { order: 2; margin-left: 0; }
+html.demo-pecuario #publicNavbar .nav-app-scroll-wrap { order: 3; margin-left: auto !important; padding: 0 !important; flex: 0 0 auto !important; width: auto !important; justify-content: flex-end !important; }
+html.demo-pecuario #publicNavbar .nav-app-actions { order: 4; }
+/* Logotipo (letras negras) en una placa cerámica fina, a la altura de los botones */
+html.demo-pecuario #publicNavbar .app-brand-logo {
+  background: linear-gradient(180deg, #EFE5D6 0%, #D9CBB5 100%) !important; border-radius: 16px !important; padding: 3px 14px !important;
+  border: 1px solid rgba(144, 113, 81, 0.45) !important; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important; height: 56px;
+}
+html.demo-pecuario #publicNavbar .app-brand-logo:hover { transform: none !important; filter: brightness(1.03); }
+html.demo-pecuario #publicNavbar .app-brand-logo img { filter: none !important; height: 50px !important; width: auto !important; max-width: none !important; }
+/* Botones con la misma altura y forma */
+html.demo-pecuario #publicNavbar .nav-app-btn,
+html.demo-pecuario #publicNavbar .nav-app-actions .btn-gold-action {
+  height: 40px !important; padding: 0 18px !important; border-radius: 999px !important; font-size: 0.86rem !important; font-weight: 600 !important;
+  display: inline-flex !important; align-items: center !important; gap: 8px !important; box-shadow: none !important;
+}
+html.demo-pecuario #publicNavbar .nav-app-btn:hover { border-color: rgba(206, 189, 163, 0.6) !important; color: #fff !important; }
+html.demo-pecuario #publicNavbar .nav-app-actions .btn-gold-action { font-weight: 700 !important; }
+html.demo-pecuario #publicNavbar .nav-app-actions .btn-gold-action:hover { transform: none !important; filter: brightness(1.08); }
+html.demo-pecuario #publicNavbar .demo-entorno-badge { height: 28px; font-size: 0.7rem; padding: 0 12px; opacity: 0.9; }
+@media (max-width: 760px) {
+  html.demo-pecuario #publicNavbar { flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; padding: 10px 14px !important; row-gap: 10px !important; }
+  html.demo-pecuario #publicNavbar .app-brand-logo { margin: 0 !important; }
+  html.demo-pecuario #publicNavbar .nav-app-actions .btn-gold-action { height: 38px !important; padding: 0 14px !important; font-size: 0.8rem !important; }
+  html.demo-pecuario #publicNavbar .nav-app-links-list { justify-content: center !important; width: 100% !important; }
+  html.demo-pecuario #publicNavbar .demo-entorno-badge { display: none; }
+  html.demo-pecuario #publicNavbar .nav-app-actions { order: 2; margin-left: auto; }
+  html.demo-pecuario #publicNavbar .nav-app-scroll-wrap { order: 3; margin-left: 0 !important; width: 100%; }
+  html.demo-pecuario #publicNavbar .app-brand-logo { height: 40px; padding: 3px 12px !important; }
+  html.demo-pecuario #publicNavbar .app-brand-logo img { height: 30px !important; }
+}
 html.demo-pecuario .demo-entorno-badge { border-color: rgba(200, 152, 68, 0.6); color: var(--sy-dorado); background: rgba(0, 0, 0, 0.4); }
 
 /* ---------------------------------------------------------------- Encabezados con fotografía (mismo estilo del centro de control) */
