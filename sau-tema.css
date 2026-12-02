@@ -243,6 +243,24 @@ html.demo-pecuario #view-public-iot .market-hero-banner > div {
   background: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
   border: 0 !important; box-shadow: none !important;
 }
+/* Tarjetas con foto (caso práctico): velo café, sin tinte verde ni vidrio esmerilado */
+html.demo-pecuario .photo-atmosphere-card::before,
+html.demo-pecuario .photo-atmosphere-card:hover::before {
+  background: linear-gradient(180deg, rgba(14, 10, 7, 0.45) 0%, rgba(24, 17, 11, 0.86) 50%, rgba(12, 9, 6, 0.96) 100%) !important;
+}
+html.demo-pecuario .photo-atmosphere-card { border: 1px solid var(--sy-borde) !important; }
+html.demo-pecuario .photo-atmosphere-card:hover { border-color: rgba(200, 152, 68, 0.6) !important; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7) !important; }
+html.demo-pecuario .photo-atmosphere-card .badge-status {
+  background: rgba(206, 189, 163, 0.10) !important; border: 1px solid rgba(206, 189, 163, 0.55) !important;
+  color: var(--sy-ceramica-clara) !important; box-shadow: none !important;
+}
+html.demo-pecuario .photo-atmosphere-card .badge-status i { color: var(--sy-dorado) !important; }
+html.demo-pecuario .photo-atmosphere-card > div[style*="backdrop-filter"] {
+  background: rgba(30, 22, 15, 0.88) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(144, 113, 81, 0.55) !important; border-left: 3px solid var(--sy-dorado) !important; color: var(--sy-ceramica-clara) !important;
+}
+html.demo-pecuario .photo-atmosphere-card > div[style*="backdrop-filter"] strong { color: #fff !important; }
+
 /* Tarjeta "Nuestro propósito": lista en cerámica con marcas verdes */
 html.demo-pecuario .info-banner-card > div[style*="#E8F5E9"] {
   background: #F2EADF !important; border: 1px solid rgba(144, 113, 81, 0.45) !important;
