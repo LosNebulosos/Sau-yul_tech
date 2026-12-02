@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="demo-unan.css?v=20261202_tema2">
   <link rel="stylesheet" href="demo-panel.css?v=20261202_tema7">
   <!-- Tema visual corporativo: tokens, menú lateral, fondos y estados -->
-  <link rel="stylesheet" href="sau-tema.css?v=20261202_tema11">
+  <link rel="stylesheet" href="sau-tema.css?v=20261202_tema12">
   <!-- html2pdf para exportación de Cartas Oficiales -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
@@ -1247,8 +1247,8 @@
         <div>
           <div class="footer-col-title">Soporte</div>
           <ul class="footer-links-list">
-            <li class="footer-link-item"><button type="button" onclick="legalController.open('purchases')"><i class="fa-solid fa-circle-question"></i> Centro Ayuda</button></li>
-            <li class="footer-link-item"><button type="button" onclick="legalController.open('refunds')"><i class="fa-solid fa-comments"></i> Preguntas FAQ</button></li>
+            <li class="footer-link-item"><button type="button" onclick="legalController.open('help')"><i class="fa-solid fa-circle-question"></i> Centro de Ayuda</button></li>
+            <li class="footer-link-item"><button type="button" onclick="legalController.open('faq')"><i class="fa-solid fa-comments"></i> Preguntas frecuentes</button></li>
           </ul>
         </div>
         <div>
@@ -1257,7 +1257,7 @@
             <li class="footer-link-item"><button type="button" onclick="legalController.open('terms')"><i class="fa-solid fa-scale-balanced"></i> Términos</button></li>
             <li class="footer-link-item"><button type="button" onclick="legalController.open('privacy')"><i class="fa-solid fa-user-shield"></i> Privacidad</button></li>
             <li class="footer-link-item"><button type="button" onclick="legalController.open('cookies')"><i class="fa-solid fa-cookie-bite"></i> Cookies</button></li>
-            <li class="footer-link-item"><button type="button" onclick="legalController.open('copyright')"><i class="fa-solid fa-copyright"></i> Derechos Autor</button></li>
+            <li class="footer-link-item"><button type="button" onclick="legalController.open('copyright')"><i class="fa-solid fa-copyright"></i> Derechos de autor</button></li>
           </ul>
         </div>
       </div>
@@ -1274,10 +1274,6 @@
           <button type="button" class="footer-legal-btn" onclick="legalController.open('privacy')">Privacidad</button>
           <span class="footer-legal-sep">·</span>
           <button type="button" class="footer-legal-btn" onclick="legalController.open('cookies')">Cookies</button>
-          <span class="footer-legal-sep">·</span>
-          <button type="button" class="footer-legal-btn" onclick="legalController.open('purchases')">Compras</button>
-          <span class="footer-legal-sep">·</span>
-          <button type="button" class="footer-legal-btn" onclick="legalController.open('refunds')">Reembolsos</button>
           <span class="footer-legal-sep">·</span>
           <button type="button" class="footer-legal-btn" onclick="legalController.open('copyright')">Derechos de autor</button>
         </div>
@@ -1408,7 +1404,7 @@
           <button type="button" id="sideBtn-notifications" class="sidebar-nav-btn" onclick="appRouter.navigate('app-notifications')">
             <i class="fa-solid fa-bell"></i> <span class="sidebar-text">Notificaciones</span> <span id="sidebarNotifsBadge" class="action-count-badge sidebar-badge" style="margin-left:auto;">2</span>
           </button>
-          <button type="button" class="sidebar-nav-btn" onclick="legalController.open('purchases')">
+          <button type="button" class="sidebar-nav-btn" onclick="legalController.open('help')">
             <i class="fa-solid fa-circle-question"></i> <span class="sidebar-text">Centro de Ayuda</span>
           </button>
         </nav>
@@ -3759,30 +3755,61 @@
   <!-- Modal Documentos Legales -->
   <div id="modal-legal-document" class="app-modal-overlay hidden">
     <div class="app-modal-box legal-modal-container">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <i class="fa-solid fa-scale-balanced" style="color:var(--dorado); font-size:1.4rem;"></i>
-          <h2 id="modalLegalMainTitle" style="font-size:1.3rem;">Marco Legal & Políticas</h2>
+      <div class="legal-cabecera">
+        <img src="img/logo-claro.png?v=20261202" alt="Sau Yul Tech" class="legal-cabecera-logo">
+        <div class="legal-cabecera-texto">
+          <h2 id="modalLegalMainTitle">Información legal y soporte</h2>
+          <span>Última actualización: diciembre de 2026</span>
         </div>
-        <button type="button" class="ghost-action" onclick="legalController.close()"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="legal-cerrar" onclick="legalController.close()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="legal-tabs-header">
-        <button type="button" id="legalTabBtn-terms" class="legal-tab-btn active" onclick="legalController.switchTab('terms')">Términos</button>
-        <button type="button" id="legalTabBtn-privacy" class="legal-tab-btn" onclick="legalController.switchTab('privacy')">Privacidad</button>
-        <button type="button" id="legalTabBtn-cookies" class="legal-tab-btn" onclick="legalController.switchTab('cookies')">Cookies</button>
-        <button type="button" id="legalTabBtn-purchases" class="legal-tab-btn" onclick="legalController.switchTab('purchases')">Compras</button>
-        <button type="button" id="legalTabBtn-refunds" class="legal-tab-btn" onclick="legalController.switchTab('refunds')">Reembolsos</button>
-        <button type="button" id="legalTabBtn-copyright" class="legal-tab-btn" onclick="legalController.switchTab('copyright')">Derechos Autor</button>
+        <button type="button" id="legalTabBtn-terms" class="legal-tab-btn active" onclick="legalController.switchTab('terms')"><i class="fa-solid fa-scale-balanced"></i> Términos</button>
+        <button type="button" id="legalTabBtn-privacy" class="legal-tab-btn" onclick="legalController.switchTab('privacy')"><i class="fa-solid fa-user-shield"></i> Privacidad</button>
+        <button type="button" id="legalTabBtn-cookies" class="legal-tab-btn" onclick="legalController.switchTab('cookies')"><i class="fa-solid fa-cookie-bite"></i> Cookies</button>
+        <button type="button" id="legalTabBtn-copyright" class="legal-tab-btn" onclick="legalController.switchTab('copyright')"><i class="fa-solid fa-copyright"></i> Derechos de autor</button>
+        <button type="button" id="legalTabBtn-help" class="legal-tab-btn" onclick="legalController.switchTab('help')"><i class="fa-solid fa-circle-question"></i> Ayuda</button>
+        <button type="button" id="legalTabBtn-faq" class="legal-tab-btn" onclick="legalController.switchTab('faq')"><i class="fa-solid fa-comments"></i> Preguntas frecuentes</button>
       </div>
       <div class="legal-content-scrollbox">
         <div id="legalPanel-terms" class="legal-content-panel active">
-          <div class="legal-section-block"><h4>1. Ámbito de la Plataforma</h4><p>Sau Yul Tech opera como una plataforma integral de tecnología agropecuaria y marketplace directo.</p></div>
+          <div class="legal-section-block"><h4><span>01</span> Objeto de la plataforma</h4><p>Sau Yul Tech es una plataforma de monitoreo pecuario que reúne el registro del hato, la lectura de collares inteligentes, las alertas de salud y ubicación y la trazabilidad sanitaria y reproductiva de cada animal.</p></div>
+          <div class="legal-section-block"><h4><span>02</span> Uso de la cuenta</h4><p>Cada persona usuaria es responsable de la confidencialidad de su contraseña y de que la información que registra sobre su finca y sus animales sea veraz.</p></div>
+          <div class="legal-section-block"><h4><span>03</span> Alcance de las alertas</h4><p>Las alertas son indicadores de apoyo calculados a partir de las lecturas de los sensores. No constituyen un diagnóstico y no sustituyen la valoración de un médico veterinario.</p></div>
+          <div class="legal-section-block"><h4><span>04</span> Entorno de demostración</h4><p>Esta versión funciona como entorno de demostración: los datos del panel pecuario se generan para presentar el funcionamiento de la plataforma.</p></div>
+          <div class="legal-section-block"><h4><span>05</span> Cambios en estos términos</h4><p>Estos términos pueden actualizarse a medida que la plataforma evoluciona. La fecha de la última actualización aparece al inicio de esta ventana.</p></div>
         </div>
-        <div id="legalPanel-privacy" class="legal-content-panel"><div class="legal-section-block"><h4>1. Privacidad de Datos</h4><p>Protección y resguardo de datos según normativas vigentes.</p></div></div>
-        <div id="legalPanel-cookies" class="legal-content-panel"><div class="legal-section-block"><h4>1. Política de Cookies</h4><p>Almacenamiento local para persistencia de sesión y preferencias.</p></div></div>
-        <div id="legalPanel-purchases" class="legal-content-panel"><div class="legal-section-block"><h4>1. Política de Compras</h4><p>Compras transparentes y directas de productores.</p></div></div>
-        <div id="legalPanel-refunds" class="legal-content-panel"><div class="legal-section-block"><h4>1. Devoluciones</h4><p>Revisión dentro de las primeras 24 horas tras la entrega.</p></div></div>
-        <div id="legalPanel-copyright" class="legal-content-panel"><div class="legal-section-block"><h4>1. Derechos de Autor</h4><p>© 2026 Sau Yul Tech. Todos los derechos reservados.</p></div></div>
+        <div id="legalPanel-privacy" class="legal-content-panel">
+          <div class="legal-section-block"><h4><span>01</span> Datos que se registran</h4><p>Datos de la cuenta (nombre, correo y tipo de perfil), datos del hato y de la finca, y las lecturas que envían los collares: temperatura superficial, actividad, ubicación, batería y señal.</p></div>
+          <div class="legal-section-block"><h4><span>02</span> Dónde se guardan</h4><p>En una base de datos con control de acceso por usuario, de modo que cada cuenta solo ve la información de su propio hato, y en el almacenamiento del navegador para poder trabajar sin conexión.</p></div>
+          <div class="legal-section-block"><h4><span>03</span> Para qué se usan</h4><p>Únicamente para prestar el servicio: mostrar el estado del hato, generar alertas y llevar el historial de cada animal. Los datos no se venden ni se ceden a terceros.</p></div>
+          <div class="legal-section-block"><h4><span>04</span> Tus derechos</h4><p>Puedes pedir el acceso, la corrección o la eliminación de tus datos al equipo de Sau Yul Tech. También puedes editar tu información desde Mi Perfil.</p></div>
+        </div>
+        <div id="legalPanel-cookies" class="legal-content-panel">
+          <div class="legal-section-block"><h4><span>01</span> Sin cookies publicitarias</h4><p>La plataforma no utiliza cookies de publicidad ni de seguimiento.</p></div>
+          <div class="legal-section-block"><h4><span>02</span> Almacenamiento local</h4><p>El navegador guarda tu sesión, tus preferencias y una copia de los datos del panel para que la aplicación cargue rápido y funcione sin conexión a internet.</p></div>
+          <div class="legal-section-block"><h4><span>03</span> Cómo borrarlo</h4><p>Al cerrar sesión se elimina la sesión guardada. El resto de la información local puede borrarse desde la configuración de privacidad de tu navegador.</p></div>
+        </div>
+        <div id="legalPanel-copyright" class="legal-content-panel">
+          <div class="legal-section-block legal-destacado"><h4><i class="fa-solid fa-copyright"></i> 2026 Sau Yul Tech</h4><p>Todos los derechos reservados. Desarrollado por el equipo Los Nebulosos.</p></div>
+          <div class="legal-section-block"><h4><span>01</span> Marca e identidad visual</h4><p>El nombre Sau Yul Tech, su logotipo, el lema «Tecnología que conecta, ganado que progresa» y la identidad visual de la plataforma no pueden reproducirse ni utilizarse sin autorización.</p></div>
+          <div class="legal-section-block"><h4><span>02</span> Software y contenidos</h4><p>El código de la aplicación, el diseño de la interfaz, los textos y el firmware de los collares son obra del equipo de desarrollo de Sau Yul Tech.</p></div>
+          <div class="legal-section-block"><h4><span>03</span> Recursos de terceros</h4><p>La tipografía Montserrat (Google Fonts), los íconos de Font Awesome, la biblioteca de mapas Leaflet y las imágenes satelitales de Esri se utilizan conforme a sus respectivas licencias.</p></div>
+          <div class="legal-section-block"><h4><span>04</span> Reclamos</h4><p>Si eres titular de algún contenido y consideras que se usa de forma indebida, comunícate con el equipo de Sau Yul Tech para revisarlo.</p></div>
+        </div>
+        <div id="legalPanel-help" class="legal-content-panel">
+          <div class="legal-section-block"><h4><span>01</span> Primeros pasos</h4><p>Crea tu cuenta, confirma tu correo con el enlace que recibirás e inicia sesión. Al entrar verás el panel pecuario con el resumen de tu hato.</p></div>
+          <div class="legal-section-block"><h4><span>02</span> Collares inteligentes</h4><p>En la sección Collares encontrarás el estado de cada collar: última lectura, batería, señal y ubicación del animal en el mapa.</p></div>
+          <div class="legal-section-block"><h4><span>03</span> Alertas</h4><p>Las alertas aparecen en Notificaciones y en la ficha de cada animal. Puedes marcarlas como leídas una vez atendidas.</p></div>
+          <div class="legal-section-block"><h4><span>04</span> Sin conexión</h4><p>La aplicación sigue funcionando sin internet con los últimos datos guardados y se actualiza sola cuando vuelve la conexión.</p></div>
+        </div>
+        <div id="legalPanel-faq" class="legal-content-panel">
+          <details class="legal-faq" open><summary>¿Necesito internet todo el tiempo?</summary><p>No. Después de la primera carga, la aplicación funciona sin conexión y sincroniza los cambios cuando vuelves a tener internet.</p></details>
+          <details class="legal-faq"><summary>¿Las alertas reemplazan al veterinario?</summary><p>No. Son avisos tempranos para que revises al animal a tiempo; el diagnóstico siempre corresponde a un médico veterinario.</p></details>
+          <details class="legal-faq"><summary>¿Qué mide el collar?</summary><p>Temperatura superficial, nivel de actividad y ubicación del animal, además de la batería y la señal del propio collar.</p></details>
+          <details class="legal-faq"><summary>¿Quién puede ver la información de mi hato?</summary><p>Solo tu cuenta. La base de datos aplica permisos por usuario, por lo que nadie más puede consultar tus animales ni tus lecturas.</p></details>
+          <details class="legal-faq"><summary>¿Puedo descargar mis datos?</summary><p>Sí. Desde el panel pecuario puedes exportar el historial en formato CSV o JSON.</p></details>
+        </div>
       </div>
     </div>
   </div>
@@ -4087,6 +4114,7 @@
   <script src="demo-alertas.js?v=20261202_demo2"></script>
   <script src="demo-motor.js?v=20261202_demo2"></script>
   <script src="demo-panel.js?v=20261202_tema7"></script>
+  <script src="sau-animaciones.js?v=20261202_tema16"></script>
 
   <!-- Service Worker PWA -->
   <script>

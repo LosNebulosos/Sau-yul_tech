@@ -268,6 +268,108 @@ html.demo-pecuario .info-banner-card > div[style*="#E8F5E9"] {
 html.demo-pecuario .info-banner-card > div[style*="#E8F5E9"] strong { color: #302217 !important; font-weight: 700 !important; }
 html.demo-pecuario .info-banner-card > div[style*="#E8F5E9"] i { color: #1FA971 !important; }
 
+/* ---------------------------------------------------------------- Franja clara "¿Qué es Sau Yul Tech?" */
+html.demo-pecuario .sy-franja-clara {
+  position: relative; padding: 56px 0 60px; margin: 8px 0 36px;
+  background: #F1E9DD; box-shadow: 0 0 0 100vmax #F1E9DD; clip-path: inset(0 -100vmax);
+}
+html.demo-pecuario .sy-franja-clara::after {
+  content: ''; position: absolute; left: 50%; bottom: 0; width: 100vw; transform: translateX(-50%); height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(144, 113, 81, 0.5), transparent);
+}
+html.demo-pecuario .sy-franja-clara .info-header-center h2,
+html.demo-pecuario .sy-franja-clara .info-header-center h1 { color: #2A1E14 !important; }
+html.demo-pecuario .sy-franja-clara .info-header-center p { color: #5A4532 !important; }
+html.demo-pecuario #publicContainerWrap .sy-franja-clara .info-header-center .badge-status {
+  background: rgba(144, 113, 81, 0.10) !important; border-color: rgba(144, 113, 81, 0.55) !important; color: #6B5038 !important;
+}
+html.demo-pecuario #publicContainerWrap .sy-franja-clara .info-header-center .badge-status i { color: #B5872F !important; }
+html.demo-pecuario .sy-franja-clara .info-banner-card {
+  background: #FFFFFF !important; border: 1px solid rgba(144, 113, 81, 0.28) !important;
+  box-shadow: 0 18px 40px rgba(73, 54, 37, 0.12) !important;
+}
+html.demo-pecuario .sy-franja-clara .info-banner-card > div[style*="#E8F5E9"] { background: #F6F0E7 !important; }
+
+/* ---------------------------------------------------------------- Animaciones al desplazarse */
+html.demo-pecuario .sy-revelar {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--sy-retardo, 0ms), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--sy-retardo, 0ms);
+}
+html.demo-pecuario .sy-revelar.sy-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.demo-pecuario .sy-revelar { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ---------------------------------------------------------------- Ventana de información legal y soporte */
+html.demo-pecuario #modal-legal-document { background: rgba(0, 0, 0, 0.72) !important; backdrop-filter: blur(3px); }
+html.demo-pecuario .legal-modal-container {
+  background: linear-gradient(180deg, #17120D 0%, #0D0A07 100%) !important; border: 1px solid var(--sy-borde) !important;
+  border-radius: 22px !important; padding: 0 !important; overflow: hidden; max-width: 860px !important; width: 94% !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7) !important;
+}
+html.demo-pecuario .legal-cabecera {
+  display: flex; align-items: center; gap: 18px; padding: 22px 26px 18px;
+  background: linear-gradient(180deg, rgba(8, 7, 5, 0.55), rgba(13, 10, 7, 0.96)), url('img/hacienda_panorama_golden.jpg') center 45% / cover;
+  border-bottom: 1px solid var(--sy-borde);
+}
+html.demo-pecuario .legal-cabecera-logo { height: 46px; width: auto; }
+html.demo-pecuario .legal-cabecera-texto { flex: 1; min-width: 0; padding-left: 18px; border-left: 1px solid rgba(206, 189, 163, 0.3); }
+html.demo-pecuario .legal-cabecera-texto h2 { margin: 0; font-size: 1.2rem !important; color: #fff !important; font-weight: 700; }
+html.demo-pecuario .legal-cabecera-texto span { color: var(--sy-ceramica); font-size: 0.78rem; letter-spacing: 0.02em; }
+html.demo-pecuario .legal-cerrar {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(206, 189, 163, 0.4); background: rgba(0, 0, 0, 0.35);
+  color: var(--sy-ceramica-clara); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s;
+}
+html.demo-pecuario .legal-cerrar:hover { background: var(--sy-cafe); border-color: var(--sy-cafe); color: #fff; }
+html.demo-pecuario .legal-tabs-header {
+  display: flex; flex-wrap: nowrap !important; gap: 4px !important; overflow-x: auto; padding: 0 22px !important; margin: 0 !important;
+  border-bottom: 1px solid var(--sy-borde-suave) !important; scrollbar-width: none;
+}
+html.demo-pecuario .legal-tabs-header::-webkit-scrollbar { display: none; }
+html.demo-pecuario .legal-tab-btn {
+  background: transparent !important; border: 0 !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important;
+  color: var(--sy-ceramica) !important; padding: 14px 12px 12px !important; font-weight: 600 !important; font-size: 0.84rem !important;
+  white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; box-shadow: none !important;
+}
+html.demo-pecuario .legal-tab-btn i { color: var(--sy-cafe); font-size: 0.85em; }
+html.demo-pecuario .legal-tab-btn:hover { color: #fff !important; background: transparent !important; }
+html.demo-pecuario .legal-tab-btn.active { color: #fff !important; border-bottom-color: var(--sy-dorado) !important; background: transparent !important; }
+html.demo-pecuario .legal-tab-btn.active i { color: var(--sy-dorado); }
+html.demo-pecuario .legal-content-scrollbox { padding: 20px 26px 26px !important; max-height: 58vh !important; }
+html.demo-pecuario .legal-content-panel { gap: 10px !important; }
+html.demo-pecuario .legal-content-panel.active { animation: sy-legal-entrar 0.35s ease both; }
+@keyframes sy-legal-entrar { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+html.demo-pecuario .legal-section-block {
+  background: rgba(255, 255, 255, 0.025) !important; border: 1px solid var(--sy-borde-suave) !important; border-left: 1px solid var(--sy-borde-suave) !important;
+  border-radius: 14px !important; padding: 16px 18px !important;
+}
+html.demo-pecuario .legal-section-block h4 { display: flex; align-items: center; gap: 10px; color: #fff !important; font-size: 0.95rem; font-weight: 700; margin: 0 0 6px !important; }
+html.demo-pecuario .legal-section-block h4 span { color: var(--sy-dorado); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; }
+html.demo-pecuario .legal-section-block p { color: var(--sy-ceramica) !important; line-height: 1.65; font-size: 0.9rem; margin: 0; }
+html.demo-pecuario .legal-section-block.legal-destacado {
+  background: linear-gradient(135deg, rgba(144, 113, 81, 0.22), rgba(73, 54, 37, 0.12)) !important; border-color: rgba(200, 152, 68, 0.35) !important;
+}
+html.demo-pecuario .legal-section-block.legal-destacado h4 { font-size: 1.05rem; }
+html.demo-pecuario .legal-section-block.legal-destacado h4 i { color: var(--sy-dorado); }
+html.demo-pecuario .legal-faq { border: 1px solid var(--sy-borde-suave); border-radius: 14px; background: rgba(255, 255, 255, 0.025); overflow: hidden; }
+html.demo-pecuario .legal-faq summary {
+  cursor: pointer; list-style: none; padding: 14px 18px; color: #fff; font-weight: 600; font-size: 0.92rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+html.demo-pecuario .legal-faq summary::-webkit-details-marker { display: none; }
+html.demo-pecuario .legal-faq summary::after { content: '+'; color: var(--sy-dorado); font-size: 1.2rem; font-weight: 400; transition: transform 0.2s; }
+html.demo-pecuario .legal-faq[open] summary::after { transform: rotate(45deg); }
+html.demo-pecuario .legal-faq[open] { border-color: rgba(200, 152, 68, 0.35); }
+html.demo-pecuario .legal-faq p { margin: 0; padding: 0 18px 16px; color: var(--sy-ceramica); line-height: 1.65; font-size: 0.9rem; }
+@media (max-width: 600px) {
+  html.demo-pecuario .legal-cabecera { padding: 16px 16px 14px; gap: 12px; }
+  html.demo-pecuario .legal-cabecera-logo { height: 34px; }
+  html.demo-pecuario .legal-cabecera-texto { padding-left: 12px; }
+  html.demo-pecuario .legal-cabecera-texto h2 { font-size: 1rem !important; }
+  html.demo-pecuario .legal-tabs-header { padding: 0 12px !important; }
+  html.demo-pecuario .legal-content-scrollbox { padding: 16px !important; max-height: 62vh !important; }
+}
+
 /* ---------------------------------------------------------------- Pie de página */
 html.demo-pecuario .enterprise-app-footer {
   background: linear-gradient(180deg, #0E0B08 0%, #060504 100%) !important; border-top: 1px solid var(--sy-borde) !important; box-shadow: none !important;
