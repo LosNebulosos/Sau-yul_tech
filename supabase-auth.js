@@ -13,7 +13,8 @@
   const nube = window.nube;
   const A = authManager;
   const logoutOriginal = A.logout.bind(A);
-  const PERFILES_REGISTRO = ['ganadero', 'agricultor', 'comprador', 'veterinario'];
+  // Demo pecuaria: solo perfiles del módulo ganadero (el Eco-Mercado está oculto)
+  const PERFILES_REGISTRO = ['ganadero', 'veterinario'];
 
   const val = id => (document.getElementById(id)?.value || '').trim();
   const sinCliente = () => {

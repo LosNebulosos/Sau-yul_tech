@@ -7,6 +7,8 @@
 .demo-pecuario #sidebarSectionSeller,
 .demo-pecuario #sideBtn-market-ganadero,
 .demo-pecuario #btnFloatingCart,
+.demo-pecuario .marketplace-search-bar,
+.demo-pecuario .cart-action-btn,
 .demo-pecuario .mobile-dock-item[data-view="app-market"],
 .demo-pecuario .mobile-dock-item[data-view="app-agricultor"],
 .demo-pecuario .demo-oculto { display: none !important; }

@@ -333,6 +333,11 @@
       document.querySelectorAll('.footer-col-title').forEach(t => {
         if (/eco-?mercado/i.test(t.textContent) && t.parentElement) t.parentElement.classList.add('demo-oculto');
       });
+      // Portada: tarjetas y puntos de lista propios del comercio agrícola
+      const delMercado = /eco-?mercado|productores agrícolas|post-cosecha|intermediarios|transparencia de precios/i;
+      document.querySelectorAll('.audience-card-item, .problem-list li, .solution-list li').forEach(el => {
+        if (delMercado.test(el.textContent)) el.classList.add('demo-oculto');
+      });
       const tituloGanadero = document.querySelector('#sidebarSectionGanadero .sidebar-menu-title');
       if (tituloGanadero) tituloGanadero.innerHTML = '<i class="fa-solid fa-cow"></i> Ganadería';
     }
