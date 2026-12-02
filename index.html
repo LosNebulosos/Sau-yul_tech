@@ -2748,11 +2748,11 @@
               </div>
               <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
                 <span class="firebase-cloud-badge connected" id="firebaseStatusBadge">
-                  <span class="pulse-dot"></span> <i class="fa-solid fa-cloud-bolt"></i> Firebase Cloud Conectado
+                  <span class="pulse-dot"></span> <i class="fa-solid fa-database"></i> Supabase
                 </span>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
                   <button type="button" class="btn-gold-action" style="padding:8px 16px; font-size:0.84rem; font-weight:800; border-radius:10px;" onclick="firebaseSync.syncAll(true);">
-                    <i class="fa-solid fa-rotate"></i> Sincronizar con Firebase
+                    <i class="fa-solid fa-rotate"></i> Sincronizar con Supabase
                   </button>
                   <button type="button" class="admin-luxury-exit-btn" onclick="authManager.logout()" title="Cerrar Sesión y Volver al Menú Principal">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar Sesión
@@ -2984,11 +2984,11 @@
                 </form>
               </div>
 
-              <!-- Tarjeta 2: Panel de Control Firebase Cloud (Exclusivo Administrador) -->
+              <!-- Tarjeta 2: Panel de Control Supabase (Exclusivo Administrador) -->
               <div style="background:#1F1610; border:2px solid #C89844; border-radius:20px; padding:28px; box-shadow:0 12px 35px rgba(0,0,0,0.45); color:#FAF6F0;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
                   <h2 style="color:#FFFFFF; font-size:1.35rem; font-weight:900; margin:0; display:flex; align-items:center; gap:10px;">
-                    <i class="fa-solid fa-fire" style="color:#FFA000; font-size:1.5rem;"></i> Conexión Firebase Cloud
+                    <i class="fa-solid fa-database" style="color:#3ECF8E; font-size:1.5rem;"></i> Conexión Supabase
                   </h2>
                   <span class="firebase-cloud-badge connected" style="font-size:0.75rem; padding:4px 10px;">
                     <span class="pulse-dot"></span> <i class="fa-solid fa-cloud-bolt"></i> Conectado
@@ -2996,17 +2996,17 @@
                 </div>
                 
                 <p style="color:#CEBDA3; font-size:0.88rem; margin-bottom:18px;">
-                  Infraestructura en la nube activa para el proyecto oficial <strong>ecomercado-clientes</strong>. Este panel y sus controles son 100% invisibles para compradores y productores ordinarios.
+                  Base de datos PostgreSQL en Supabase con seguridad por filas (RLS). Este panel y sus controles son 100% invisibles para compradores y productores ordinarios.
                 </p>
 
                 <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(200,152,68,0.3); border-radius:12px; padding:14px 16px; margin-bottom:20px; font-size:0.85rem; display:flex; flex-direction:column; gap:8px;">
                   <div style="display:flex; justify-content:space-between;">
-                    <span style="color:#CEBDA3; font-weight:600;">Proyecto Cloud:</span>
-                    <strong style="color:#FFFFFF; font-family:monospace;">ecomercado-clientes</strong>
+                    <span style="color:#CEBDA3; font-weight:600;">Proyecto:</span>
+                    <strong style="color:#FFFFFF; font-family:monospace;">Supabase (supabase-config.js)</strong>
                   </div>
                   <div style="display:flex; justify-content:space-between;">
                     <span style="color:#CEBDA3; font-weight:600;">Base de Datos:</span>
-                    <strong style="color:#1FA971;">Cloud Firestore (En Vivo)</strong>
+                    <strong style="color:#1FA971;">Supabase PostgreSQL + Realtime</strong>
                   </div>
                   <div style="display:flex; justify-content:space-between;">
                     <span style="color:#CEBDA3; font-weight:600;">Dominio Autorizado:</span>
@@ -3022,8 +3022,8 @@
                   <button type="button" class="btn-gold-action" style="padding:12px; justify-content:center; font-weight:800; font-size:0.92rem; border-radius:10px;" onclick="firebaseSync.syncAll(true);">
                     <i class="fa-solid fa-rotate"></i> Forzar Sincronización en Tiempo Real
                   </button>
-                  <a href="https://console.firebase.google.com/project/ecomercado-clientes/firestore" target="_blank" class="secondary-btn" style="padding:10px; justify-content:center; font-weight:700; font-size:0.85rem; text-decoration:none; display:flex; align-items:center; gap:8px; border-radius:10px; background:rgba(255,255,255,0.08); color:#FAF6F0; border:1px solid rgba(255,255,255,0.2);">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Consola Firestore en Google Cloud
+                  <a href="https://supabase.com/dashboard/projects" target="_blank" rel="noopener" class="secondary-btn" style="padding:10px; justify-content:center; font-weight:700; font-size:0.85rem; text-decoration:none; display:flex; align-items:center; gap:8px; border-radius:10px; background:rgba(255,255,255,0.08); color:#FAF6F0; border:1px solid rgba(255,255,255,0.2);">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir panel de Supabase
                   </a>
                 </div>
 
@@ -3946,7 +3946,7 @@
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:10px;">
           <button type="button" class="secondary-btn" onclick="uiModal.close('modal-edit-user')" style="padding:10px 18px;">Cancelar</button>
           <button type="submit" class="primary-action" style="padding:10px 22px; font-weight:800;">
-            <i class="fa-solid fa-cloud-arrow-up"></i> Guardar Cambios en Firebase
+            <i class="fa-solid fa-cloud-arrow-up"></i> Guardar Cambios
           </button>
         </div>
       </form>
@@ -4082,6 +4082,12 @@
   
   <!-- Script Principal Enterprise -->
   <script src="script.js?v=20261009_v21_new_logo"></script>
+
+  <!-- Base de datos Supabase (sustituye a Firebase en esta rama) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js?v=20261201_sb1"></script>
+  <script src="supabase-sync.js?v=20261201_sb1"></script>
+  <script src="supabase-auth.js?v=20261201_sb1"></script>
 
   <!-- Demo UNAN Pecuario: núcleo de perfiles bovinos + capa de demostración -->
   <script src="bovinos-core.js?v=20261201_demo1"></script>
@@ -4316,61 +4322,5 @@
   
 
 
-  <!-- 🔥 FIREBASE CLOUD REALTIME & FIRESTORE INTEGRATION (SAU YOUL-TECH) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-analytics.js";
-    import { 
-      getFirestore, 
-      collection, 
-      doc, 
-      getDoc, 
-      getDocs, 
-      setDoc, 
-      addDoc, 
-      updateDoc, 
-      deleteDoc, 
-      onSnapshot, 
-      query, 
-      orderBy 
-    } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js";
-
-    // Credenciales Oficiales de Firebase - Proyecto ecomercado-clientes
-    const firebaseConfig = {
-      apiKey: "AIzaSyC-FlzIPng3A7AdWzUF1e6bEPlHCelWYkE",
-      authDomain: "ecomercado-clientes.firebaseapp.com",
-      projectId: "ecomercado-clientes",
-      storageBucket: "ecomercado-clientes.firebasestorage.app",
-      messagingSenderId: "560930959918",
-      appId: "1:560930959918:web:03dab0122bafbff359a5bf",
-      measurementId: "G-1WC5KXQE7R"
-    };
-
-    try {
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-      let analytics = null;
-      try {
-        analytics = getAnalytics(app);
-      } catch (e) {
-        // Analytics es opcional, no interrumpe la conexión de Firestore
-      }
-
-      window.firebaseApp = app;
-      window.firebaseDb = db;
-      window.firebaseConfig = firebaseConfig;
-      window.firestoreMethods = {
-        collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy
-      };
-
-      console.log("🔥 [Firebase] Inicializado con éxito en Sou Yul-Tech (Proyecto ecomercado-clientes)!");
-      window.dispatchEvent(new CustomEvent('firebase-initialized', { detail: { app, db, config: firebaseConfig, methods: window.firestoreMethods } }));
-      if (typeof window.onFirebaseReady === 'function') {
-        window.onFirebaseReady(db, window.firestoreMethods);
-      }
-    } catch (err) {
-      console.warn("⚠️ [Firebase] Inicialización offline o en espera:", err);
-    }
-  </script>
 </body>
 </html>

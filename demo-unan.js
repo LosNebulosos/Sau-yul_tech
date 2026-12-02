@@ -5,11 +5,9 @@
  *  - Importa/exporta perfiles bovinos (formato sauyultech-bovinos v1) a almacenamiento local.
  *  - Panel de alertas sanitarias y reproductivas.
  *  - Búsqueda por QR (URL #bovino/ID) y RFID/arete (lectores en modo teclado).
- *  - Activa la lectura de collares (firebaseTelemetryService) en el módulo pecuario.
- *  - Bloquea escrituras a Firestore de producción (excepto users/deleted_users, que el
- *    inicio de sesión necesita) salvo que se habilite explícitamente.
+ *  - Activa la lectura de collares (telemetría en Supabase) en el módulo pecuario.
+ *  - Con sesión iniciada, guarda los perfiles importados en Supabase (tabla bovinos).
  * Desactivar en un navegador:  localStorage.setItem('sau_demo_unan','off')
- * Permitir escrituras a la nube: localStorage.setItem('sau_demo_cloud','on')
  */
 (function () {
   'use strict';
@@ -20,7 +18,6 @@
   const KEY = 'sauyultech_bovinos_unan';
   const DATA_OFICIAL = 'data/bovinos_unan.json';
   const DATA_EJEMPLO = 'data/bovinos_unan.ejemplo.json';
-  const nubePermitida = localStorage.getItem('sau_demo_cloud') === 'on';
   const RUTAS_MERCADO = ['public-market', 'app-market', 'app-market-ganadero', 'app-catalog', 'app-categories',
     'app-offers', 'app-favorites', 'app-tracking', 'app-payment-methods', 'app-pedidos', 'app-agricultor', 'app-ventas'];
 
@@ -78,7 +75,30 @@
       this.mostrarResultado(r, origen);
       this.render();
       toast(`✅ ${doc.bovinos.length} perfiles bovinos importados (${origen}).`, 'success');
+      this.guardarEnNube();
       return true;
+    },
+
+    // Guarda en Supabase los bovinos con perfil (requiere sesión iniciada)
+    async guardarEnNube() {
+      if (typeof firebaseSync === 'undefined' || !firebaseSync.saveBovinos || !window.nube || !nube.client) return;
+      const cows = (state.cowsList || []).filter(c => c.perfil);
+      const { error } = await firebaseSync.saveBovinos(cows);
+      if (error) toast(`⚠️ Perfiles guardados solo en este dispositivo: ${error.message}`, 'warn');
+      else toast(`☁️ ${cows.length} perfiles guardados en Supabase.`, 'success');
+    },
+
+    // Llamado por supabase-sync.js tras leer la tabla bovinos
+    desdeNube(filas) {
+      const perfiles = filas.map(f => f.datos).filter(d => d && d.id);
+      if (!perfiles.length) return;
+      const doc = Object.assign({}, this.datos || { formato: B.FORMATO, version: B.VERSION }, {
+        bovinos: perfiles,
+        _importado: { origen: 'Supabase', fecha: new Date().toISOString() }
+      });
+      localStorage.setItem(KEY, JSON.stringify(doc));
+      this.datos = doc;
+      this.render();
     },
 
     async cargarArchivo(url, origen) {
@@ -378,33 +398,6 @@
         }
       });
     };
-  }
-
-  // ------------------------------------------------------------------ proteger Firestore de producción
-  if (!nubePermitida) {
-    // Se permiten solo las colecciones de autenticación: el inicio de sesión valida la
-    // cuenta contra Firestore y sin ellas una cuenta nueva quedaría marcada como eliminada.
-    const PERMITIDAS = ['users', 'deleted_users'];
-    const coleccion = ref => (ref && (ref.parent ? ref.parent.id : ref.id)) || '';
-    const bloquear = m => {
-      if (!m || m.__demoBloqueado) return;
-      ['setDoc', 'addDoc', 'updateDoc', 'deleteDoc'].forEach(fn => {
-        const original = m[fn];
-        if (typeof original !== 'function') return;
-        m[fn] = function (ref) {
-          if (PERMITIDAS.includes(coleccion(ref))) return original.apply(this, arguments);
-          console.info(`[Demo UNAN] ${fn} en "${coleccion(ref)}" bloqueado (modo demo sin escritura en la nube)`);
-          return Promise.resolve(null);
-        };
-      });
-      m.__demoBloqueado = true;
-    };
-    bloquear(window.firestoreMethods);
-    window.addEventListener('firebase-initialized', e => bloquear(e.detail && e.detail.methods));
-    if (typeof firebaseSync !== 'undefined') {
-      // No mezclar el hato de producción con los perfiles de la demo
-      firebaseSync.syncBovines = async () => { console.info('[Demo UNAN] syncBovines omitido en modo demo'); };
-    }
   }
 
   // ------------------------------------------------------------------ arranque

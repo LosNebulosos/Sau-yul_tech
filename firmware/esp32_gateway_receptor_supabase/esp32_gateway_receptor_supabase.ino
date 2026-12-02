@@ -1,17 +1,18 @@
 /**
  * ========================================================================================
- * SAU YUL-TECH - GATEWAY RECEPTOR ESP32 (ESP-NOW -> WI-FI -> FIREBASE RTDB)
+ * SAU YUL-TECH - GATEWAY RECEPTOR ESP32 (ESP-NOW -> WI-FI -> SUPABASE)
  * ========================================================================================
  *
  * ARQUITECTURA:
- *   Collar Emisor (ESP-NOW) -> ESP32 Gateway -> Wi-Fi (Modo STA) -> Firebase Realtime DB
+ *   Collar Emisor (ESP-NOW) -> ESP32 Gateway -> Wi-Fi (Modo STA) -> Supabase (HTTPS)
+ *   POST {SUPABASE_URL}/rest/v1/rpc/registrar_lectura  (tabla telemetria_collares)
  *
  * CARACTERÍSTICAS TÉCNICAS:
  * - Recepción de paquetes ESP-NOW de múltiples collares emisores en tiempo real
  * - Compatibilidad dual con ESP-IDF v4 (Core 2.x) y ESP-IDF v5 (Core 3.x)
  * - Conexión Wi-Fi a la red del establecimiento con reconexión automática NO bloqueante
  * - Sincronización horaria con servidores NTP reales (pool.ntp.org)
- * - Envío HTTP REST limpio a Firebase Realtime Database (/Dispositivos_Collares/Collar_X)
+ * - Envío HTTPS a Supabase mediante la función segura registrar_lectura (token por dispositivo)
  * - Cero datos sintéticos: Respeta exactamente las mediciones recibidas del sensor MAX30205
  * ========================================================================================
  */
@@ -21,17 +22,22 @@
 #include <esp_wifi.h>
 #include <esp_idf_version.h>
 #include <HTTPClient.h>
+#include <WiFiClientSecure.h>
 #include <time.h>
 
 // ========================================================================================
-// 1. CONFIGURACIÓN DE RED WI-FI & FIREBASE (Ajustar con credenciales de su red)
+// 1. CONFIGURACIÓN DE RED WI-FI & SUPABASE (Ajustar antes de compilar; NO subir a GitHub)
 // ========================================================================================
 const char* WIFI_SSID     = "TU_WIFI_SSID";         // Configurar SSID real
 const char* WIFI_PASSWORD = "TU_WIFI_PASSWORD";     // Configurar Clave real
 
-// Configuración de Firebase Realtime Database
-const char* FIREBASE_HOST = "https://datosbase111-default-rtdb.firebaseio.com/";
-const char* FIREBASE_AUTH = "iFy4c5w94E07070879dKcDxoJPLnqgceFCy2zr6U";
+// Supabase: Project URL y clave anon/publishable (la misma de supabase-config.js)
+const char* SUPABASE_URL      = "https://TU-PROYECTO.supabase.co";
+const char* SUPABASE_ANON_KEY = "TU_CLAVE_ANON_O_PUBLISHABLE";
+// Token del dispositivo: se genera en Supabase → SQL Editor con
+//   select public.crear_dispositivo('Gateway finca UNAN');
+// y se pega aquí. Es secreto: identifica a este gateway ante la base de datos.
+const char* DEVICE_TOKEN      = "TOKEN_DEL_DISPOSITIVO";
 
 // Configuración de Servidor NTP para estampas de tiempo reales
 const char* NTP_SERVER          = "pool.ntp.org";
@@ -87,7 +93,7 @@ void OnDataRecv(const uint8_t *mac, const uint8_t *incomingData, int len) {
 }
 
 // ========================================================================================
-// 4. FUNCIONES DE TIEMPO Y SINCRONIZACIÓN FIREBASE
+// 4. FUNCIONES DE TIEMPO Y SINCRONIZACIÓN CON SUPABASE
 // ========================================================================================
 
 void obtenerHoraNTP(char* buffer, size_t maxLen, long &epochOut) {
@@ -103,58 +109,74 @@ void obtenerHoraNTP(char* buffer, size_t maxLen, long &epochOut) {
     }
 }
 
-bool enviarAFirebase(const struct_message &datos) {
+// Texto seguro dentro de JSON (comillas, barras y caracteres de control)
+String escaparJson(const char* s, size_t maxLen) {
+    String o;
+    for (size_t i = 0; i < maxLen && s[i] != '\0'; i++) {
+        char c = s[i];
+        if (c == '"' || c == '\\') { o += '\\'; o += c; }
+        else if ((uint8_t)c < 0x20) { o += ' '; }
+        else { o += c; }
+    }
+    return o;
+}
+
+bool enviarASupabase(const struct_message &datos) {
     if (WiFi.status() != WL_CONNECTED) {
-        Serial.println("[Firebase] Error: Wi-Fi no conectado. Omitiendo sincronización.");
+        Serial.println("[Supabase] Error: Wi-Fi no conectado. Omitiendo sincronización.");
         return false;
     }
 
-    HTTPClient http;
-    String collarIdStr = (strlen(datos.nombre) > 0) ? String(datos.nombre) : ("Collar_" + String(datos.id));
-    String url = String(FIREBASE_HOST) + "Dispositivos_Collares/" + collarIdStr + ".json";
-    if (strlen(FIREBASE_AUTH) > 0) {
-        url += "?auth=" + String(FIREBASE_AUTH);
-    }
+    String collarIdStr = (datos.nombre[0] != '\0') ? escaparJson(datos.nombre, sizeof(datos.nombre)) : ("Collar_" + String(datos.id));
+    String url = String(SUPABASE_URL) + "/rest/v1/rpc/registrar_lectura";
 
-    Serial.println("[Firebase] Conectando con Firebase Realtime Database...");
-    http.begin(url);
+    WiFiClientSecure cliente;
+    cliente.setInsecure(); // Demo: sin verificación de certificado. Para producción, cargar el CA raíz.
+    HTTPClient http;
+    if (!http.begin(cliente, url)) {
+        Serial.println("[Supabase] No se pudo iniciar la conexión HTTPS.");
+        return false;
+    }
+    http.setTimeout(8000);
     http.addHeader("Content-Type", "application/json");
+    http.addHeader("apikey", SUPABASE_ANON_KEY);
 
     char fechaStr[32];
     long epochSec = 0;
     obtenerHoraNTP(fechaStr, sizeof(fechaStr), epochSec);
 
     String payload = "{";
-    payload += "\"id\":\"" + collarIdStr + "\",";
-
+    payload += "\"p_token\":\"" + String(DEVICE_TOKEN) + "\",";
+    payload += "\"p_collar_id\":\"" + collarIdStr + "\",";
     if (datos.sensor_valido == 1) {
-        payload += "\"temperatura\":" + String(datos.temperatura, 2) + ",";
+        payload += "\"p_temperatura\":" + String(datos.temperatura, 2) + ",";
     } else {
-        payload += "\"temperatura\":null,";
+        payload += "\"p_temperatura\":null,";
     }
-
-    payload += "\"sensor_valido\":" + String(datos.sensor_valido == 1 ? "true" : "false") + ",";
-    payload += "\"ir\":" + String(datos.ir) + ",";
-    payload += "\"rojo\":" + String(datos.red) + ",";
-    payload += "\"estado\":\"" + String(datos.estado) + "\",";
-    payload += "\"timestamp\":" + String(epochSec) + ",";
-    payload += "\"hora\":\"" + String(fechaStr) + "\",";
-    payload += "\"ultimaLectura\":\"" + String(fechaStr) + "\"";
+    payload += "\"p_sensor_valido\":" + String(datos.sensor_valido == 1 ? "true" : "false") + ",";
+    payload += "\"p_ir\":" + String(datos.ir) + ",";
+    payload += "\"p_rojo\":" + String(datos.red) + ",";
+    payload += "\"p_estado\":\"" + escaparJson(datos.estado, sizeof(datos.estado)) + "\",";
+    payload += "\"p_rssi_wifi\":" + String(WiFi.RSSI()) + ",";
+    payload += "\"p_ts\":" + String(epochSec) + ",";
+    payload += "\"p_hora\":\"" + String(fechaStr) + "\"";
     payload += "}";
 
-    int codigoHttp = http.PUT(payload);
+    int codigoHttp = http.POST(payload);
 
     if (codigoHttp == 200 || codigoHttp == 204) {
         contadorEnviados++;
-        Serial.printf("[Firebase] Datos de %s sincronizados exitosamente (Código HTTP: %d)\n", collarIdStr.c_str(), codigoHttp);
+        Serial.printf("[Supabase] Lectura de %s registrada (HTTP %d)\n", collarIdStr.c_str(), codigoHttp);
         http.end();
         return true;
-    } else {
-        Serial.printf("[Firebase] Error al sincronizar %s. Código HTTP: %d | Mensaje: %s\n",
-                      collarIdStr.c_str(), codigoHttp, http.errorToString(codigoHttp).c_str());
-        http.end();
-        return false;
     }
+    String respuesta = codigoHttp > 0 ? http.getString() : http.errorToString(codigoHttp);
+    if (codigoHttp == 401 || codigoHttp == 403) {
+        Serial.println("[Supabase] Rechazado: revise SUPABASE_ANON_KEY y DEVICE_TOKEN (dispositivo no autorizado).");
+    }
+    Serial.printf("[Supabase] Error al registrar %s. HTTP %d | %s\n", collarIdStr.c_str(), codigoHttp, respuesta.c_str());
+    http.end();
+    return false;
 }
 
 // ========================================================================================
@@ -166,7 +188,7 @@ void setup() {
     delay(1000);
 
     Serial.println("\n=================================================================");
-    Serial.println("  SAU YUL-TECH - GATEWAY RECEPTOR ESP32 (ESP-NOW -> FIREBASE)");
+    Serial.println("  SAU YUL-TECH - GATEWAY RECEPTOR ESP32 (ESP-NOW -> SUPABASE)");
     Serial.println("=================================================================");
 
     // 1. Configurar WiFi en modo Dual (AP_STA permite escuchar ESP-NOW y conectar a router WiFi)
@@ -212,7 +234,9 @@ void loop() {
     // 1. Procesar paquetes recibidos
     if (nuevoDatoPendiente) {
         nuevoDatoPendiente = false;
-        enviarAFirebase(datosRecibidos);
+        struct_message copia;
+        memcpy(&copia, (const void*)&datosRecibidos, sizeof(struct_message)); // evitar que el callback la cambie durante el envío
+        enviarASupabase(copia);
     }
 
     // 2. Reconexión Wi-Fi automática no bloqueante

@@ -28,7 +28,10 @@ const essentialFiles = [
   'logo.png',
   'bovinos-core.js',
   'demo-unan.js',
-  'demo-unan.css'
+  'demo-unan.css',
+  'supabase-config.js',
+  'supabase-sync.js',
+  'supabase-auth.js'
 ];
 
 // Directorios de recursos

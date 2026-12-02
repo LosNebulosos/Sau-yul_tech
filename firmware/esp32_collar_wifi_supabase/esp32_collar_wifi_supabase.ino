@@ -1,11 +1,11 @@
 /**
  * ========================================================================================
  * SAU YUL-TECH - FIRMWARE COLLAR BOVINO (ESP32 / ESP32-S3 / ESP32-C3)
- * MODO 1: CONEXIÓN DIRECTA WI-FI + SENSOR DE TEMPERATURA MAX30205 + FIREBASE RTDB
+ * MODO 1: CONEXIÓN DIRECTA WI-FI + SENSOR DE TEMPERATURA MAX30205 + SUPABASE
  * ========================================================================================
  *
  * ARQUITECTURA:
- *   Sensor MAX30205 (I2C: 0x4F) -> ESP32 -> Wi-Fi (Modo STA) -> Firebase RTDB (REST)
+ *   Sensor MAX30205 (I2C: 0x4F) -> ESP32 -> Wi-Fi (Modo STA) -> Supabase (HTTPS, RPC)
  *
  * CARACTERÍSTICAS TÉCNICAS:
  * - Driver I2C nativo para sensor de temperatura corporal MAX30205 (Dirección 0x4F)
@@ -14,7 +14,7 @@
  * - Manejo robusto de errores de desconexión o fallo del sensor (envío de estado explícito)
  * - Conexión Wi-Fi en modo Estación (WIFI_STA) con reconexión automática NO bloqueante
  * - Sincronización horaria real mediante Network Time Protocol (NTP)
- * - Envío HTTP REST seguro a Firebase Realtime Database (/Dispositivos_Collares/Collar_X)
+ * - Envío HTTPS a Supabase mediante la función segura registrar_lectura (token por dispositivo)
  * - Mensajes de diagnóstico en consola Serial (115200 baudios)
  * ========================================================================================
  */
@@ -22,23 +22,24 @@
 #include <Wire.h>
 #include <WiFi.h>
 #include <HTTPClient.h>
+#include <WiFiClientSecure.h>
 #include <time.h>
 
 // ========================================================================================
-// 1. CONFIGURACIÓN DE RED WI-FI & FIREBASE (Ajustar con credenciales reales)
+// 1. CONFIGURACIÓN DE RED WI-FI & SUPABASE (Ajustar antes de compilar; NO subir a GitHub)
 // ========================================================================================
 // NOTA: Ingrese los datos de su red Wi-Fi local
 const char* WIFI_SSID     = "TU_WIFI_SSID";         // Configurar SSID real
 const char* WIFI_PASSWORD = "TU_WIFI_PASSWORD";     // Configurar Clave real
 
-// Configuración de Firebase Realtime Database
-const char* FIREBASE_HOST = "https://datosbase111-default-rtdb.firebaseio.com/"; // URL de la base de datos
-const char* FIREBASE_AUTH = "iFy4c5w94E07070879dKcDxoJPLnqgceFCy2zr6U";        // Secret / Auth Token
+// Supabase: Project URL y clave anon/publishable (la misma de supabase-config.js)
+const char* SUPABASE_URL      = "https://TU-PROYECTO.supabase.co";
+const char* SUPABASE_ANON_KEY = "TU_CLAVE_ANON_O_PUBLISHABLE";
+// Token del dispositivo: Supabase → SQL Editor →  select public.crear_dispositivo('Collar 01');
+const char* DEVICE_TOKEN      = "TOKEN_DEL_DISPOSITIVO";
 
-// Identificador del Dispositivo / Collar
+// Identificador del collar: debe coincidir con "collarId" del perfil bovino (JSON de los 15)
 const char* COLLAR_ID   = "Collar_01";
-const char* RAZA_BOVINO = "Bovino";
-const char* COLOR_PELO  = "No especificado";
 
 // ========================================================================================
 // 2. CONFIGURACIÓN DE HARDWARE & PINES I2C
@@ -218,57 +219,57 @@ void obtenerFechaHoraActual(char* buffer, size_t maxLen, unsigned long &epochOut
 }
 
 // ========================================================================================
-// 6. ENVÍO DE TELEMETRÍA A FIREBASE REALTIME DATABASE
+// 6. ENVÍO DE TELEMETRÍA A SUPABASE (POST /rest/v1/rpc/registrar_lectura)
 // ========================================================================================
 
-bool enviarTelemetriaFirebase(const TelemetriaCollar &datos) {
+bool enviarTelemetriaSupabase(const TelemetriaCollar &datos) {
     if (WiFi.status() != WL_CONNECTED) {
-        Serial.println("[Firebase] No se puede enviar datos: Wi-Fi no conectado.");
+        Serial.println("[Supabase] No se puede enviar datos: Wi-Fi no conectado.");
         return false;
     }
 
+    String url = String(SUPABASE_URL) + "/rest/v1/rpc/registrar_lectura";
+    WiFiClientSecure cliente;
+    cliente.setInsecure(); // Demo: sin verificación de certificado. Para producción, cargar el CA raíz.
     HTTPClient http;
-    String url = String(FIREBASE_HOST) + "Dispositivos_Collares/" + String(COLLAR_ID) + ".json";
-    if (strlen(FIREBASE_AUTH) > 0) {
-        url += "?auth=" + String(FIREBASE_AUTH);
+    if (!http.begin(cliente, url)) {
+        Serial.println("[Supabase] No se pudo iniciar la conexión HTTPS.");
+        return false;
     }
-
-    Serial.println("[Firebase] Conectando con Firebase Realtime Database...");
-    http.begin(url);
+    http.setTimeout(8000);
     http.addHeader("Content-Type", "application/json");
+    http.addHeader("apikey", SUPABASE_ANON_KEY);
 
-    // Construcción del JSON con datos reales verificados
+    // Construcción del JSON con datos reales verificados (los textos son constantes del firmware)
     String payload = "{";
-    payload += "\"id\":\"" + String(COLLAR_ID) + "\",";
-    payload += "\"raza\":\"" + String(RAZA_BOVINO) + "\",";
-    payload += "\"color\":\"" + String(COLOR_PELO) + "\",";
-
+    payload += "\"p_token\":\"" + String(DEVICE_TOKEN) + "\",";
+    payload += "\"p_collar_id\":\"" + String(COLLAR_ID) + "\",";
     if (datos.sensorValido) {
-        payload += "\"temperatura\":" + String(datos.temperatura, 2) + ",";
+        payload += "\"p_temperatura\":" + String(datos.temperatura, 2) + ",";
     } else {
-        payload += "\"temperatura\":null,";
+        payload += "\"p_temperatura\":null,";
     }
-
-    payload += "\"sensor_valido\":" + String(datos.sensorValido ? "true" : "false") + ",";
-    payload += "\"estado\":\"" + String(datos.estado) + "\",";
-    payload += "\"rssi_wifi\":" + String(datos.rssiWiFi) + ",";
-    payload += "\"timestamp\":" + String(datos.timestamp) + ",";
-    payload += "\"hora\":\"" + String(datos.fechaHora) + "\",";
-    payload += "\"ultimaLectura\":\"" + String(datos.fechaHora) + "\"";
+    payload += "\"p_sensor_valido\":" + String(datos.sensorValido ? "true" : "false") + ",";
+    payload += "\"p_estado\":\"" + String(datos.estado) + "\",";
+    payload += "\"p_rssi_wifi\":" + String(datos.rssiWiFi) + ",";
+    payload += "\"p_ts\":" + String(datos.timestamp) + ",";
+    payload += "\"p_hora\":\"" + String(datos.fechaHora) + "\"";
     payload += "}";
 
-    int codigoHttp = http.PUT(payload);
+    int codigoHttp = http.POST(payload);
 
     if (codigoHttp == 200 || codigoHttp == 204) {
-        Serial.printf("[Firebase] Datos enviados exitosamente. Código HTTP: %d\n", codigoHttp);
+        Serial.printf("[Supabase] Lectura registrada. HTTP %d\n", codigoHttp);
         http.end();
         return true;
-    } else {
-        Serial.printf("[Firebase] Error al enviar datos. Código HTTP: %d | Mensaje: %s\n",
-                      codigoHttp, http.errorToString(codigoHttp).c_str());
-        http.end();
-        return false;
     }
+    String respuesta = codigoHttp > 0 ? http.getString() : http.errorToString(codigoHttp);
+    if (codigoHttp == 401 || codigoHttp == 403) {
+        Serial.println("[Supabase] Rechazado: revise SUPABASE_ANON_KEY y DEVICE_TOKEN (dispositivo no autorizado).");
+    }
+    Serial.printf("[Supabase] Error al enviar datos. HTTP %d | %s\n", codigoHttp, respuesta.c_str());
+    http.end();
+    return false;
 }
 
 // ========================================================================================
@@ -280,7 +281,7 @@ void setup() {
     delay(1000);
 
     Serial.println("\n=================================================================");
-    Serial.println("  SAU YUL-TECH - COLLAR TELEMÉTRICO ESP32 (MAX30205 + FIREBASE)");
+    Serial.println("  SAU YUL-TECH - COLLAR TELEMÉTRICO ESP32 (MAX30205 + SUPABASE)");
     Serial.println("=================================================================");
 
     // 1. Inicializar bus I2C para el sensor de temperatura
@@ -331,9 +332,9 @@ void loop() {
             Serial.printf("[TELEMETRÍA] %s -> ERROR: No se pudo obtener lectura del sensor MAX30205.\n", COLLAR_ID);
         }
 
-        // 3. Enviar datos a Firebase si hay enlace Wi-Fi
+        // 3. Enviar datos a Supabase si hay enlace Wi-Fi
         if (WiFi.status() == WL_CONNECTED) {
-            enviarTelemetriaFirebase(telemetriaActual);
+            enviarTelemetriaSupabase(telemetriaActual);
         }
     }
 

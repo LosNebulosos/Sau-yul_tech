@@ -29,12 +29,15 @@ Abrir `http://localhost:5178`. Módulo pecuario: `#app-ganadero` (requiere sesi�
 1. Guardar el archivo entregado como `data/bovinos_unan.json` (validar primero con el botón **Importar JSON**).
 2. Botón **Cargar 15 perfiles oficiales**, o abrir cualquier URL `#bovino/…`: si el dispositivo no tiene perfiles, se cargan desde ese archivo.
 
-Los perfiles se guardan en `localStorage` del dispositivo (`sauyultech_bovinos_unan`). No se escriben en Firestore.
+Con sesión iniciada, los perfiles se guardan en Supabase (tabla `bovinos`) y se comparten entre dispositivos de la misma cuenta. También quedan en `localStorage` (`sauyultech_bovinos_unan`) para uso sin conexión.
+
+## Base de datos
+
+Esta rama ya no usa Firebase Firestore ni Realtime Database: todo va a **Supabase**. Instrucciones de creación y conexión en [SUPABASE.md](SUPABASE.md). Pruebas de la capa: `node tests/supabase-capa.test.js` (cliente simulado, sin red).
 
 ## Interruptores (por navegador)
 
 - Desactivar la capa demo: `localStorage.setItem('sau_demo_unan','off')`
-- Permitir escrituras de bovinos/mercado a Firestore: `localStorage.setItem('sau_demo_cloud','on')` (no recomendado: es la base de producción).
 
 ## Revertir
 

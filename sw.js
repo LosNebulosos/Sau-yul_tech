@@ -3,7 +3,7 @@
  * Versión 4: Caché optimizado y resolución directa de imágenes Google Drive
  */
 
-const CACHE_NAME = 'sauyultech-pwa-v2026-v36-demo-unan';
+const CACHE_NAME = 'sauyultech-pwa-v2026-v37-supabase';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -14,10 +14,16 @@ const STATIC_ASSETS = [
   '/demo-unan.css',
   '/demo-unan.js',
   '/bovinos-core.js',
+  '/supabase-config.js',
+  '/supabase-sync.js',
+  '/supabase-auth.js',
   '/data/bovinos_unan.ejemplo.json'
 ];
-// Archivo opcional: se precarga solo si ya existe en el servidor
-const OPTIONAL_ASSETS = ['/data/bovinos_unan.json'];
+// Opcionales: el archivo oficial (si ya existe) y la librería de Supabase (CDN) para uso sin conexión
+const OPTIONAL_ASSETS = [
+  '/data/bovinos_unan.json',
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js'
+];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -51,8 +57,9 @@ self.addEventListener('fetch', event => {
   const reqUrl = event.request.url;
   const url = new URL(reqUrl);
 
-  // 1. Ignorar llamadas de API backend
-  if (url.pathname.startsWith('/api/')) {
+  // 1. Ignorar llamadas de API: backend propio, Supabase (datos en vivo) y cualquier método distinto de GET
+  if (event.request.method !== 'GET' || url.pathname.startsWith('/api/') ||
+      /\.supabase\.(co|in)$/.test(url.hostname)) {
     return;
   }
 

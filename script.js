@@ -2141,7 +2141,7 @@ const authManager = {
     if (adminBtn) adminBtn.classList.add('active');
 
     if (emailInput) emailInput.value = 'Sauyoultech@comercializadora.com';
-    if (passInput) passInput.value = 'ComercializadoraSauyoultechS.A26-09-2026@';
+    if (passInput) passInput.value = '';
     showToast('Credenciales maestras de Administrador cargadas.', 'success');
   },
 
@@ -2207,7 +2207,7 @@ const authManager = {
       farm: 'Comercializadora Sau Yul Tech S.A.',
       profileType: 'superadmin',
       location: 'Managua, Nicaragua',
-      password: 'ComercializadoraSauyoultechS.A26-09-2026@',
+      password: '',
       role: 'superadmin',
       status: 'ACTIVO',
       createdAt: '2026-09-16T00:00:00.000Z'
@@ -2237,7 +2237,7 @@ const authManager = {
     
     if (role === 'superadmin') {
       if (emailInput && !emailInput.value.trim()) emailInput.value = 'Sauyoultech@comercializadora.com';
-      if (passInput && !passInput.value) passInput.value = 'ComercializadoraSauyoultechS.A26-09-2026@';
+      if (passInput && !passInput.value) passInput.value = '';
     }
   },
 
@@ -2268,7 +2268,7 @@ const authManager = {
 
     const cleanUser = inputUserOrEmail.toLowerCase();
     const MASTER_EMAIL = 'sauyoultech@comercializadora.com';
-    const MASTER_PASS = 'ComercializadoraSauyoultechS.A26-09-2026@';
+    const MASTER_PASS = '';
 
     // 0. Comprobación estricta local de usuarios eliminados: SUS CREDENCIALES YA NO EXISTEN
     const deletedEmails = JSON.parse(localStorage.getItem('sauyultech_deleted_emails') || '[]');
@@ -2293,7 +2293,7 @@ const authManager = {
       const currentMaster = usersList.find(u => u && u.email && u.email.toLowerCase() === MASTER_EMAIL);
       const expectedPass = currentMaster?.password || MASTER_PASS;
 
-      const validAdminPasses = [MASTER_PASS, 'admin123', 'admin', expectedPass].filter(Boolean);
+      const validAdminPasses = [expectedPass].filter(Boolean);
       if (!validAdminPasses.includes(inputPass)) {
         showToast('Contraseña de Administrador incorrecta. Por favor verifique sus credenciales.', 'danger');
         return;
@@ -2886,8 +2886,7 @@ const appRouter = {
     if (viewId === 'app-master-admin') {
       const isSuperAdmin = state.currentSession && (
         state.currentSession.role === 'superadmin' || 
-        state.currentSession.profileType === 'superadmin' ||
-        (state.currentSession.email && state.currentSession.email.toLowerCase().trim() === 'sauyoultech@comercializadora.com')
+        state.currentSession.profileType === 'superadmin'
       );
       if (!isSuperAdmin) {
         showToast('Acceso denegado: El Panel de Administración está reservado exclusivamente para Administradores.', 'danger');
@@ -6342,8 +6341,8 @@ const notificationCenter = {
 // TOMA EXCLUSIVAMENTE LOS DATOS REALES DE LOS COMPONENTES SIN INVENTAR DATOS FICTICIOS
 // ========================================================================================
 const firebaseTelemetryService = {
-  dbUrl: 'https://datosbase111-default-rtdb.firebaseio.com',
-  dbAuth: 'iFy4c5w94E0707O079dKcDxojPLnqgceFCy2zr6U',
+  dbUrl: '', // Firebase RTDB retirada: ver supabase-sync.js
+  dbAuth: '',
   pollInterval: null,
   lastData: null,
   isLive: false,
@@ -8850,7 +8849,7 @@ const firebaseSync = {
         profileType: 'superadmin',
         role: 'superadmin',
         location: 'Managua, Nicaragua',
-        password: 'ComercializadoraSauyoultechS.A26-09-2026@',
+        password: '',
         status: 'ACTIVO',
         createdAt: '2026-09-16T00:00:00.000Z',
         ...(currentAdminLocal || {})
