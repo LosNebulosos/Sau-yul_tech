@@ -7,6 +7,7 @@
  * NUNCA pegue aquí la clave "service_role" / "secret": da acceso total a la base.
  */
 window.SAU_SUPABASE = {
-  url: 'https://TU-PROYECTO.supabase.co',
-  anonKey: 'TU_CLAVE_ANON_O_PUBLISHABLE'
+  // Proyecto "sau-yul-tech" (organización Sau Yul-Tech, plan gratuito, East US)
+  url: 'https://mutfcvkybcmyrpxehfjz.supabase.co',
+  anonKey: 'sb_publishable_fzmtUF9EwyH5QLi7qNP3tA_AnFO4VoS'
 };

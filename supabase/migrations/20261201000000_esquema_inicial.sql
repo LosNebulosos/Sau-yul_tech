@@ -279,7 +279,21 @@ $$;
 revoke all on function public.crear_dispositivo from public, anon, authenticated;
 
 -- -----------------------------------------------------------------------------------------
--- 5. TIEMPO REAL: la web recibe al instante los cambios de telemetría y bovinos
+-- 5. PERMISOS DE LA API (el proyecto no expone tablas nuevas automáticamente).
+--    Estos GRANT abren la tabla a la API; las políticas RLS de arriba deciden qué filas.
+-- -----------------------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select, update                 on public.perfiles            to authenticated;
+grant select, insert, update, delete on public.bovinos             to authenticated;
+grant select, insert, update, delete on public.traspasos           to authenticated;
+grant select, insert, update, delete on public.dispositivos        to authenticated;
+grant select                         on public.telemetria_collares to authenticated;
+grant select                         on public.lecturas_collares   to authenticated;
+grant execute on function public.es_admin()       to authenticated;
+grant execute on function public.es_veterinario() to authenticated;
+
+-- -----------------------------------------------------------------------------------------
+-- 6. TIEMPO REAL: la web recibe al instante los cambios de telemetría y bovinos
 -- -----------------------------------------------------------------------------------------
 do $$
 begin
