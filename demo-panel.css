@@ -170,6 +170,14 @@
 .cc-onda.nueva path.linea { animation: cc-trazo 1.2s ease-out; }
 @keyframes cc-trazo { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .cc-onda.nueva path.linea { animation: none; } }
+/* Tarjetas de "Mi Finca" en móvil */
+#cattleMobileCardsFeed { display: flex; flex-direction: column; gap: 14px; }
+.fm-card { cursor: default; }
+.fm-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fm-acciones .sy-btn-verde { justify-content: center; padding: 10px 12px; font-size: 0.85rem; }
+.fm-btn-cafe { display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; border-radius: 12px; padding: 10px 12px;
+  font-size: 0.85rem; font-weight: 700; color: var(--sy-ceramica); background: rgba(144, 113, 81, 0.12); border: 1px solid rgba(144, 113, 81, 0.6); }
+.fm-btn-cafe:hover { background: rgba(144, 113, 81, 0.25); color: #fff; }
 
 @media (max-width: 900px) {
   .cc-hero { flex-direction: column; align-items: flex-start; min-height: 320px; padding: 22px 18px;

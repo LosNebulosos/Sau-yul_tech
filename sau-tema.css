@@ -220,5 +220,16 @@ html.demo-pecuario #mobileBottomDock .mobile-dock-item.active i { color: var(--s
 
 @media (max-width: 900px) {
   html.demo-pecuario, html.demo-pecuario body { overflow-x: hidden; }
-  html.demo-pecuario #mainAppSidebar { background-size: cover !important; }
+  /* Altura visible real del teléfono (100vh incluye la zona bajo la barra del navegador) */
+  html.demo-pecuario #mainAppSidebar {
+    background-size: cover !important; height: 100vh !important; height: 100dvh !important; max-height: 100dvh !important;
+    overflow-y: auto !important; padding-bottom: 0 !important;
+  }
+  /* "Cerrar sesión" siempre visible, anclado abajo del menú */
+  html.demo-pecuario #sidebarLogoutBtn { margin: 0 !important; }
+  html.demo-pecuario #mainAppSidebar > div:last-child {
+    position: sticky; bottom: 0; z-index: 2; margin-top: auto !important;
+    padding: 12px 8px calc(14px + env(safe-area-inset-bottom)) !important;
+    background: linear-gradient(180deg, rgba(73, 54, 37, 0) 0%, rgba(48, 34, 23, 0.85) 45%);
+  }
 }

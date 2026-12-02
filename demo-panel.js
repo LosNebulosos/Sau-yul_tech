@@ -553,6 +553,37 @@
       this.navigate(!s ? 'public-home' : (s.profileType === 'comprador' ? 'app-profile' : VISTA));
     };
   }
+  // Tarjetas móviles de "Mi Finca": mismo estilo del centro de control y solo valores disponibles
+  // (la versión original mostraba un pulso fijo de 70 BPM que no se mide)
+  if (typeof cowsController !== 'undefined') {
+    const renderOriginal = cowsController.renderTable;
+    cowsController.renderTable = function () {
+      renderOriginal.apply(this, arguments);
+      const feed = document.getElementById('cattleMobileCardsFeed');
+      if (!feed || !M.listo || !(state.cowsList || []).length || !state.cowsList.every(c => c.sintetico)) return;
+      const etq = { normal: 'Normal', aviso: 'Advertencia', alerta: 'Atención', sin: 'Sin señal' };
+      feed.innerHTML = state.cowsList.map(c => {
+        const i = M.perfiles.findIndex(p => p.id === c.id); if (i < 0) return '';
+        const a = M.analisis[i], u = a.ultima, est = panel.estadoCollar(i);
+        const tempAlta = a.activas.some(x => x.codigo === 'TEMP_SUPERFICIAL_ELEVADA');
+        return `<div class="cc-card fm-card ${est}">
+          <div class="cc-card-cab"><div><span class="cc-tag">${esc(c.collarId)}</span><h3>${esc(c.name)}</h3>
+            <div class="cc-meta">${esc(c.zone)} · ${u ? 'última lectura ' + fh(u.ts) : 'sin datos'}</div></div>
+            <span class="cc-chip ${est}"><i></i>${etq[est]}</span></div>
+          <div class="cc-ind">
+            <div><small>Temp. superficial</small><strong class="${tempAlta ? 'mal' : 'ok'}">${u ? num(u.temp, 1) + ' °C' : '—'}</strong></div>
+            <div><small>Actividad</small><strong>${u ? u.act + ' / 100' : '—'}</strong></div>
+            <div><small>Batería</small><strong class="${u && u.bat < 20 ? 'mal' : u && u.bat < 40 ? 'aviso' : 'ok'}">${u ? u.bat + ' %' : '—'}</strong></div>
+            <div><small>Señal</small><strong>${u ? u.rssi + ' dBm' : '—'}</strong></div>
+          </div>
+          <div class="fm-acciones">
+            <button type="button" class="sy-btn-verde" onclick="demoPanel.fichaPorId('${esc(c.id)}')"><i class="fa-solid fa-id-card"></i> Ver ficha</button>
+            <button type="button" class="fm-btn-cafe" onclick="cowsController.openTransferModal('${esc(c.id)}')"><i class="fa-solid fa-file-signature"></i> Traspaso</button>
+          </div></div>`;
+      }).join('');
+    };
+  }
+
   // El inspector del mapa de "Mi Finca" abre la ficha del panel (sin textos de sensores reales)
   if (typeof cowsController !== 'undefined') {
     const insp = cowsController.inspectAnimal;
