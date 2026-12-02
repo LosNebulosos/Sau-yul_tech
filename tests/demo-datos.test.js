@@ -124,7 +124,7 @@ prueba('perfiles: válidos en formato sauyultech-bovinos v1, ids, RFID y 5 QR', 
   assert.deepStrictEqual(doc.bovinos.map(b => b.id), Array.from({ length: 15 }, (_, i) => 'SYT-BOV-' + String(i + 1).padStart(3, '0')));
   assert.strictEqual(new Set(doc.bovinos.map(b => b.rfid)).size, 15);
   assert.strictEqual(doc.bovinos.filter(b => b.qr).length, 5);
-  assert.ok(doc.bovinos.every(b => b.collarId.startsWith('DEMO-COL-')));
+  assert.ok(doc.bovinos.every(b => b.collarId.startsWith('SYT-COL-')));
 });
 
 prueba('alertas de perfil esperadas al 1 de dic.', () => {

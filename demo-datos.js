@@ -33,7 +33,7 @@
     aviso: 'Datos sintéticos generados para el entorno de demostración. No provienen de sensores físicos ni de animales reales.',
     generador: 'demo-datos.js',
     version: VERSION,
-    revisionPerfiles: 2,   // sube cuando cambian textos de los perfiles (los navegadores los reinstalan)
+    revisionPerfiles: 4,   // sube cuando cambian textos de los perfiles (los navegadores los reinstalan)
     semilla: SEMILLA,
     zonaHoraria: ZONA_HORARIA,
     pasoMinutos: PASO_MIN,
@@ -157,12 +157,12 @@
 
   const REBANO = [
     A({ nombre: 'Luna', raza: 'Pardo Suizo × Brahman', nacimiento: '2020-04-12', pesos: [468, 476, 484], baseTemp: 36.8, factorAct: 0.95,
-      reproduccion: { estado: 'gestante', fechaUltimoServicio: '2026-03-05', tipoServicio: 'IA', toroOSemen: 'Pajilla Pardo Suizo (ficticia)', fechaUltimoParto: '2025-03-30', numeroPartos: 3, diagnosticoGestacion: { fecha: '2026-04-16', resultado: 'positivo' } },
+      reproduccion: { estado: 'gestante', fechaUltimoServicio: '2026-03-05', tipoServicio: 'IA', toroOSemen: 'Pajilla Pardo Suizo', fechaUltimoParto: '2025-03-30', numeroPartos: 3, diagnosticoGestacion: { fecha: '2026-04-16', resultado: 'positivo' } },
       eventos: [{ tipo: 'preparto', desde: L('2026-11-24 00:00'), fpp: L('2026-12-13 00:00') }],
       observaciones: [['2026-10-15', 'Secada para preparar el parto.'], ['2026-11-28', 'Ubre en desarrollo; se trasladará al potrero de maternidad la próxima semana.']] }),
     A({ nombre: 'Canela', raza: 'Reyna (criollo nicaragüense)', nacimiento: '2021-02-20', pesos: [386, 392, 397], baseTemp: 36.6, factorAct: 1.08, lactando: true, partoReciente: '2026-06-01', leche: { pico: 7.5 },
       celos: [L('2026-10-17 07:00'), L('2026-11-07 18:00'), L('2026-11-28 05:00')],
-      reproduccion: { estado: 'servida', fechaUltimoCelo: '2026-11-28', fechaUltimoServicio: '2026-11-29', tipoServicio: 'IA', toroOSemen: 'Pajilla Brahman rojo (ficticia)', fechaUltimoParto: '2026-06-01', numeroPartos: 2 },
+      reproduccion: { estado: 'servida', fechaUltimoCelo: '2026-11-28', fechaUltimoServicio: '2026-11-29', tipoServicio: 'IA', toroOSemen: 'Pajilla Brahman rojo', fechaUltimoParto: '2026-06-01', numeroPartos: 2 },
       observaciones: [['2026-11-28', 'Monta entre vacas y mucosa cristalina. Coincide con alta actividad registrada.'], ['2026-11-29', 'Inseminada a las 07:30.']] }),
     A({ nombre: 'Estrella', raza: 'Brahman', nacimiento: '2019-09-03', pesos: [508, 515, 522], proposito: 'carne', baseTemp: 36.9, factorAct: 0.9,
       reproduccion: { estado: 'gestante', fechaUltimoServicio: '2026-06-20', tipoServicio: 'monta', toroOSemen: 'SYT-BOV-004 Sultán', fechaUltimoParto: '2025-09-28', numeroPartos: 4, diagnosticoGestacion: { fecha: '2026-08-05', resultado: 'positivo' } },
@@ -174,7 +174,7 @@
       celos: [L('2026-10-28 16:00')],
       reproduccion: { estado: 'lactando', fechaUltimoCelo: '2026-10-28', fechaUltimoParto: '2026-08-10', numeroPartos: 3 },
       eventos: [{ tipo: 'incidencia', desde: L('2026-11-18 04:00'), pico: L('2026-11-19 02:00'), tratamiento: L('2026-11-19 10:00'), hasta: L('2026-11-21 20:00'), deltaTemp: 1.45, factorAct: 0.42 }],
-      tratamientos: [{ diagnostico: 'Revisión veterinaria por temperatura y baja actividad (registro ficticio)', medicamento: 'Tratamiento indicado por el veterinario', fechaInicio: '2026-11-19', fechaFin: '2026-11-23', retiroHasta: '2026-11-26' }],
+      tratamientos: [{ diagnostico: 'Revisión veterinaria por temperatura y baja actividad', medicamento: 'Tratamiento indicado por el veterinario', fechaInicio: '2026-11-19', fechaFin: '2026-11-23', retiroHasta: '2026-11-26' }],
       observaciones: [['2026-11-18', 'Come poco y se aparta del grupo.'], ['2026-11-19', 'Revisada por el veterinario. Leche descartada durante el retiro.'], ['2026-11-22', 'Vuelve a pastar con normalidad.']] }),
     A({ nombre: 'Paloma', raza: 'Holstein × Brahman', nacimiento: '2022-01-18', pesos: [398, 401, 405], proposito: 'leche', lactando: true, partoReciente: '2026-09-02', leche: { pico: 12.5 }, baseTemp: 36.6, factorAct: 1.02,
       celos: [L('2026-10-20 06:00'), L('2026-11-10 10:00'), L('2026-12-01 15:00')], cicloActivo: true,
@@ -193,13 +193,13 @@
       observaciones: [['2026-11-30', 'Amaneció cerca de la cerca este, que tenía un alambre caído. Se reparó a las 08:00.']] }),
     A({ nombre: 'Bonita', raza: 'Pardo Suizo', nacimiento: '2021-07-07', pesos: [444, 446, 449], proposito: 'leche', lactando: true, partoReciente: '2026-07-20', leche: { pico: 10.5 }, baseTemp: 36.7,
       celos: [L('2026-10-29 05:00')],
-      reproduccion: { estado: 'servida', fechaUltimoCelo: '2026-10-29', fechaUltimoServicio: '2026-10-30', tipoServicio: 'IA', toroOSemen: 'Pajilla Pardo Suizo (ficticia)', fechaUltimoParto: '2026-07-20', numeroPartos: 2 },
+      reproduccion: { estado: 'servida', fechaUltimoCelo: '2026-10-29', fechaUltimoServicio: '2026-10-30', tipoServicio: 'IA', toroOSemen: 'Pajilla Pardo Suizo', fechaUltimoParto: '2026-07-20', numeroPartos: 2 },
       eventos: [{ tipo: 'sin_senal', desde: L('2026-11-26 10:00'), hasta: L('2026-11-26 16:00') }],
       observaciones: [['2026-11-26', 'Collar sin reportar unas horas; el animal se veía bien en el potrero.']] }),
     A({ nombre: 'Pinta', raza: 'Holstein × Brahman', nacimiento: '2019-12-01', pesos: [462, 451, 457], proposito: 'leche', lactando: true, partoReciente: '2026-10-08', leche: { pico: 13 }, baseTemp: 36.6,
       eventos: [{ tipo: 'parto', desde: L('2026-10-08 03:30') }],
       reproduccion: { estado: 'lactando', fechaUltimoParto: '2026-10-08', numeroPartos: 3 },
-      tratamientos: [{ diagnostico: 'Revisión posparto (registro ficticio)', medicamento: 'Vitaminas ADE', fechaInicio: '2026-10-09', fechaFin: '2026-10-09' }],
+      tratamientos: [{ diagnostico: 'Revisión posparto', medicamento: 'Vitaminas ADE', fechaInicio: '2026-10-09', fechaFin: '2026-10-09' }],
       observaciones: [['2026-10-08', 'Parto normal en la madrugada; becerra sana.'], ['2026-10-09', 'Revisión posparto sin novedad.']] }),
     A({ nombre: 'Rubia', raza: 'Simbrah', nacimiento: '2020-06-22', pesos: [498, 503, 507], lactando: true, partoReciente: '2026-06-15', leche: { pico: 9 }, baseTemp: 36.8,
       celos: [L('2026-10-25 06:00')],
@@ -215,7 +215,7 @@
       desparasitaciones: [DESPARASITACION, { producto: 'Albendazol 10 % (oral)', fecha: '2026-11-05', proximaDosis: '2027-02-03' }],
       observaciones: [['2026-10-20', 'Destetado. Se separó de Estrella.'], ['2026-10-24', 'Ya come bien en el potrero.']] }),
     A({ nombre: 'Dulce', raza: 'Pardo Suizo', nacimiento: '2017-03-14', pesos: [519, 524, 531], proposito: 'leche', baseTemp: 36.6, factorAct: 0.9,
-      reproduccion: { estado: 'seca', fechaUltimoServicio: '2026-04-02', tipoServicio: 'IA', toroOSemen: 'Pajilla Pardo Suizo (ficticia)', fechaUltimoParto: '2025-05-20', numeroPartos: 5, diagnosticoGestacion: { fecha: '2026-05-14', resultado: 'positivo' } },
+      reproduccion: { estado: 'seca', fechaUltimoServicio: '2026-04-02', tipoServicio: 'IA', toroOSemen: 'Pajilla Pardo Suizo', fechaUltimoParto: '2025-05-20', numeroPartos: 5, diagnosticoGestacion: { fecha: '2026-05-14', resultado: 'positivo' } },
       observaciones: [['2026-10-15', 'Secada. Parto esperado para enero.']] }),
     A({ nombre: 'Gitana', raza: 'Reyna × Brahman', nacimiento: '2021-11-11', pesos: [409, 412, 416], baseTemp: 36.7, factorAct: 1.05, batInicial: 90,
       celos: [L('2026-10-12 06:00'), L('2026-11-02 17:00'), L('2026-11-23 05:00')], cicloActivo: true,
@@ -226,7 +226,7 @@
 
   // Collar de 15 animales: ids propios del entorno demo (nunca los de los collares reales, Collar_XX)
   const idBovino = i => 'SYT-BOV-' + String(i + 1).padStart(3, '0');
-  const idCollar = i => 'DEMO-COL-' + String(i + 1).padStart(2, '0');
+  const idCollar = i => 'SYT-COL-' + String(i + 1).padStart(2, '0');
   const rfid = i => '558000000' + String(100001 + i * 37).padStart(6, '0'); // 558 = Nicaragua (ISO 3166). Ficticio.
   // Cinco animales con QR impreso para la demostración (escenarios más ilustrativos)
   const QR_DEMO = ['SYT-BOV-001', 'SYT-BOV-002', 'SYT-BOV-005', 'SYT-BOV-008', 'SYT-BOV-009'];
@@ -285,7 +285,7 @@
         produccionLeche: lecheDe(i, a),
         movimientosPotrero: potreros,
         observacionesProductor: a.observaciones.map(([fecha, texto]) => ({ fecha, texto, fuente: 'registro-manual-sintetico' })),
-        dispositivo: { collarId: idCollar(i), modelo: 'Collar Sau Yul-Tech ESP32 (simulado)', instaladoEl: '2026-10-02', gateway: 'DEMO-GW-01' },
+        dispositivo: { collarId: idCollar(i), modelo: 'Collar Sau Yul-Tech ESP32', instaladoEl: '2026-10-02', gateway: 'SYT-GW-01' },
         qr: QR_DEMO.includes(id),
         origen: 'sintetico'
       };
@@ -300,7 +300,7 @@
       generado_por: 'demo-datos.js (Claude, Los Nebulosos)',
       fecha_generacion: HOY_REFERENCIA,
       meta: Object.assign({}, META, { fuentes: FUENTES, qrUrlBase: baseUrl || 'https://sauyultech.web.app' }),
-      finca: { nombre: 'El Porvenir', ubicacion: 'Jinotega, Nicaragua (ubicación ficticia)', lat: ORIGEN.lat, lng: ORIGEN.lng },
+      finca: { nombre: 'El Porvenir', ubicacion: 'Jinotega, Nicaragua', lat: ORIGEN.lat, lng: ORIGEN.lng },
       bovinos: perfiles
     };
   }

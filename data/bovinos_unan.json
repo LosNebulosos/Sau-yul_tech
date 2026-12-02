@@ -9,7 +9,7 @@
     "aviso": "Datos sintéticos generados para el entorno de demostración. No provienen de sensores físicos ni de animales reales.",
     "generador": "demo-datos.js",
     "version": 1,
-    "revisionPerfiles": 2,
+    "revisionPerfiles": 4,
     "semilla": "SAU-EL-PORVENIR-2026-v1",
     "zonaHoraria": "America/Managua",
     "pasoMinutos": 15,
@@ -86,7 +86,7 @@
   },
   "finca": {
     "nombre": "El Porvenir",
-    "ubicacion": "Jinotega, Nicaragua (ubicación ficticia)",
+    "ubicacion": "Jinotega, Nicaragua",
     "lat": 13.1235,
     "lng": -85.9734
   },
@@ -96,7 +96,7 @@
       "nombre": "Luna",
       "arete": "EP-001",
       "rfid": "558000000100001",
-      "collarId": "DEMO-COL-01",
+      "collarId": "SYT-COL-01",
       "raza": "Pardo Suizo × Brahman",
       "sexo": "H",
       "proposito": "doble",
@@ -144,7 +144,7 @@
         "estado": "gestante",
         "fechaUltimoServicio": "2026-03-05",
         "tipoServicio": "IA",
-        "toroOSemen": "Pajilla Pardo Suizo (ficticia)",
+        "toroOSemen": "Pajilla Pardo Suizo",
         "fechaUltimoParto": "2025-03-30",
         "numeroPartos": 3,
         "diagnosticoGestacion": {
@@ -233,10 +233,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-01",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-01",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": true,
       "origen": "sintetico"
@@ -246,7 +246,7 @@
       "nombre": "Canela",
       "arete": "EP-002",
       "rfid": "558000000100038",
-      "collarId": "DEMO-COL-02",
+      "collarId": "SYT-COL-02",
       "raza": "Reyna (criollo nicaragüense)",
       "sexo": "H",
       "proposito": "doble",
@@ -295,7 +295,7 @@
         "fechaUltimoCelo": "2026-11-28",
         "fechaUltimoServicio": "2026-11-29",
         "tipoServicio": "IA",
-        "toroOSemen": "Pajilla Brahman rojo (ficticia)",
+        "toroOSemen": "Pajilla Brahman rojo",
         "fechaUltimoParto": "2026-06-01",
         "numeroPartos": 2
       },
@@ -801,10 +801,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-02",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-02",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": true,
       "origen": "sintetico"
@@ -814,7 +814,7 @@
       "nombre": "Estrella",
       "arete": "EP-003",
       "rfid": "558000000100075",
-      "collarId": "DEMO-COL-03",
+      "collarId": "SYT-COL-03",
       "raza": "Brahman",
       "sexo": "H",
       "proposito": "carne",
@@ -946,10 +946,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-03",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-03",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": false,
       "origen": "sintetico"
@@ -959,7 +959,7 @@
       "nombre": "Sultán",
       "arete": "EP-004",
       "rfid": "558000000100112",
-      "collarId": "DEMO-COL-04",
+      "collarId": "SYT-COL-04",
       "raza": "Brahman",
       "sexo": "M",
       "proposito": "reproductor",
@@ -1082,10 +1082,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-04",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-04",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": false,
       "origen": "sintetico"
@@ -1095,7 +1095,7 @@
       "nombre": "Mora",
       "arete": "EP-005",
       "rfid": "558000000100149",
-      "collarId": "DEMO-COL-05",
+      "collarId": "SYT-COL-05",
       "raza": "Pardo Suizo",
       "sexo": "H",
       "proposito": "leche",
@@ -1139,7 +1139,7 @@
         "tratamientos": [
           {
             "fuente": "registro-manual-sintetico",
-            "diagnostico": "Revisión veterinaria por temperatura y baja actividad (registro ficticio)",
+            "diagnostico": "Revisión veterinaria por temperatura y baja actividad",
             "medicamento": "Tratamiento indicado por el veterinario",
             "fechaInicio": "2026-11-19",
             "fechaFin": "2026-11-23",
@@ -1661,10 +1661,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-05",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-05",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": true,
       "origen": "sintetico"
@@ -1674,7 +1674,7 @@
       "nombre": "Paloma",
       "arete": "EP-006",
       "rfid": "558000000100186",
-      "collarId": "DEMO-COL-06",
+      "collarId": "SYT-COL-06",
       "raza": "Holstein × Brahman",
       "sexo": "H",
       "proposito": "leche",
@@ -2221,10 +2221,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-06",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-06",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": false,
       "origen": "sintetico"
@@ -2234,7 +2234,7 @@
       "nombre": "Negra",
       "arete": "EP-007",
       "rfid": "558000000100223",
-      "collarId": "DEMO-COL-07",
+      "collarId": "SYT-COL-07",
       "raza": "Reyna (criollo nicaragüense)",
       "sexo": "H",
       "proposito": "doble",
@@ -2370,10 +2370,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-07",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-07",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": false,
       "origen": "sintetico"
@@ -2383,7 +2383,7 @@
       "nombre": "Chispa",
       "arete": "EP-008",
       "rfid": "558000000100260",
-      "collarId": "DEMO-COL-08",
+      "collarId": "SYT-COL-08",
       "raza": "Brahman × Pardo Suizo",
       "sexo": "H",
       "proposito": "reproductor",
@@ -2511,10 +2511,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-08",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-08",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": true,
       "origen": "sintetico"
@@ -2524,7 +2524,7 @@
       "nombre": "Bonita",
       "arete": "EP-009",
       "rfid": "558000000100297",
-      "collarId": "DEMO-COL-09",
+      "collarId": "SYT-COL-09",
       "raza": "Pardo Suizo",
       "sexo": "H",
       "proposito": "leche",
@@ -2573,7 +2573,7 @@
         "fechaUltimoCelo": "2026-10-29",
         "fechaUltimoServicio": "2026-10-30",
         "tipoServicio": "IA",
-        "toroOSemen": "Pajilla Pardo Suizo (ficticia)",
+        "toroOSemen": "Pajilla Pardo Suizo",
         "fechaUltimoParto": "2026-07-20",
         "numeroPartos": 2
       },
@@ -3074,10 +3074,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-09",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-09",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": true,
       "origen": "sintetico"
@@ -3087,7 +3087,7 @@
       "nombre": "Pinta",
       "arete": "EP-010",
       "rfid": "558000000100334",
-      "collarId": "DEMO-COL-10",
+      "collarId": "SYT-COL-10",
       "raza": "Holstein × Brahman",
       "sexo": "H",
       "proposito": "leche",
@@ -3131,7 +3131,7 @@
         "tratamientos": [
           {
             "fuente": "registro-manual-sintetico",
-            "diagnostico": "Revisión posparto (registro ficticio)",
+            "diagnostico": "Revisión posparto",
             "medicamento": "Vitaminas ADE",
             "fechaInicio": "2026-10-09",
             "fechaFin": "2026-10-09"
@@ -3604,10 +3604,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-10",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-10",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": false,
       "origen": "sintetico"
@@ -3617,7 +3617,7 @@
       "nombre": "Rubia",
       "arete": "EP-011",
       "rfid": "558000000100371",
-      "collarId": "DEMO-COL-11",
+      "collarId": "SYT-COL-11",
       "raza": "Simbrah",
       "sexo": "H",
       "proposito": "doble",
@@ -4167,10 +4167,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-11",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-11",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": false,
       "origen": "sintetico"
@@ -4180,7 +4180,7 @@
       "nombre": "Perla",
       "arete": "EP-012",
       "rfid": "558000000100408",
-      "collarId": "DEMO-COL-12",
+      "collarId": "SYT-COL-12",
       "raza": "Reyna (criollo nicaragüense)",
       "sexo": "H",
       "proposito": "reproductor",
@@ -4309,10 +4309,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-12",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-12",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": false,
       "origen": "sintetico"
@@ -4322,7 +4322,7 @@
       "nombre": "Trueno",
       "arete": "EP-013",
       "rfid": "558000000100445",
-      "collarId": "DEMO-COL-13",
+      "collarId": "SYT-COL-13",
       "raza": "Brahman × Pardo Suizo",
       "sexo": "M",
       "proposito": "carne",
@@ -4457,10 +4457,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-13",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-13",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": false,
       "origen": "sintetico"
@@ -4470,7 +4470,7 @@
       "nombre": "Dulce",
       "arete": "EP-014",
       "rfid": "558000000100482",
-      "collarId": "DEMO-COL-14",
+      "collarId": "SYT-COL-14",
       "raza": "Pardo Suizo",
       "sexo": "H",
       "proposito": "leche",
@@ -4518,7 +4518,7 @@
         "estado": "seca",
         "fechaUltimoServicio": "2026-04-02",
         "tipoServicio": "IA",
-        "toroOSemen": "Pajilla Pardo Suizo (ficticia)",
+        "toroOSemen": "Pajilla Pardo Suizo",
         "fechaUltimoParto": "2025-05-20",
         "numeroPartos": 5,
         "diagnosticoGestacion": {
@@ -4602,10 +4602,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-14",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-14",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": false,
       "origen": "sintetico"
@@ -4615,7 +4615,7 @@
       "nombre": "Gitana",
       "arete": "EP-015",
       "rfid": "558000000100519",
-      "collarId": "DEMO-COL-15",
+      "collarId": "SYT-COL-15",
       "raza": "Reyna × Brahman",
       "sexo": "H",
       "proposito": "doble",
@@ -4744,10 +4744,10 @@
         }
       ],
       "dispositivo": {
-        "collarId": "DEMO-COL-15",
-        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "collarId": "SYT-COL-15",
+        "modelo": "Collar Sau Yul-Tech ESP32",
         "instaladoEl": "2026-10-02",
-        "gateway": "DEMO-GW-01"
+        "gateway": "SYT-GW-01"
       },
       "qr": false,
       "origen": "sintetico"

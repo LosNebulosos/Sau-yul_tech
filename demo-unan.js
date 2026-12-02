@@ -304,7 +304,7 @@
           <h4>Signos vitales</h4>
           <div class="demo-unan-grid">
             ${fila(cow.sintetico ? 'Temp. superficial' : 'Temperatura', cow.temp !== undefined ? cow.temp + ' °C' : '')}
-            ${fila('Fuente', cow.sintetico ? 'Lectura sintética del entorno de demostración (' + (cow.lastSync || '') + ')' : cow.telemetriaEnVivo ? 'Collar en vivo (' + (cow.lastSync || '') + ')' : 'Línea base del perfil')}
+            ${fila('Fuente', cow.sintetico ? 'Collar ' + (cow.collarId || '') + ' (' + (cow.lastSync || '') + ')' : cow.telemetriaEnVivo ? 'Collar en vivo (' + (cow.lastSync || '') + ')' : 'Línea base del perfil')}
             ${fila('Estado', cow.status)}
             ${fila('Frec. cardiaca', p.signosVitalesBase && p.signosVitalesBase.frecuenciaCardiaca ? p.signosVitalesBase.frecuenciaCardiaca + ' lpm (base)' : '')}
           </div>

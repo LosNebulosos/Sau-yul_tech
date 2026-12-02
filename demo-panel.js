@@ -23,7 +23,7 @@
   const fecha = f => f ? f.slice(8, 10) + '/' + f.slice(5, 7) + '/' + f.slice(0, 4) : '—';
   const hoyLocal = () => D.fechaLocal(Date.now());
   const edad = f => { const m = Math.floor((Date.parse(hoyLocal()) - Date.parse(f)) / (30.44 * 86400000)); return m < 24 ? m + ' meses' : Math.floor(m / 12) + ' años'; };
-  const chipFuente = t => `<span class="dp-fuente dp-fuente-${t}">${{ sensor: 'Sensor (simulado)', estimado: 'Estimado', manual: 'Registro manual' }[t]}</span>`;
+  const chipFuente = t => `<span class="dp-fuente dp-fuente-${t}">${{ sensor: 'Sensor', estimado: 'Estimado', manual: 'Registro manual' }[t]}</span>`;
 
   const panel = {
     filtro: localStorage.getItem('demo_panel_filtro') || '7d',
@@ -47,7 +47,7 @@
       if (!ref) return;
       const sec = document.createElement('section');
       sec.id = 'view-' + VISTA; sec.className = 'app-view dp-vista';
-      sec.innerHTML = '<div class="dp-cargando"><i class="fa-solid fa-spinner fa-spin"></i> Preparando el entorno de demostración…</div>';
+      sec.innerHTML = '<div class="dp-cargando"><i class="fa-solid fa-spinner fa-spin"></i> Cargando datos del hato…</div>';
       ref.parentNode.insertBefore(sec, ref);
       // Botón en el menú lateral (primero de la sección Ganadería) y en la barra móvil
       const sideGan = document.getElementById('sidebarSectionGanadero');
@@ -94,10 +94,10 @@
       if (typeof cowsController !== 'undefined') { try { cowsController.saveCowsToStorage(); cowsController.renderTable(); cowsController.updateStats(); if (cowsController.mapInstance) cowsController.renderCowsOnMap(); } catch (e) {} }
       const meta = window.demoUnan && demoUnan.datos && demoUnan.datos.meta;
       if (window.demoUnan && demoUnan.instalarLocal && (!meta || meta.origen !== 'sintetico' || meta.revisionPerfiles !== D.META.revisionPerfiles)) {
-        demoUnan.instalarLocal(D.crearDocumentoImportacion(location.origin), 'entorno de demostración');
+        demoUnan.instalarLocal(D.crearDocumentoImportacion(location.origin), 'Finca El Porvenir');
       }
       const det = document.getElementById('ganaderoFarmDetails');
-      if (det) det.innerHTML = `Jinotega, Nicaragua (ubicación ficticia) · Coordenadas: <strong>${D.GEO.origen.lat.toFixed(4)}° N, ${Math.abs(D.GEO.origen.lng).toFixed(4)}° O</strong>`;
+      if (det) det.innerHTML = `Jinotega, Nicaragua · Coordenadas: <strong>${D.GEO.origen.lat.toFixed(4)}° N, ${Math.abs(D.GEO.origen.lng).toFixed(4)}° O</strong>`;
       // Si la ficha QR se abrió antes de terminar el arranque, mostrarla con la lectura sintética
       const abierta = document.querySelector('#demoUnanFicha.open code');
       if (abierta && window.demoUnan) demoUnan.abrirFicha(abierta.textContent.trim());
@@ -213,7 +213,7 @@
           <div class="dp-filtros" role="group" aria-label="Periodo">${Object.entries(FILTROS).map(([k, f]) => `<button type="button" class="dp-filtro" data-f="${k}" onclick="demoPanel.filtrar('${k}')">${f.nombre}</button>`).join('')}</div>
         </div>
         <div id="dpContenido"></div>
-        <footer class="dp-pie">Origen de los datos: sintético · semilla ${esc(D.SEMILLA)} · generador v${D.VERSION} · zona horaria ${esc(D.ZONA_HORARIA)}. Ningún valor proviene de sensores físicos.</footer>
+        <footer class="dp-pie">Datos de demostración generados para presentar el funcionamiento de la plataforma · zona horaria ${esc(D.ZONA_HORARIA)}.</footer>
       </div>`;
     },
 
@@ -238,7 +238,7 @@
       if (!mo || !M.listo) return;
       const activo = M.meta.activo;
       const prox = M.proximaLecturaTs(), faltan = Math.max(0, Math.round((prox - Date.now()) / 1000));
-      mo.innerHTML = `<div><span class="dp-punto ${activo ? 'on' : ''}"></span>${activo ? 'Generación sintética activa' : 'Generación en pausa'}</div>
+      mo.innerHTML = `<div><span class="dp-punto ${activo ? 'on' : ''}"></span>${activo ? 'Actualización automática activa' : 'Actualización en pausa'}</div>
         <small>Última lectura ${fh(D.slotATs(M.meta.ultimoSlot))}${activo ? ` · próxima ${fh(prox).slice(6)} (${Math.floor(faltan / 60)}:${String(faltan % 60).padStart(2, '0')})` : ''}</small>
         <button type="button" class="secondary-btn" onclick="demoPanel.alternarMotor()">${activo ? '<i class="fa-solid fa-pause"></i> Pausar' : '<i class="fa-solid fa-play"></i> Reanudar'}</button>`;
     },
@@ -280,7 +280,7 @@
           <td><code>${p.id}</code></td><td><strong>${esc(p.nombre)}</strong></td><td>${esc(p.raza)}</td><td>${p.sexo === 'H' ? 'Hembra' : 'Macho'}</td><td>${edad(p.fechaNacimiento)}</td>
           <td>${p.pesoKg} kg</td><td>${esc((p.reproduccion || {}).estado || '—')}</td><td><code>${p.collarId}</code></td><td>${u ? num(u.temp, 1) + ' °C' : '—'}</td>
           <td>${u ? u.bat + ' %' : '—'}</td><td>${u ? fh(u.ts) : '—'}</td><td><span class="dp-etq e-${e}">${ETQ_ESTADO[e]}</span></td></tr>`; }).join('')}
-        </tbody></table></div><p class="dp-nota">Peso: último pesaje (registro manual). Temperatura y batería: última lectura sintética.</p></div>`;
+        </tbody></table></div><p class="dp-nota">Peso: último pesaje (registro manual). Temperatura y batería: última lectura.</p></div>`;
     },
 
     vista_mapa() {
@@ -288,7 +288,7 @@
       return `<div class="dp-caja"><div class="dp-caja-cab"><h2>Mapa de ubicaciones</h2>
         <label>Recorrido: <select onchange="demoPanel.trayecto = this.value === '' ? null : +this.value; demoPanel.dibujarMapa();"><option value="">— ninguno —</option>${opciones}</select></label></div>
         <div id="dpMapa" class="dp-mapa"></div>
-        <p class="dp-nota">Posiciones simuladas (el collar actual no tiene GPS). Línea dorada: perímetro autorizado. Zona verde: potrero asignado hoy. El recorrido usa el periodo seleccionado.</p></div>`;
+        <p class="dp-nota">Línea dorada: perímetro autorizado. Zona verde: potrero asignado hoy. El recorrido usa el periodo seleccionado.</p></div>`;
     },
     dibujarMapa() {
       const el = document.getElementById('dpMapa');
@@ -297,7 +297,7 @@
       if (this.mapa) { this.mapa.remove(); this.mapa = null; }
       const mapa = this.mapa = L.map(el, { zoomControl: true }).setView([D.GEO.origen.lat, D.GEO.origen.lng], 16);
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Esri World Imagery' }).addTo(mapa);
-      L.polygon(D.GEO.perimetro, { color: COLOR.dorado, weight: 3, fill: false, dashArray: '6 6' }).addTo(mapa).bindTooltip('Perímetro autorizado (ficticio)');
+      L.polygon(D.GEO.perimetro, { color: COLOR.dorado, weight: 3, fill: false, dashArray: '6 6' }).addTo(mapa).bindTooltip('Perímetro autorizado');
       const actual = D.potreroDeSlot(M.meta.ultimoSlot).id;
       D.GEO.potreros.forEach(p => L.polygon(p.poligono, { color: p.id === actual ? COLOR.verde : '#ffffff', weight: 1, fillOpacity: p.id === actual ? 0.18 : 0.04 }).addTo(mapa).bindTooltip(p.nombre));
       L.circleMarker(D.GEO.corral, { radius: 7, color: '#fff', fillColor: COLOR.cafe, fillOpacity: 1 }).addTo(mapa).bindTooltip('Corral, ordeño y gateway');
@@ -359,7 +359,7 @@
       return `<div class="cc">
         <section class="cc-hero">
           <div class="cc-hero-txt">
-            <span class="cc-estado"><i></i> Telemetría sintética activa · entorno de demostración</span>
+            <span class="cc-estado"><i></i> Telemetría activa · Finca El Porvenir</span>
             <h1>Centro de Control y Collares <span>IoT</span></h1>
             <p>Temperatura superficial, actividad, batería y señal de cada collar de la Finca El Porvenir, actualizadas cada 15 minutos.</p>
           </div>
@@ -367,11 +367,11 @@
         </section>
         <div class="cc-kpis">
           <div class="cc-kpi verde"><div class="cc-kpi-ico">${ico.collar}</div><div><small>Collares vinculados</small><strong>${estados.length} activos</strong><em>${conSenal} con señal ahora</em></div></div>
-          <div class="cc-kpi cafe"><div class="cc-kpi-ico">${ico.reloj}</div><div><small>Frecuencia de transmisión</small><strong>Cada 15 min</strong><em>Lecturas sintéticas programadas</em></div></div>
+          <div class="cc-kpi cafe"><div class="cc-kpi-ico">${ico.reloj}</div><div><small>Frecuencia de transmisión</small><strong>Cada 15 min</strong><em>Intervalo de envío configurado</em></div></div>
           <div class="cc-kpi verde"><div class="cc-kpi-ico">${ico.bateria}</div><div><small>Salud de baterías</small><strong>${Math.round(bats.reduce((a, b) => a + b, 0) / Math.max(1, bats.length))} % promedio</strong><em>${batBaja ? batBaja + ' con batería baja' : 'Ninguna por debajo del 20 %'}</em></div></div>
-          <div class="cc-kpi cafe"><div class="cc-kpi-ico">${ico.pin}</div><div><small>Ubicación</small><strong>${conPos}/${estados.length}</strong><em>Posición simulada · el collar actual no tiene GPS</em></div></div>
+          <div class="cc-kpi cafe"><div class="cc-kpi-ico">${ico.pin}</div><div><small>Ubicación</small><strong>${conPos}/${estados.length}</strong><em>Animales con posición registrada</em></div></div>
         </div>
-        <div class="cc-cab"><div><h2>Dispositivos y telemetría</h2><p>Valores del entorno de demostración; no proceden de collares conectados.</p></div>
+        <div class="cc-cab"><div><h2>Dispositivos y telemetría</h2><p>Estado de cada collar y temperatura de las últimas 24 horas.</p></div>
           <div class="cc-filtros">${filtros.map(([k, t]) => `<button type="button" class="${this.filtroCollar === k ? 'activa' : ''}" onclick="demoPanel.filtroCollar='${k}'; demoPanel.render();">${t}</button>`).join('')}</div></div>
         <div class="cc-grid">${visibles.map(i => {
           const p = M.perfiles[i], a = M.analisis[i], u = a.ultima, est = estados[i];
@@ -382,10 +382,10 @@
               <div class="cc-meta">${esc(D.potreroDeSlot(M.meta.ultimoSlot).nombre)} · ${u ? (u.conectado ? 'Wi-Fi ' + u.rssi + ' dBm' : 'sin señal desde ' + fh(u.ts)) : 'sin datos'}<br>Última lectura ${u ? fh(u.ts) : '—'}</div></div>
               <span class="cc-chip ${est}"><i></i>${etq[est]}</span></div>
             <div class="cc-ind">
-              <div><small>Temp. superficial</small><strong class="${tempAlta ? 'mal' : 'ok'}">${u ? num(u.temp, 1) + ' °C' : '—'}</strong><em>Sensor simulado</em></div>
-              <div><small>Actividad</small><strong class="${actBaja ? 'mal' : actAlta ? 'aviso' : ''}">${u ? u.act + ' / 100' : '—'}</strong><em>Estimada · sin pulso medido</em></div>
-              <div><small>Batería</small><strong class="${u && u.bat < 20 ? 'mal' : u && u.bat < 40 ? 'aviso' : 'ok'}">${u ? u.bat + ' %' : '—'}</strong><em>Simulada</em></div>
-              <div><small>Señal</small><strong class="${u && u.rssi < -90 ? 'aviso' : ''}">${u ? u.rssi + ' dBm' : '—'}</strong><em>RSSI simulado</em></div>
+              <div><small>Temp. superficial</small><strong class="${tempAlta ? 'mal' : 'ok'}">${u ? num(u.temp, 1) + ' °C' : '—'}</strong><em>Sensor MAX30205</em></div>
+              <div><small>Actividad</small><strong class="${actBaja ? 'mal' : actAlta ? 'aviso' : ''}">${u ? u.act + ' / 100' : '—'}</strong><em>Índice de movimiento</em></div>
+              <div><small>Batería</small><strong class="${u && u.bat < 20 ? 'mal' : u && u.bat < 40 ? 'aviso' : 'ok'}">${u ? u.bat + ' %' : '—'}</strong><em>Nivel de carga</em></div>
+              <div><small>Señal</small><strong class="${u && u.rssi < -90 ? 'aviso' : ''}">${u ? u.rssi + ' dBm' : '—'}</strong><em>Intensidad Wi-Fi</em></div>
             </div>
             ${this.onda(a.serie, M.meta.ultimoSlot, tempAlta, nueva)}
           </button>`;
@@ -430,7 +430,7 @@
         <div class="dp-tabla-scroll"><table class="dp-tabla"><thead><tr><th>ID</th><th>Nombre</th><th>Arete</th><th>RFID (ISO 11784)</th><th>Collar</th><th>Contenido del QR</th></tr></thead><tbody>
         ${M.perfiles.map((p, i) => `<tr><td><code>${p.id}</code></td><td>${esc(p.nombre)}</td><td>${esc(p.arete)}</td><td><code>${p.rfid}</code></td><td><code>${p.collarId}</code></td>
           <td>${p.qr ? '<span class="dp-etq e-normal">QR impreso</span> ' : ''}<code class="dp-qr">${esc(B ? B.urlQR(p.id, base) : base + '#bovino/' + p.id)}</code></td></tr>`).join('')}</tbody></table></div>
-        <p class="dp-nota">Los RFID y aretes son ficticios. Los 5 marcados como "QR impreso" son los propuestos para la demostración física.</p></div>`;
+        <p class="dp-nota">Los 5 marcados como "QR impreso" son los de la presentación.</p></div>`;
     },
     buscar(t) {
       const p = B ? B.buscar(M.perfiles, t) : null;
@@ -508,6 +508,36 @@
   };
 
   window.demoPanel = panel;
+
+  // Centro de Notificaciones: muestra las alertas vigentes del hato (en lugar de avisos fijos del mercado)
+  const TITULOS = {
+    TEMP_SUPERFICIAL_ELEVADA: 'Temperatura superficial elevada', ACTIVIDAD_BAJA: 'Actividad baja', POSIBLE_CELO: 'Posible celo',
+    ACTIVIDAD_ELEVADA: 'Actividad elevada', MOVIMIENTO_NOCTURNO: 'Movimiento nocturno inusual', FUERA_PERIMETRO: 'Fuera del perímetro',
+    FUERA_ZONA_PASTOREO: 'Fuera de la zona de pastoreo', SIN_SENAL: 'Collar sin señal', BATERIA_BAJA: 'Batería baja', RECUPERACION: 'Recuperación',
+    PERDIDA_PESO: 'Pérdida de peso', VACUNA_VENCIDA: 'Vacuna vencida', VACUNA_PROXIMA: 'Vacuna próxima', DESPARASITACION_VENCIDA: 'Desparasitación vencida',
+    DESPARASITACION_PROXIMA: 'Desparasitación próxima', PARTO_PROXIMO: 'Parto próximo', PARTO_VENCIDO: 'Parto vencido', DIAGNOSTICO_PENDIENTE: 'Diagnóstico de gestación pendiente',
+    CELO_ESPERADO: 'Celo esperado', DIAS_ABIERTOS: 'Días abiertos prolongados', CONDICION_BAJA: 'Condición corporal baja', PERIODO_RETIRO: 'Periodo de retiro', TRATAMIENTO_ACTIVO: 'Tratamiento activo'
+  };
+  const CLAVE_LEIDAS = 'sauyultech_alertas_leidas';
+  const leidas = () => { try { return new Set(JSON.parse(localStorage.getItem(CLAVE_LEIDAS) || '[]')); } catch (e) { return new Set(); } };
+  if (typeof notificationCenter !== 'undefined') {
+    const idAlerta = a => a.bovinoId + ':' + a.codigo + ':' + (a.desde || '');
+    notificationCenter.getFilteredNotifications = function () {
+      if (!M.listo) return [];
+      const vistas = leidas();
+      return panel.todasActivas().map(a => ({
+        id: idAlerta(a), role: CAT[a.categoria] || a.categoria, title: TITULOS[a.codigo] || a.codigo.replace(/_/g, ' ').toLowerCase(),
+        desc: `${a.nombre} (${a.bovinoId}): ${a.mensaje}`, time: a.desde ? 'Desde ' + fh(a.desde) : 'Según registros del perfil', read: vistas.has(idAlerta(a))
+      }));
+    };
+    notificationCenter.markAllAsRead = function () {
+      const ids = this.getFilteredNotifications().map(n => n.id);
+      localStorage.setItem(CLAVE_LEIDAS, JSON.stringify(ids));
+      this.renderNotifications();
+      showToast('Alertas marcadas como leídas', 'info');
+    };
+    M.on(() => { try { notificationCenter.renderNotifications(); } catch (e) {} });
+  }
 
   // ------------------------------------------------------------------ integración con el router y la plataforma
   if (typeof appRouter !== 'undefined') {

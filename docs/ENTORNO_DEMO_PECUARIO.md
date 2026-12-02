@@ -2,7 +2,7 @@
 
 > **Todos los datos de este entorno son sintéticos.** No provienen de sensores físicos, de animales reales ni de una investigación en finca. Los resultados de pruebas de este documento son pruebas de **software**.
 
-Rama `demo-unan-pecuario`. No modifica `main`, las credenciales, los collares reales (`Collar_XX`) ni datos de producción. Los collares del entorno usan otros identificadores (`DEMO-COL-XX`).
+Rama `demo-unan-pecuario`. No modifica `main`, las credenciales, los collares reales (`Collar_XX`) ni datos de producción. Los collares del entorno usan otros identificadores (`SYT-COL-XX`).
 
 ## 1. Esquema de datos
 
@@ -86,21 +86,21 @@ Es el mismo `sauyultech-bovinos` v1 (ver `docs/DEMO_UNAN_PECUARIO.md` y `data/bo
 
 | ID | Nombre | Raza | Sexo | Nacimiento | Peso (30/11) | Estado reproductivo | Arete | RFID (ficticio) | Collar |
 |---|---|---|---|---|---|---|---|---|---|
-| SYT-BOV-001 | Luna | Pardo Suizo × Brahman | H | 2020-04-12 | 484 kg | gestante | EP-001 | 558000000100001 | DEMO-COL-01 |
-| SYT-BOV-002 | Canela | Reyna (criollo nicaragüense) | H | 2021-02-20 | 397 kg | servida | EP-002 | 558000000100038 | DEMO-COL-02 |
-| SYT-BOV-003 | Estrella | Brahman | H | 2019-09-03 | 522 kg | gestante | EP-003 | 558000000100075 | DEMO-COL-03 |
-| SYT-BOV-004 | Sultán | Brahman | M | 2018-11-15 | 826 kg | no aplica | EP-004 | 558000000100112 | DEMO-COL-04 |
-| SYT-BOV-005 | Mora | Pardo Suizo | H | 2020-10-01 | 441 kg | lactando | EP-005 | 558000000100149 | DEMO-COL-05 |
-| SYT-BOV-006 | Paloma | Holstein × Brahman | H | 2022-01-18 | 405 kg | lactando | EP-006 | 558000000100186 | DEMO-COL-06 |
-| SYT-BOV-007 | Negra | Reyna (criollo nicaragüense) | H | 2016-05-30 | 404 kg | vacía | EP-007 | 558000000100223 | DEMO-COL-07 |
-| SYT-BOV-008 | Chispa | Brahman × Pardo Suizo | H | 2024-03-10 | 313 kg | vacía | EP-008 | 558000000100260 | DEMO-COL-08 |
-| SYT-BOV-009 | Bonita | Pardo Suizo | H | 2021-07-07 | 449 kg | servida | EP-009 | 558000000100297 | DEMO-COL-09 |
-| SYT-BOV-010 | Pinta | Holstein × Brahman | H | 2019-12-01 | 457 kg | lactando | EP-010 | 558000000100334 | DEMO-COL-10 |
-| SYT-BOV-011 | Rubia | Simbrah | H | 2020-06-22 | 507 kg | servida | EP-011 | 558000000100371 | DEMO-COL-11 |
-| SYT-BOV-012 | Perla | Reyna (criollo nicaragüense) | H | 2024-08-02 | 284 kg | vacía | EP-012 | 558000000100408 | DEMO-COL-12 |
-| SYT-BOV-013 | Trueno | Brahman × Pardo Suizo | M | 2025-09-28 | 250 kg | no aplica | EP-013 | 558000000100445 | DEMO-COL-13 |
-| SYT-BOV-014 | Dulce | Pardo Suizo | H | 2017-03-14 | 531 kg | seca (gestante) | EP-014 | 558000000100482 | DEMO-COL-14 |
-| SYT-BOV-015 | Gitana | Reyna × Brahman | H | 2021-11-11 | 416 kg | vacía | EP-015 | 558000000100519 | DEMO-COL-15 |
+| SYT-BOV-001 | Luna | Pardo Suizo × Brahman | H | 2020-04-12 | 484 kg | gestante | EP-001 | 558000000100001 | SYT-COL-01 |
+| SYT-BOV-002 | Canela | Reyna (criollo nicaragüense) | H | 2021-02-20 | 397 kg | servida | EP-002 | 558000000100038 | SYT-COL-02 |
+| SYT-BOV-003 | Estrella | Brahman | H | 2019-09-03 | 522 kg | gestante | EP-003 | 558000000100075 | SYT-COL-03 |
+| SYT-BOV-004 | Sultán | Brahman | M | 2018-11-15 | 826 kg | no aplica | EP-004 | 558000000100112 | SYT-COL-04 |
+| SYT-BOV-005 | Mora | Pardo Suizo | H | 2020-10-01 | 441 kg | lactando | EP-005 | 558000000100149 | SYT-COL-05 |
+| SYT-BOV-006 | Paloma | Holstein × Brahman | H | 2022-01-18 | 405 kg | lactando | EP-006 | 558000000100186 | SYT-COL-06 |
+| SYT-BOV-007 | Negra | Reyna (criollo nicaragüense) | H | 2016-05-30 | 404 kg | vacía | EP-007 | 558000000100223 | SYT-COL-07 |
+| SYT-BOV-008 | Chispa | Brahman × Pardo Suizo | H | 2024-03-10 | 313 kg | vacía | EP-008 | 558000000100260 | SYT-COL-08 |
+| SYT-BOV-009 | Bonita | Pardo Suizo | H | 2021-07-07 | 449 kg | servida | EP-009 | 558000000100297 | SYT-COL-09 |
+| SYT-BOV-010 | Pinta | Holstein × Brahman | H | 2019-12-01 | 457 kg | lactando | EP-010 | 558000000100334 | SYT-COL-10 |
+| SYT-BOV-011 | Rubia | Simbrah | H | 2020-06-22 | 507 kg | servida | EP-011 | 558000000100371 | SYT-COL-11 |
+| SYT-BOV-012 | Perla | Reyna (criollo nicaragüense) | H | 2024-08-02 | 284 kg | vacía | EP-012 | 558000000100408 | SYT-COL-12 |
+| SYT-BOV-013 | Trueno | Brahman × Pardo Suizo | M | 2025-09-28 | 250 kg | no aplica | EP-013 | 558000000100445 | SYT-COL-13 |
+| SYT-BOV-014 | Dulce | Pardo Suizo | H | 2017-03-14 | 531 kg | seca (gestante) | EP-014 | 558000000100482 | SYT-COL-14 |
+| SYT-BOV-015 | Gitana | Reyna × Brahman | H | 2021-11-11 | 416 kg | vacía | EP-015 | 558000000100519 | SYT-COL-15 |
 
 El prefijo 558 de los RFID es el código ISO 3166 de Nicaragua; los números son inventados.
 
