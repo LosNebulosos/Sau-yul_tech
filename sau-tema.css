@@ -130,12 +130,11 @@ html.demo-pecuario #publicNavbar .app-brand-logo { order: 1; }
 html.demo-pecuario #publicNavbar .demo-entorno-badge { order: 2; margin-left: 0; }
 html.demo-pecuario #publicNavbar .nav-app-scroll-wrap { order: 3; margin-left: auto !important; padding: 0 !important; flex: 0 0 auto !important; width: auto !important; justify-content: flex-end !important; }
 html.demo-pecuario #publicNavbar .nav-app-actions { order: 4; }
-/* Logotipo (letras negras) en una placa cerámica fina, a la altura de los botones */
+/* Logotipo en versión clara (img/logo-claro.png), sin placa ni borde */
 html.demo-pecuario #publicNavbar .app-brand-logo {
-  background: linear-gradient(180deg, #EFE5D6 0%, #D9CBB5 100%) !important; border-radius: 16px !important; padding: 3px 14px !important;
-  border: 1px solid rgba(144, 113, 81, 0.45) !important; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important; height: 56px;
+  background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; height: 56px;
 }
-html.demo-pecuario #publicNavbar .app-brand-logo:hover { transform: none !important; filter: brightness(1.03); }
+html.demo-pecuario #publicNavbar .app-brand-logo:hover { transform: none !important; filter: brightness(1.08); }
 html.demo-pecuario #publicNavbar .app-brand-logo img { filter: none !important; height: 50px !important; width: auto !important; max-width: none !important; }
 /* Botones con la misma altura y forma */
 html.demo-pecuario #publicNavbar .nav-app-btn,
@@ -155,8 +154,8 @@ html.demo-pecuario #publicNavbar .demo-entorno-badge { height: 28px; font-size: 
   html.demo-pecuario #publicNavbar .demo-entorno-badge { display: none; }
   html.demo-pecuario #publicNavbar .nav-app-actions { order: 2; margin-left: auto; }
   html.demo-pecuario #publicNavbar .nav-app-scroll-wrap { order: 3; margin-left: 0 !important; width: 100%; }
-  html.demo-pecuario #publicNavbar .app-brand-logo { height: 40px; padding: 3px 12px !important; }
-  html.demo-pecuario #publicNavbar .app-brand-logo img { height: 30px !important; }
+  html.demo-pecuario #publicNavbar .app-brand-logo { height: 40px; }
+  html.demo-pecuario #publicNavbar .app-brand-logo img { height: 38px !important; }
 }
 html.demo-pecuario .demo-entorno-badge { border-color: rgba(200, 152, 68, 0.6); color: var(--sy-dorado); background: rgba(0, 0, 0, 0.4); }
 
@@ -203,12 +202,11 @@ html.demo-pecuario .hero-progressive-container {
 html.demo-pecuario .hero-nature-layer,
 html.demo-pecuario .hero-tech-particles-layer,
 html.demo-pecuario .hero-logo-box-animated > div { display: none !important; }
-/* Logotipo sobre placa cerámica, igual que en la barra superior */
-html.demo-pecuario .hero-logo-box-animated {
-  background: linear-gradient(180deg, #EFE5D6 0%, #D9CBB5 100%); border: 1px solid rgba(144, 113, 81, 0.5);
-  border-radius: 24px; padding: 14px 28px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+/* Logotipo claro directamente sobre la foto, sin placa */
+html.demo-pecuario .hero-logo-box-animated { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+html.demo-pecuario .hero-logo-box-animated img {
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6)) !important; height: clamp(84px, 11vw, 128px) !important;
 }
-html.demo-pecuario .hero-logo-box-animated img { filter: none !important; height: clamp(70px, 9vw, 104px) !important; }
 html.demo-pecuario .hero-progressive-container .market-green-badge {
   background: rgba(206, 189, 163, 0.10) !important; border: 1px solid rgba(206, 189, 163, 0.55) !important;
   color: var(--sy-ceramica-clara) !important; box-shadow: none !important; font-weight: 600 !important; letter-spacing: 0.06em;
@@ -226,14 +224,39 @@ html.demo-pecuario .thematic-story-bar {
 html.demo-pecuario .thematic-story-bar i { color: var(--sy-dorado) !important; }
 html.demo-pecuario .thematic-story-bar span { color: var(--sy-ceramica-clara) !important; }
 
+/* ---------------------------------------------------------------- Sitio público: fondos limpios, sin difuminados verdes */
+html.demo-pecuario #publicContainerWrap { background: #0A0806 !important; }
+html.demo-pecuario #publicContainerWrap .info-header-center .badge-status,
+html.demo-pecuario #view-public-iot .market-green-badge {
+  background: rgba(206, 189, 163, 0.10) !important; border: 1px solid rgba(206, 189, 163, 0.55) !important;
+  color: var(--sy-ceramica-clara) !important; box-shadow: none !important; font-weight: 600 !important; letter-spacing: 0.06em;
+}
+html.demo-pecuario #publicContainerWrap .info-header-center .badge-status i,
+html.demo-pecuario #view-public-iot .market-green-badge i { color: var(--sy-dorado) !important; }
+/* Encabezado de Tecnología IoT: misma foto con velo cálido que la portada, sin vidrio esmerilado */
+html.demo-pecuario #view-public-iot .market-hero-banner {
+  background: linear-gradient(180deg, rgba(8, 7, 5, 0.72) 0%, rgba(22, 16, 10, 0.74) 50%, rgba(8, 7, 5, 0.96) 100%),
+              url('img/holstein_green_pasture.jpg') center / cover no-repeat, #0a0806 !important;
+  border-bottom: 1px solid var(--sy-borde) !important;
+}
+html.demo-pecuario #view-public-iot .market-hero-banner > div {
+  background: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  border: 0 !important; box-shadow: none !important;
+}
+/* Tarjeta "Nuestro propósito": lista en cerámica con marcas verdes */
+html.demo-pecuario .info-banner-card > div[style*="#E8F5E9"] {
+  background: #F2EADF !important; border: 1px solid rgba(144, 113, 81, 0.45) !important;
+}
+html.demo-pecuario .info-banner-card > div[style*="#E8F5E9"] strong { color: #302217 !important; font-weight: 700 !important; }
+html.demo-pecuario .info-banner-card > div[style*="#E8F5E9"] i { color: #1FA971 !important; }
+
 /* ---------------------------------------------------------------- Pie de página */
 html.demo-pecuario .enterprise-app-footer {
   background: linear-gradient(180deg, #0E0B08 0%, #060504 100%) !important; border-top: 1px solid var(--sy-borde) !important; box-shadow: none !important;
 }
 html.demo-pecuario .footer-top-grid { grid-template-columns: 1.8fr repeat(4, 1fr) !important; align-items: start; }
 html.demo-pecuario .footer-brand-logo {
-  filter: none !important; max-width: 200px !important; background: linear-gradient(180deg, #EFE5D6 0%, #D9CBB5 100%);
-  border: 1px solid rgba(144, 113, 81, 0.5); border-radius: 18px; padding: 10px 16px; box-sizing: border-box;
+  filter: none !important; max-width: 210px !important; background: none !important; border: 0 !important; padding: 0 !important;
 }
 html.demo-pecuario .footer-slogan { color: var(--sy-dorado) !important; font-weight: 600 !important; font-style: italic; }
 html.demo-pecuario .footer-desc { color: var(--sy-ceramica) !important; }
