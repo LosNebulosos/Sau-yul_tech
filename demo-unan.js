@@ -352,6 +352,14 @@
       document.querySelectorAll('.audience-card-item, .problem-list li, .solution-list li, .value-card-item').forEach(el => {
         if (delMercado.test(el.textContent)) el.classList.add('demo-oculto');
       });
+      // Pie: enlaces legales de compras y reembolsos (mercado) junto con su separador
+      document.querySelectorAll('.footer-legal-btn').forEach(b => {
+        if (/'(purchases|refunds)'/.test(b.getAttribute('onclick') || '')) {
+          const sep = b.previousElementSibling;
+          if (sep && sep.classList.contains('footer-legal-sep')) sep.classList.add('demo-oculto');
+          b.classList.add('demo-oculto');
+        }
+      });
       // Aviso de sesión del perfil (tiene display:flex !important en línea; un único "cerrar sesión" en el menú)
       document.querySelectorAll('.profile-logout-banner').forEach(el => el.style.setProperty('display', 'none', 'important'));
       // Insignia de verificación que no corresponde a ningún proceso real

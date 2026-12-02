@@ -194,6 +194,67 @@ html.demo-pecuario #view-app-profile .profile-header-banner {
   html.demo-pecuario #view-app-profile .profile-header-banner { background-position: 75% center !important; }
 }
 
+/* ---------------------------------------------------------------- Portada: paleta cálida y armónica */
+html.demo-pecuario .hero-progressive-container {
+  background: linear-gradient(180deg, rgba(8, 7, 5, 0.70) 0%, rgba(22, 16, 10, 0.72) 50%, rgba(8, 7, 5, 0.96) 100%),
+              url('img/hacienda_panorama_golden.jpg') center 40% / cover no-repeat, #0a0806 !important;
+  border-bottom: 1px solid var(--sy-borde) !important;
+}
+html.demo-pecuario .hero-nature-layer,
+html.demo-pecuario .hero-tech-particles-layer,
+html.demo-pecuario .hero-logo-box-animated > div { display: none !important; }
+/* Logotipo sobre placa cerámica, igual que en la barra superior */
+html.demo-pecuario .hero-logo-box-animated {
+  background: linear-gradient(180deg, #EFE5D6 0%, #D9CBB5 100%); border: 1px solid rgba(144, 113, 81, 0.5);
+  border-radius: 24px; padding: 14px 28px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+html.demo-pecuario .hero-logo-box-animated img { filter: none !important; height: clamp(70px, 9vw, 104px) !important; }
+html.demo-pecuario .hero-progressive-container .market-green-badge {
+  background: rgba(206, 189, 163, 0.10) !important; border: 1px solid rgba(206, 189, 163, 0.55) !important;
+  color: var(--sy-ceramica-clara) !important; box-shadow: none !important; font-weight: 600 !important; letter-spacing: 0.06em;
+}
+html.demo-pecuario .hero-progressive-container .market-green-badge i { color: var(--sy-dorado) !important; }
+html.demo-pecuario .hero-progressive-container h1 { font-weight: 700 !important; letter-spacing: -0.01em; }
+html.demo-pecuario .hero-progressive-container p { color: var(--sy-ceramica) !important; }
+html.demo-pecuario .hero-progressive-container p strong { color: var(--sy-ceramica-clara) !important; }
+html.demo-pecuario .hero-progressive-container .primary-action {
+  background: var(--sy-grad-verde) !important; border: 0 !important; color: #fff !important; box-shadow: 0 10px 24px rgba(22, 135, 89, 0.35) !important;
+}
+html.demo-pecuario .thematic-story-bar {
+  background: rgba(10, 8, 6, 0.7) !important; border: 1px solid var(--sy-borde) !important; box-shadow: none !important;
+}
+html.demo-pecuario .thematic-story-bar i { color: var(--sy-dorado) !important; }
+html.demo-pecuario .thematic-story-bar span { color: var(--sy-ceramica-clara) !important; }
+
+/* ---------------------------------------------------------------- Pie de página */
+html.demo-pecuario .enterprise-app-footer {
+  background: linear-gradient(180deg, #0E0B08 0%, #060504 100%) !important; border-top: 1px solid var(--sy-borde) !important; box-shadow: none !important;
+}
+html.demo-pecuario .footer-top-grid { grid-template-columns: 1.8fr repeat(4, 1fr) !important; align-items: start; }
+html.demo-pecuario .footer-brand-logo {
+  filter: none !important; max-width: 200px !important; background: linear-gradient(180deg, #EFE5D6 0%, #D9CBB5 100%);
+  border: 1px solid rgba(144, 113, 81, 0.5); border-radius: 18px; padding: 10px 16px; box-sizing: border-box;
+}
+html.demo-pecuario .footer-slogan { color: var(--sy-dorado) !important; font-weight: 600 !important; font-style: italic; }
+html.demo-pecuario .footer-desc { color: var(--sy-ceramica) !important; }
+html.demo-pecuario .footer-col-title { color: var(--sy-ceramica-clara) !important; font-weight: 700 !important; }
+html.demo-pecuario .footer-links-list button,
+html.demo-pecuario .footer-links-list a { color: var(--sy-ceramica) !important; font-weight: 500 !important; }
+html.demo-pecuario .footer-links-list button:hover,
+html.demo-pecuario .footer-links-list a:hover { color: #fff !important; }
+html.demo-pecuario .footer-links-list i { color: var(--sy-cafe) !important; }
+html.demo-pecuario .social-icon-btn {
+  background: transparent !important; border: 1px solid rgba(206, 189, 163, 0.35) !important; color: var(--sy-ceramica) !important;
+}
+html.demo-pecuario .social-icon-btn:hover { background: var(--sy-grad-verde) !important; border-color: transparent !important; color: #fff !important; }
+html.demo-pecuario .footer-bottom-bar { border-top: 1px solid var(--sy-borde-suave); padding-top: 16px; color: var(--sy-ceramica) !important; }
+html.demo-pecuario .footer-legal-btn { color: var(--sy-ceramica) !important; font-weight: 500 !important; }
+html.demo-pecuario .footer-legal-btn:hover { color: #fff !important; }
+@media (max-width: 900px) {
+  html.demo-pecuario .footer-top-grid { grid-template-columns: 1fr 1fr !important; }
+  html.demo-pecuario .footer-brand-col { grid-column: 1 / -1; }
+}
+
 /* ---------------------------------------------------------------- Formularios claros del perfil (texto legible) */
 html.demo-pecuario #view-app-profile input,
 html.demo-pecuario #view-app-profile select,
