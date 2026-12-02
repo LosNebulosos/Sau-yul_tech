@@ -31,7 +31,12 @@ const essentialFiles = [
   'demo-unan.css',
   'supabase-config.js',
   'supabase-sync.js',
-  'supabase-auth.js'
+  'supabase-auth.js',
+  'demo-datos.js',
+  'demo-alertas.js',
+  'demo-motor.js',
+  'demo-panel.js',
+  'demo-panel.css'
 ];
 
 // Directorios de recursos

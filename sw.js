@@ -3,7 +3,7 @@
  * Versión 4: Caché optimizado y resolución directa de imágenes Google Drive
  */
 
-const CACHE_NAME = 'sauyultech-pwa-v2026-v37-supabase';
+const CACHE_NAME = 'sauyultech-pwa-v2026-v39-entorno-demo';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -17,6 +17,11 @@ const STATIC_ASSETS = [
   '/supabase-config.js',
   '/supabase-sync.js',
   '/supabase-auth.js',
+  '/demo-datos.js',
+  '/demo-alertas.js',
+  '/demo-motor.js',
+  '/demo-panel.js',
+  '/demo-panel.css',
   '/data/bovinos_unan.ejemplo.json'
 ];
 // Opcionales: el archivo oficial (si ya existe) y la librería de Supabase (CDN) para uso sin conexión
@@ -94,7 +99,15 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 4. CDNs externos: Cache First con fallback a red
+  // 4. Mosaicos del mapa e imágenes externas: solo red. Sus respuestas son "opacas" y el
+  //    navegador contabiliza cada una con varios MB de relleno; guardarlas inflaba la caché.
+  if (/arcgisonline\.com$|tile\.openstreetmap\.org$|googleusercontent\.com$/.test(url.hostname)) {
+    return;
+  }
+
+  // 5. Librerías y fuentes de CDN (pocas y pequeñas): Cache First con respaldo a red
+  const CDN_PERMITIDOS = /(^|\.)(cdnjs\.cloudflare\.com|unpkg\.com|cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)$/;
+  if (!CDN_PERMITIDOS.test(url.hostname)) return;
   event.respondWith(
     caches.match(event.request).then(cached => {
       if (cached) return cached;

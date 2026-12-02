@@ -1,0 +1,4755 @@
+{
+  "formato": "sauyultech-bovinos",
+  "version": 1,
+  "nota": "Datos sintÃ©ticos generados para el entorno de demostraciÃ³n. No provienen de sensores fÃ­sicos ni de animales reales.",
+  "generado_por": "demo-datos.js (Claude, Los Nebulosos)",
+  "fecha_generacion": "2026-12-01",
+  "meta": {
+    "origen": "sintetico",
+    "aviso": "Datos sintÃ©ticos generados para el entorno de demostraciÃ³n. No provienen de sensores fÃ­sicos ni de animales reales.",
+    "generador": "demo-datos.js",
+    "version": 1,
+    "semilla": "SAU-EL-PORVENIR-2026-v1",
+    "zonaHoraria": "America/Managua",
+    "pasoMinutos": 15,
+    "periodoHistorico": {
+      "desde": "2026-10-03",
+      "hasta": "2026-12-01"
+    },
+    "fuentes": {
+      "temp": {
+        "nombre": "Temperatura superficial",
+        "unidad": "Â°C",
+        "tipo": "sensor-simulado",
+        "compatibleHardware": true,
+        "nota": "MAX30205 (contacto con la piel). Valor simulado."
+      },
+      "act": {
+        "nombre": "Actividad fÃ­sica",
+        "unidad": "Ã­ndice 0â€“100",
+        "tipo": "estimado",
+        "compatibleHardware": false,
+        "nota": "El collar actual no tiene acelerÃ³metro."
+      },
+      "desp": {
+        "nombre": "Desplazamiento",
+        "unidad": "m / 15 min",
+        "tipo": "estimado",
+        "compatibleHardware": false,
+        "nota": "Derivado de la posiciÃ³n simulada."
+      },
+      "gps": {
+        "nombre": "UbicaciÃ³n GPS",
+        "unidad": "lat/lng",
+        "tipo": "sensor-simulado",
+        "compatibleHardware": false,
+        "nota": "El firmware actual no tiene mÃ³dulo GPS."
+      },
+      "bat": {
+        "nombre": "Nivel de baterÃ­a",
+        "unidad": "%",
+        "tipo": "sensor-simulado",
+        "compatibleHardware": false,
+        "nota": "El firmware actual no mide la baterÃ­a (requiere divisor de voltaje en ADC)."
+      },
+      "rssi": {
+        "nombre": "Intensidad de seÃ±al",
+        "unidad": "dBm",
+        "tipo": "sensor-simulado",
+        "compatibleHardware": true,
+        "nota": "Compatible con WiFi.RSSI() del ESP32. Valor simulado."
+      },
+      "con": {
+        "nombre": "Estado de conexiÃ³n",
+        "unidad": "1/0",
+        "tipo": "derivado",
+        "compatibleHardware": true,
+        "nota": "Se deriva de la llegada de lecturas."
+      },
+      "solar": {
+        "nombre": "Recarga solar",
+        "unidad": "mW",
+        "tipo": "sensor-simulado",
+        "compatibleHardware": false,
+        "nota": "El collar actual no tiene panel ni mediciÃ³n solar."
+      },
+      "ts": {
+        "nombre": "Ãšltima actualizaciÃ³n",
+        "unidad": "fecha-hora",
+        "tipo": "derivado",
+        "compatibleHardware": true,
+        "nota": "NTP del ESP32."
+      }
+    },
+    "qrUrlBase": "https://sauyultech.web.app"
+  },
+  "finca": {
+    "nombre": "El Porvenir",
+    "ubicacion": "Jinotega, Nicaragua (ubicaciÃ³n ficticia)",
+    "lat": 13.1235,
+    "lng": -85.9734
+  },
+  "bovinos": [
+    {
+      "id": "SYT-BOV-001",
+      "nombre": "Luna",
+      "arete": "EP-001",
+      "rfid": "558000000100001",
+      "collarId": "DEMO-COL-01",
+      "raza": "Pardo Suizo Ã— Brahman",
+      "sexo": "H",
+      "proposito": "doble",
+      "fechaNacimiento": "2020-04-12",
+      "pesoKg": 484,
+      "color": "Bayo",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.6
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          }
+        ],
+        "tratamientos": [],
+        "observaciones": "Ubre en desarrollo; se trasladarÃ¡ al potrero de maternidad la prÃ³xima semana."
+      },
+      "reproduccion": {
+        "estado": "gestante",
+        "fechaUltimoServicio": "2026-03-05",
+        "tipoServicio": "IA",
+        "toroOSemen": "Pajilla Pardo Suizo (ficticia)",
+        "fechaUltimoParto": "2025-03-30",
+        "numeroPartos": 3,
+        "diagnosticoGestacion": {
+          "fecha": "2026-04-16",
+          "resultado": "positivo"
+        }
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 468,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 476,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 484,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-10-15",
+          "texto": "Secada para preparar el parto.",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-28",
+          "texto": "Ubre en desarrollo; se trasladarÃ¡ al potrero de maternidad la prÃ³xima semana.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-01",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": true,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-002",
+      "nombre": "Canela",
+      "arete": "EP-002",
+      "rfid": "558000000100038",
+      "collarId": "DEMO-COL-02",
+      "raza": "Reyna (criollo nicaragÃ¼ense)",
+      "sexo": "H",
+      "proposito": "doble",
+      "fechaNacimiento": "2021-02-20",
+      "pesoKg": 397,
+      "color": "Canela",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.4
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          }
+        ],
+        "tratamientos": [],
+        "observaciones": "Inseminada a las 07:30."
+      },
+      "reproduccion": {
+        "estado": "servida",
+        "fechaUltimoCelo": "2026-11-28",
+        "fechaUltimoServicio": "2026-11-29",
+        "tipoServicio": "IA",
+        "toroOSemen": "Pajilla Brahman rojo (ficticia)",
+        "fechaUltimoParto": "2026-06-01",
+        "numeroPartos": 2
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 386,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 392,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 397,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [
+        {
+          "fecha": "2026-10-03",
+          "litros": 6.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-04",
+          "litros": 6.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-05",
+          "litros": 6.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-06",
+          "litros": 6.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-07",
+          "litros": 5.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-08",
+          "litros": 6.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-09",
+          "litros": 6.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-10",
+          "litros": 6.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-11",
+          "litros": 6.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-12",
+          "litros": 6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-13",
+          "litros": 6.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-14",
+          "litros": 6.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-15",
+          "litros": 6.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-16",
+          "litros": 5.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-17",
+          "litros": 6.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-18",
+          "litros": 6.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-19",
+          "litros": 6.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-20",
+          "litros": 5.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-21",
+          "litros": 6.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-22",
+          "litros": 5.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-23",
+          "litros": 6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-24",
+          "litros": 6.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-25",
+          "litros": 6.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-26",
+          "litros": 5.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-27",
+          "litros": 6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-28",
+          "litros": 6.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-29",
+          "litros": 5.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-30",
+          "litros": 6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-31",
+          "litros": 6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-01",
+          "litros": 5.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "litros": 5.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-03",
+          "litros": 5.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-04",
+          "litros": 5.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-05",
+          "litros": 5.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-06",
+          "litros": 6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-07",
+          "litros": 5.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-08",
+          "litros": 5.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-09",
+          "litros": 6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-10",
+          "litros": 5.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-11",
+          "litros": 5.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-12",
+          "litros": 6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-13",
+          "litros": 6.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-14",
+          "litros": 5.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-15",
+          "litros": 5.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-16",
+          "litros": 5.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-17",
+          "litros": 5.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-18",
+          "litros": 5.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-19",
+          "litros": 5.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-20",
+          "litros": 5.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-21",
+          "litros": 5.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-22",
+          "litros": 6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-23",
+          "litros": 5.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-24",
+          "litros": 5.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-25",
+          "litros": 5.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-26",
+          "litros": 5.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-27",
+          "litros": 5.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-28",
+          "litros": 5.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-29",
+          "litros": 5.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "litros": 5.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-12-01",
+          "litros": 5.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-11-28",
+          "texto": "Monta entre vacas y mucosa cristalina. Coincide con alta actividad registrada.",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-29",
+          "texto": "Inseminada a las 07:30.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-02",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": true,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-003",
+      "nombre": "Estrella",
+      "arete": "EP-003",
+      "rfid": "558000000100075",
+      "collarId": "DEMO-COL-03",
+      "raza": "Brahman",
+      "sexo": "H",
+      "proposito": "carne",
+      "fechaNacimiento": "2019-09-03",
+      "pesoKg": 522,
+      "color": "Blanco",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.7
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          }
+        ],
+        "tratamientos": [],
+        "observaciones": "GestaciÃ³n de 4 meses y medio. Buena condiciÃ³n."
+      },
+      "reproduccion": {
+        "estado": "gestante",
+        "fechaUltimoServicio": "2026-06-20",
+        "tipoServicio": "monta",
+        "toroOSemen": "SYT-BOV-004 SultÃ¡n",
+        "fechaUltimoParto": "2025-09-28",
+        "numeroPartos": 4,
+        "diagnosticoGestacion": {
+          "fecha": "2026-08-05",
+          "resultado": "positivo"
+        }
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 508,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 515,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 522,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-11-02",
+          "texto": "GestaciÃ³n de 4 meses y medio. Buena condiciÃ³n.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-03",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": false,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-004",
+      "nombre": "SultÃ¡n",
+      "arete": "EP-004",
+      "rfid": "558000000100112",
+      "collarId": "DEMO-COL-04",
+      "raza": "Brahman",
+      "sexo": "M",
+      "proposito": "reproductor",
+      "fechaNacimiento": "2018-11-15",
+      "pesoKg": 826,
+      "color": "Gris",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.8
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          }
+        ],
+        "tratamientos": [],
+        "observaciones": "AcompaÃ±Ã³ a Canela durante el celo."
+      },
+      "reproduccion": {
+        "estado": "no_aplica"
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 815,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 822,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 826,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-11-08",
+          "texto": "AcompaÃ±Ã³ a Canela durante el celo.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-04",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": false,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-005",
+      "nombre": "Mora",
+      "arete": "EP-005",
+      "rfid": "558000000100149",
+      "collarId": "DEMO-COL-05",
+      "raza": "Pardo Suizo",
+      "sexo": "H",
+      "proposito": "leche",
+      "fechaNacimiento": "2020-10-01",
+      "pesoKg": 441,
+      "color": "Pardo oscuro",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.5
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          }
+        ],
+        "tratamientos": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "diagnostico": "RevisiÃ³n veterinaria por temperatura y baja actividad (registro ficticio)",
+            "medicamento": "Tratamiento indicado por el veterinario",
+            "fechaInicio": "2026-11-19",
+            "fechaFin": "2026-11-23",
+            "retiroHasta": "2026-11-26"
+          }
+        ],
+        "observaciones": "Vuelve a pastar con normalidad."
+      },
+      "reproduccion": {
+        "estado": "lactando",
+        "fechaUltimoCelo": "2026-10-28",
+        "fechaUltimoParto": "2026-08-10",
+        "numeroPartos": 3
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 452,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 449,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 441,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [
+        {
+          "fecha": "2026-10-03",
+          "litros": 11.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-04",
+          "litros": 11.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-05",
+          "litros": 11.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-06",
+          "litros": 10.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-07",
+          "litros": 11.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-08",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-09",
+          "litros": 10.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-10",
+          "litros": 12.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-11",
+          "litros": 11.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-12",
+          "litros": 11.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-13",
+          "litros": 10.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-14",
+          "litros": 11.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-15",
+          "litros": 10.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-16",
+          "litros": 11.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-17",
+          "litros": 12,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-18",
+          "litros": 10.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-19",
+          "litros": 10.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-20",
+          "litros": 11.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-21",
+          "litros": 10.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-22",
+          "litros": 11.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-23",
+          "litros": 11.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-24",
+          "litros": 11.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-25",
+          "litros": 10.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-26",
+          "litros": 10.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-27",
+          "litros": 10.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-28",
+          "litros": 10.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-29",
+          "litros": 11.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-30",
+          "litros": 10.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-31",
+          "litros": 10.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-01",
+          "litros": 11.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "litros": 10.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-03",
+          "litros": 11.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-04",
+          "litros": 11,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-05",
+          "litros": 10.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-06",
+          "litros": 11.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-07",
+          "litros": 11,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-08",
+          "litros": 10.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-09",
+          "litros": 10.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-10",
+          "litros": 9.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-11",
+          "litros": 10.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-12",
+          "litros": 10.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-13",
+          "litros": 10.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-14",
+          "litros": 10.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-15",
+          "litros": 10.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-16",
+          "litros": 10.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-17",
+          "litros": 10.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-18",
+          "litros": 6.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-19",
+          "litros": 6.3,
+          "ordenos": 2,
+          "descartada": true,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-20",
+          "litros": 6.1,
+          "ordenos": 2,
+          "descartada": true,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-21",
+          "litros": 6.5,
+          "ordenos": 2,
+          "descartada": true,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-22",
+          "litros": 8.7,
+          "ordenos": 2,
+          "descartada": true,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-23",
+          "litros": 10,
+          "ordenos": 2,
+          "descartada": true,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-24",
+          "litros": 10.2,
+          "ordenos": 2,
+          "descartada": true,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-25",
+          "litros": 10.7,
+          "ordenos": 2,
+          "descartada": true,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-26",
+          "litros": 10.6,
+          "ordenos": 2,
+          "descartada": true,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-27",
+          "litros": 10.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-28",
+          "litros": 10.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-29",
+          "litros": 10.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "litros": 9.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-12-01",
+          "litros": 10.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-11-18",
+          "texto": "Come poco y se aparta del grupo.",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-19",
+          "texto": "Revisada por el veterinario. Leche descartada durante el retiro.",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-22",
+          "texto": "Vuelve a pastar con normalidad.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-05",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": true,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-006",
+      "nombre": "Paloma",
+      "arete": "EP-006",
+      "rfid": "558000000100186",
+      "collarId": "DEMO-COL-06",
+      "raza": "Holstein Ã— Brahman",
+      "sexo": "H",
+      "proposito": "leche",
+      "fechaNacimiento": "2022-01-18",
+      "pesoKg": 405,
+      "color": "Overo negro",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.4
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2025-11-24",
+            "proximaDosis": "2026-11-24"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          }
+        ],
+        "tratamientos": [],
+        "observaciones": "No se vacunÃ³ contra rabia: estaba fuera del corral durante la jornada."
+      },
+      "reproduccion": {
+        "estado": "lactando",
+        "fechaUltimoCelo": "2026-11-10",
+        "fechaUltimoParto": "2026-09-02",
+        "numeroPartos": 1
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 398,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 401,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 405,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [
+        {
+          "fecha": "2026-10-03",
+          "litros": 12.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-04",
+          "litros": 11.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-05",
+          "litros": 12.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-06",
+          "litros": 12.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-07",
+          "litros": 12.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-08",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-09",
+          "litros": 12.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-10",
+          "litros": 12.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-11",
+          "litros": 12.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-12",
+          "litros": 12.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-13",
+          "litros": 12.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-14",
+          "litros": 13.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-15",
+          "litros": 13.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-16",
+          "litros": 12.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-17",
+          "litros": 12.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-18",
+          "litros": 11.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-19",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-20",
+          "litros": 12.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-21",
+          "litros": 12.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-22",
+          "litros": 11.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-23",
+          "litros": 12.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-24",
+          "litros": 12,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-25",
+          "litros": 12.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-26",
+          "litros": 11.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-27",
+          "litros": 13.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-28",
+          "litros": 13.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-29",
+          "litros": 12.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-30",
+          "litros": 11.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-31",
+          "litros": 12.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-01",
+          "litros": 13,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "litros": 12.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-03",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-04",
+          "litros": 12.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-05",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-06",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-07",
+          "litros": 12.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-08",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-09",
+          "litros": 11.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-10",
+          "litros": 12,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-11",
+          "litros": 13.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-12",
+          "litros": 11.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-13",
+          "litros": 12.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-14",
+          "litros": 12.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-15",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-16",
+          "litros": 12,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-17",
+          "litros": 11.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-18",
+          "litros": 11.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-19",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-20",
+          "litros": 11.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-21",
+          "litros": 12.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-22",
+          "litros": 12.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-23",
+          "litros": 11.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-24",
+          "litros": 12.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-25",
+          "litros": 12.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-26",
+          "litros": 11.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-27",
+          "litros": 11.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-28",
+          "litros": 11.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-29",
+          "litros": 11.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "litros": 12.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-12-01",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-10-24",
+          "texto": "No se vacunÃ³ contra rabia: estaba fuera del corral durante la jornada.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-06",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": false,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-007",
+      "nombre": "Negra",
+      "arete": "EP-007",
+      "rfid": "558000000100223",
+      "collarId": "DEMO-COL-07",
+      "raza": "Reyna (criollo nicaragÃ¼ense)",
+      "sexo": "H",
+      "proposito": "doble",
+      "fechaNacimiento": "2016-05-30",
+      "pesoKg": 404,
+      "color": "Negro",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.3
+      },
+      "sanidad": {
+        "condicionCorporal": 2,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Albendazol 10 % (oral)",
+            "fecha": "2026-11-30",
+            "proximaDosis": "2027-02-28"
+          }
+        ],
+        "tratamientos": [],
+        "observaciones": "Sigue perdiendo peso. Desparasitada y apartada para revisiÃ³n veterinaria."
+      },
+      "reproduccion": {
+        "estado": "vacia",
+        "fechaUltimoParto": "2025-12-12",
+        "numeroPartos": 6
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 431,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 418,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 404,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-11-02",
+          "texto": "BajÃ³ 13 kg desde el pesaje anterior.",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "texto": "Sigue perdiendo peso. Desparasitada y apartada para revisiÃ³n veterinaria.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-07",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": false,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-008",
+      "nombre": "Chispa",
+      "arete": "EP-008",
+      "rfid": "558000000100260",
+      "collarId": "DEMO-COL-08",
+      "raza": "Brahman Ã— Pardo Suizo",
+      "sexo": "H",
+      "proposito": "reproductor",
+      "fechaNacimiento": "2024-03-10",
+      "pesoKg": 313,
+      "color": "Gris claro",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.6
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Brucelosis (cepa RB51)",
+            "fecha": "2026-10-10"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          }
+        ],
+        "tratamientos": [],
+        "observaciones": "AmaneciÃ³ cerca de la cerca este, que tenÃ­a un alambre caÃ­do. Se reparÃ³ a las 08:00."
+      },
+      "reproduccion": {
+        "estado": "vacia"
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 286,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 300,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 313,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-11-30",
+          "texto": "AmaneciÃ³ cerca de la cerca este, que tenÃ­a un alambre caÃ­do. Se reparÃ³ a las 08:00.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-08",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": true,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-009",
+      "nombre": "Bonita",
+      "arete": "EP-009",
+      "rfid": "558000000100297",
+      "collarId": "DEMO-COL-09",
+      "raza": "Pardo Suizo",
+      "sexo": "H",
+      "proposito": "leche",
+      "fechaNacimiento": "2021-07-07",
+      "pesoKg": 449,
+      "color": "Pardo",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.5
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          }
+        ],
+        "tratamientos": [],
+        "observaciones": "Collar sin reportar unas horas; el animal se veÃ­a bien en el potrero."
+      },
+      "reproduccion": {
+        "estado": "servida",
+        "fechaUltimoCelo": "2026-10-29",
+        "fechaUltimoServicio": "2026-10-30",
+        "tipoServicio": "IA",
+        "toroOSemen": "Pajilla Pardo Suizo (ficticia)",
+        "fechaUltimoParto": "2026-07-20",
+        "numeroPartos": 2
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 444,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 446,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 449,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [
+        {
+          "fecha": "2026-10-03",
+          "litros": 10.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-04",
+          "litros": 10.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-05",
+          "litros": 9.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-06",
+          "litros": 10.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-07",
+          "litros": 10.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-08",
+          "litros": 10.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-09",
+          "litros": 10.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-10",
+          "litros": 9.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-11",
+          "litros": 9.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-12",
+          "litros": 9.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-13",
+          "litros": 9.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-14",
+          "litros": 10.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-15",
+          "litros": 9.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-16",
+          "litros": 10.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-17",
+          "litros": 10.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-18",
+          "litros": 9.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-19",
+          "litros": 10.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-20",
+          "litros": 10.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-21",
+          "litros": 10.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-22",
+          "litros": 10.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-23",
+          "litros": 10.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-24",
+          "litros": 10.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-25",
+          "litros": 9.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-26",
+          "litros": 10,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-27",
+          "litros": 9.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-28",
+          "litros": 9.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-29",
+          "litros": 9.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-30",
+          "litros": 10.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-31",
+          "litros": 9.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-01",
+          "litros": 8.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "litros": 9.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-03",
+          "litros": 9.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-04",
+          "litros": 9.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-05",
+          "litros": 9.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-06",
+          "litros": 9.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-07",
+          "litros": 9.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-08",
+          "litros": 9.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-09",
+          "litros": 9.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-10",
+          "litros": 9.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-11",
+          "litros": 9.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-12",
+          "litros": 8.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-13",
+          "litros": 9.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-14",
+          "litros": 8.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-15",
+          "litros": 9.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-16",
+          "litros": 9.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-17",
+          "litros": 9.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-18",
+          "litros": 9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-19",
+          "litros": 9.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-20",
+          "litros": 9.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-21",
+          "litros": 8.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-22",
+          "litros": 8.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-23",
+          "litros": 9.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-24",
+          "litros": 9.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-25",
+          "litros": 8.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-26",
+          "litros": 8.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-27",
+          "litros": 8.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-28",
+          "litros": 8.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-29",
+          "litros": 8.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "litros": 8.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-12-01",
+          "litros": 9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-11-26",
+          "texto": "Collar sin reportar unas horas; el animal se veÃ­a bien en el potrero.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-09",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": true,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-010",
+      "nombre": "Pinta",
+      "arete": "EP-010",
+      "rfid": "558000000100334",
+      "collarId": "DEMO-COL-10",
+      "raza": "Holstein Ã— Brahman",
+      "sexo": "H",
+      "proposito": "leche",
+      "fechaNacimiento": "2019-12-01",
+      "pesoKg": 457,
+      "color": "Overo",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.4
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          }
+        ],
+        "tratamientos": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "diagnostico": "RevisiÃ³n posparto (registro ficticio)",
+            "medicamento": "Vitaminas ADE",
+            "fechaInicio": "2026-10-09",
+            "fechaFin": "2026-10-09"
+          }
+        ],
+        "observaciones": "RevisiÃ³n posparto sin novedad."
+      },
+      "reproduccion": {
+        "estado": "lactando",
+        "fechaUltimoParto": "2026-10-08",
+        "numeroPartos": 3
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 462,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 451,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 457,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [
+        {
+          "fecha": "2026-10-09",
+          "litros": 7.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-10",
+          "litros": 8.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-11",
+          "litros": 9.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-12",
+          "litros": 9.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-13",
+          "litros": 10.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-14",
+          "litros": 10.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-15",
+          "litros": 10.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-16",
+          "litros": 11.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-17",
+          "litros": 10.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-18",
+          "litros": 11.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-19",
+          "litros": 12,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-20",
+          "litros": 12.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-21",
+          "litros": 11.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-22",
+          "litros": 11.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-23",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-24",
+          "litros": 11.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-25",
+          "litros": 12.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-26",
+          "litros": 12.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-27",
+          "litros": 11.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-28",
+          "litros": 12.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-29",
+          "litros": 12.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-30",
+          "litros": 12.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-31",
+          "litros": 13.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-01",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "litros": 12.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-03",
+          "litros": 13.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-04",
+          "litros": 12.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-05",
+          "litros": 12.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-06",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-07",
+          "litros": 12.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-08",
+          "litros": 12.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-09",
+          "litros": 12.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-10",
+          "litros": 12.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-11",
+          "litros": 14.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-12",
+          "litros": 12,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-13",
+          "litros": 13.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-14",
+          "litros": 12.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-15",
+          "litros": 13.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-16",
+          "litros": 13.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-17",
+          "litros": 13,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-18",
+          "litros": 13,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-19",
+          "litros": 13.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-20",
+          "litros": 12.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-21",
+          "litros": 12.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-22",
+          "litros": 12.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-23",
+          "litros": 12.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-24",
+          "litros": 13,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-25",
+          "litros": 13.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-26",
+          "litros": 13.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-27",
+          "litros": 12.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-28",
+          "litros": 13,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-29",
+          "litros": 13.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "litros": 12.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-12-01",
+          "litros": 12,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-10-08",
+          "texto": "Parto normal en la madrugada; becerra sana.",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-09",
+          "texto": "RevisiÃ³n posparto sin novedad.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-10",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": false,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-011",
+      "nombre": "Rubia",
+      "arete": "EP-011",
+      "rfid": "558000000100371",
+      "collarId": "DEMO-COL-11",
+      "raza": "Simbrah",
+      "sexo": "H",
+      "proposito": "doble",
+      "fechaNacimiento": "2020-06-22",
+      "pesoKg": 507,
+      "color": "Rojo claro",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.6
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          }
+        ],
+        "tratamientos": [],
+        "observaciones": "Servida por monta natural."
+      },
+      "reproduccion": {
+        "estado": "servida",
+        "fechaUltimoCelo": "2026-10-25",
+        "fechaUltimoServicio": "2026-10-26",
+        "tipoServicio": "monta",
+        "toroOSemen": "SYT-BOV-004 SultÃ¡n",
+        "fechaUltimoParto": "2026-06-15",
+        "numeroPartos": 2
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 498,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 503,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 507,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [
+        {
+          "fecha": "2026-10-03",
+          "litros": 8.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-04",
+          "litros": 8.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-05",
+          "litros": 7.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-06",
+          "litros": 7.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-07",
+          "litros": 7.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-08",
+          "litros": 7.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-09",
+          "litros": 7.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-10",
+          "litros": 7.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-11",
+          "litros": 8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-12",
+          "litros": 7.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-13",
+          "litros": 7.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-14",
+          "litros": 7.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-15",
+          "litros": 7.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-16",
+          "litros": 7.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-17",
+          "litros": 7.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-18",
+          "litros": 7.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-19",
+          "litros": 7.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-20",
+          "litros": 7.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-21",
+          "litros": 7.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-22",
+          "litros": 7.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-23",
+          "litros": 7.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-24",
+          "litros": 7.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-25",
+          "litros": 7.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-26",
+          "litros": 7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-27",
+          "litros": 7.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-28",
+          "litros": 8.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-29",
+          "litros": 7.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-30",
+          "litros": 7.7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-31",
+          "litros": 7.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-01",
+          "litros": 7.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "litros": 7.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-03",
+          "litros": 7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-04",
+          "litros": 7.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-05",
+          "litros": 7.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-06",
+          "litros": 7.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-07",
+          "litros": 7.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-08",
+          "litros": 6.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-09",
+          "litros": 7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-10",
+          "litros": 6.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-11",
+          "litros": 7.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-12",
+          "litros": 7.4,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-13",
+          "litros": 7.2,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-14",
+          "litros": 7.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-15",
+          "litros": 6.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-16",
+          "litros": 6.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-17",
+          "litros": 7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-18",
+          "litros": 7.1,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-19",
+          "litros": 6.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-20",
+          "litros": 7.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-21",
+          "litros": 7.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-22",
+          "litros": 6.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-23",
+          "litros": 6.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-24",
+          "litros": 7.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-25",
+          "litros": 7,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-26",
+          "litros": 6.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-27",
+          "litros": 7.3,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-28",
+          "litros": 6.5,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-29",
+          "litros": 6.6,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "litros": 6.8,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-12-01",
+          "litros": 6.9,
+          "ordenos": 2,
+          "descartada": false,
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-10-26",
+          "texto": "Servida por monta natural.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-11",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": false,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-012",
+      "nombre": "Perla",
+      "arete": "EP-012",
+      "rfid": "558000000100408",
+      "collarId": "DEMO-COL-12",
+      "raza": "Reyna (criollo nicaragÃ¼ense)",
+      "sexo": "H",
+      "proposito": "reproductor",
+      "fechaNacimiento": "2024-08-02",
+      "pesoKg": 284,
+      "color": "Bayo claro",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.5
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Brucelosis (cepa RB51)",
+            "fecha": "2026-10-10"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          }
+        ],
+        "tratamientos": [],
+        "observaciones": "Primer celo observado. AÃºn no tiene la edad ni el peso para el servicio."
+      },
+      "reproduccion": {
+        "estado": "vacia",
+        "fechaUltimoCelo": "2026-11-15"
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 258,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 271,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 284,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-11-15",
+          "texto": "Primer celo observado. AÃºn no tiene la edad ni el peso para el servicio.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-12",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": false,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-013",
+      "nombre": "Trueno",
+      "arete": "EP-013",
+      "rfid": "558000000100445",
+      "collarId": "DEMO-COL-13",
+      "raza": "Brahman Ã— Pardo Suizo",
+      "sexo": "M",
+      "proposito": "carne",
+      "fechaNacimiento": "2025-09-28",
+      "pesoKg": 250,
+      "color": "Gris",
+      "zona": "Potrero A (La Loma)",
+      "madreId": "SYT-BOV-003",
+      "signosVitalesBase": {
+        "temperaturaC": 38.7
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Albendazol 10 % (oral)",
+            "fecha": "2026-11-05",
+            "proximaDosis": "2027-02-03"
+          }
+        ],
+        "tratamientos": [],
+        "observaciones": "Ya come bien en el potrero."
+      },
+      "reproduccion": {
+        "estado": "no_aplica"
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 214,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 232,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 250,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-10-20",
+          "texto": "Destetado. Se separÃ³ de Estrella.",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-10-24",
+          "texto": "Ya come bien en el potrero.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-13",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": false,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-014",
+      "nombre": "Dulce",
+      "arete": "EP-014",
+      "rfid": "558000000100482",
+      "collarId": "DEMO-COL-14",
+      "raza": "Pardo Suizo",
+      "sexo": "H",
+      "proposito": "leche",
+      "fechaNacimiento": "2017-03-14",
+      "pesoKg": 531,
+      "color": "Pardo",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.4
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          }
+        ],
+        "tratamientos": [],
+        "observaciones": "Secada. Parto esperado para enero."
+      },
+      "reproduccion": {
+        "estado": "seca",
+        "fechaUltimoServicio": "2026-04-02",
+        "tipoServicio": "IA",
+        "toroOSemen": "Pajilla Pardo Suizo (ficticia)",
+        "fechaUltimoParto": "2025-05-20",
+        "numeroPartos": 5,
+        "diagnosticoGestacion": {
+          "fecha": "2026-05-14",
+          "resultado": "positivo"
+        }
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 519,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 524,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 531,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-10-15",
+          "texto": "Secada. Parto esperado para enero.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-14",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": false,
+      "origen": "sintetico"
+    },
+    {
+      "id": "SYT-BOV-015",
+      "nombre": "Gitana",
+      "arete": "EP-015",
+      "rfid": "558000000100519",
+      "collarId": "DEMO-COL-15",
+      "raza": "Reyna Ã— Brahman",
+      "sexo": "H",
+      "proposito": "doble",
+      "fechaNacimiento": "2021-11-11",
+      "pesoKg": 416,
+      "color": "Rojo",
+      "zona": "Potrero A (La Loma)",
+      "signosVitalesBase": {
+        "temperaturaC": 38.5
+      },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Clostridiales (pierna negra, edema maligno)",
+            "fecha": "2026-10-10",
+            "proximaDosis": "2027-04-10"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "fecha": "2026-10-20",
+            "proximaDosis": "2027-10-20"
+          },
+          {
+            "fuente": "registro-manual-sintetico",
+            "nombre": "Rabia paresiante",
+            "fecha": "2026-10-24",
+            "proximaDosis": "2027-10-24"
+          }
+        ],
+        "desparasitaciones": [
+          {
+            "fuente": "registro-manual-sintetico",
+            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "fecha": "2026-10-06",
+            "proximaDosis": "2027-01-04"
+          }
+        ],
+        "tratamientos": [],
+        "observaciones": "El panel solar del collar estÃ¡ sucio; pendiente de limpiar."
+      },
+      "reproduccion": {
+        "estado": "vacia",
+        "fechaUltimoCelo": "2026-11-23"
+      },
+      "pesajes": [
+        {
+          "fecha": "2026-10-05",
+          "pesoKg": 409,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-02",
+          "pesoKg": 412,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-30",
+          "pesoKg": 416,
+          "metodo": "bÃ¡scula",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "produccionLeche": [],
+      "movimientosPotrero": [
+        {
+          "desde": "2026-10-03",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-10",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-17",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-24",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-10-31",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-07",
+          "potrero": "Potrero B (El Roble)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-14",
+          "potrero": "Potrero C (La Quebrada)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-21",
+          "potrero": "Potrero D (El JÃ­caro)",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "desde": "2026-11-28",
+          "potrero": "Potrero A (La Loma)",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "observacionesProductor": [
+        {
+          "fecha": "2026-11-22",
+          "texto": "Por la madrugada se oyeron perros cerca del potrero.",
+          "fuente": "registro-manual-sintetico"
+        },
+        {
+          "fecha": "2026-11-25",
+          "texto": "El panel solar del collar estÃ¡ sucio; pendiente de limpiar.",
+          "fuente": "registro-manual-sintetico"
+        }
+      ],
+      "dispositivo": {
+        "collarId": "DEMO-COL-15",
+        "modelo": "Collar Sau Yul-Tech ESP32 (simulado)",
+        "instaladoEl": "2026-10-02",
+        "gateway": "DEMO-GW-01"
+      },
+      "qr": false,
+      "origen": "sintetico"
+    }
+  ]
+}

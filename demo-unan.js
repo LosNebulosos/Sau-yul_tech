@@ -79,6 +79,17 @@
       return true;
     },
 
+    // Instala un documento ya validado solo en este dispositivo (sin escribir en la nube)
+    instalarLocal(doc, origen) {
+      const r = B.validar(doc);
+      if (!r.ok) { console.warn('[Demo] Documento sintético inválido', r.errores); return false; }
+      doc._importado = { origen, fecha: new Date().toISOString() };
+      localStorage.setItem(KEY, JSON.stringify(doc));
+      this.datos = doc;
+      this.render();
+      return true;
+    },
+
     // Guarda en Supabase los bovinos con perfil (requiere sesión iniciada)
     async guardarEnNube() {
       if (typeof firebaseSync === 'undefined' || !firebaseSync.saveBovinos || !window.nube || !nube.client) return;
@@ -176,8 +187,8 @@
       panel.innerHTML = `
         <div class="demo-unan-head">
           <div>
-            <span class="market-green-badge"><i class="fa-solid fa-graduation-cap"></i> Demo UNAN · Módulo Pecuario</span>
-            <h2>Perfiles bovinos, alertas e identificación QR / RFID</h2>
+            <span class="market-green-badge"><i class="fa-solid fa-id-card"></i> Perfiles bovinos</span>
+            <h2>Importación, alertas e identificación QR / RFID</h2>
             <small id="demoUnanEstado"></small>
           </div>
           <div class="demo-unan-actions">
@@ -290,8 +301,8 @@
           </div>
           <h4>Signos vitales</h4>
           <div class="demo-unan-grid">
-            ${fila('Temperatura', cow.temp !== undefined ? cow.temp + ' °C' : '')}
-            ${fila('Fuente', cow.telemetriaEnVivo ? 'Collar en vivo (' + (cow.lastSync || '') + ')' : 'Línea base del perfil')}
+            ${fila(cow.sintetico ? 'Temp. superficial' : 'Temperatura', cow.temp !== undefined ? cow.temp + ' °C' : '')}
+            ${fila('Fuente', cow.sintetico ? 'Lectura sintética del entorno de demostración (' + (cow.lastSync || '') + ')' : cow.telemetriaEnVivo ? 'Collar en vivo (' + (cow.lastSync || '') + ')' : 'Línea base del perfil')}
             ${fila('Estado', cow.status)}
             ${fila('Frec. cardiaca', p.signosVitalesBase && p.signosVitalesBase.frecuenciaCardiaca ? p.signosVitalesBase.frecuenciaCardiaca + ' lpm (base)' : '')}
           </div>
@@ -311,7 +322,8 @@
           <div class="demo-unan-qr"><code id="demoUnanQrUrl">${esc(urlQr)}</code>
             <button type="button" class="secondary-btn" onclick="navigator.clipboard && navigator.clipboard.writeText(document.getElementById('demoUnanQrUrl').textContent).then(()=>showToast('URL del QR copiada','success'))"><i class="fa-solid fa-copy"></i> Copiar</button></div>
           <div class="demo-unan-ficha-foot">
-            ${state.currentSession ? `<button type="button" class="primary-action" onclick="demoUnan.cerrarFicha(); appRouter.navigate('app-ganadero'); setTimeout(()=>cowsController.inspectAnimal('${esc(p.id)}'),250)"><i class="fa-solid fa-map-location-dot"></i> Ver en mapa</button>` : ''}
+            ${state.currentSession && window.demoPanel && cow.sintetico ? `<button type="button" class="primary-action" onclick="demoUnan.cerrarFicha(); demoPanel.fichaPorId('${esc(p.id)}')"><i class="fa-solid fa-chart-line"></i> Historial completo</button>`
+              : state.currentSession ? `<button type="button" class="primary-action" onclick="demoUnan.cerrarFicha(); appRouter.navigate('app-ganadero'); setTimeout(()=>cowsController.inspectAnimal('${esc(p.id)}'),250)"><i class="fa-solid fa-map-location-dot"></i> Ver en mapa</button>` : ''}
             <button type="button" class="secondary-btn" onclick="demoUnan.cerrarFicha()">Cerrar</button>
           </div>
         </div>`;
@@ -364,7 +376,7 @@
       }
       if (RUTAS_MERCADO.includes(viewId)) {
         const tipo = state.currentSession && state.currentSession.profileType;
-        viewId = !state.currentSession ? 'public-iot' : (tipo === 'comprador' ? 'app-profile' : 'app-ganadero');
+        viewId = !state.currentSession ? 'public-iot' : (tipo === 'comprador' ? 'app-profile' : (window.demoPanel ? 'app-panel-pecuario' : 'app-ganadero'));
       }
       navegarOriginal(viewId);
       if ((viewId === 'app-ganadero' || viewId === 'app-iot') && !telemetriaIniciada && typeof firebaseTelemetryService !== 'undefined') {
