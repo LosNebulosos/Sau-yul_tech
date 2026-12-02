@@ -95,6 +95,9 @@
       if (window.demoUnan && demoUnan.instalarLocal && (!demoUnan.datos || !demoUnan.datos.meta || demoUnan.datos.meta.origen !== 'sintetico')) {
         demoUnan.instalarLocal(D.crearDocumentoImportacion(location.origin), 'entorno de demostración');
       }
+      // Si la ficha QR se abrió antes de terminar el arranque, mostrarla con la lectura sintética
+      const abierta = document.querySelector('#demoUnanFicha.open code');
+      if (abierta && window.demoUnan) demoUnan.abrirFicha(abierta.textContent.trim());
     },
 
     // ------------------------------------------------------------------ datos derivados
