@@ -16,7 +16,7 @@
   'use strict';
 
   // ------------------------------------------------------------------ constantes
-  const VERSION = 1;
+  const VERSION = 2;   // 2: batería con consumo y panel propios de cada collar
   const SEMILLA = 'SAU-EL-PORVENIR-2026-v1';
   const ZONA_HORARIA = 'America/Managua';
   const OFFSET_H = -6;                       // Managua: UTC-6 todo el año (sin horario de verano)
@@ -431,8 +431,17 @@
       // --- energía: consumo constante y recarga solar diurna
       const irr = h >= 6 && h <= 17.5 ? Math.sin(Math.PI * (h - 6) / 11.5) : 0;
       const solar = Math.round(450 * irr * (1 - 0.75 * nube) * panel * (0.9 + 0.2 * u(i, 33, s, 0)));
-      // Consumo ≈ 19 %/día; recarga diaria ≈ 25–30 % con panel limpio según la nubosidad
-      est.bat = limitar(est.bat - 0.2 + 1.6 * irr * (1 - 0.75 * nube) * panel, 0, 100);
+      // Cada collar tiene su propio consumo (≈ 16–23 %/día, algo más con actividad por los fijos GPS),
+      // su propio rendimiento de panel (suciedad, orientación, sombra del pelaje) y su propio techo de
+      // carga según el desgaste de la celda. La carga se reduce al acercarse a ese techo, como en un
+      // cargador real, de modo que cada collar se estabiliza en un nivel distinto.
+      // El collar con panel degradado (Gitana) conserva el modelo calibrado de su escenario.
+      const degradado = a.eventos.some(e => e.tipo === 'panel_degradado');
+      const consumo = degradado ? 0.2 : 0.165 + 0.07 * u(i, 40, 0, 0) + 0.0003 * (act - 40);
+      const rendimiento = degradado ? 1 : 0.86 + 0.3 * u(i, 41, 0, 0);
+      const techo = degradado ? 100 : 70 + 28 * u(i, 42, 0, 0);
+      const absorcion = degradado ? 1 : limitar((techo - est.bat) / 12, 0.05, 1);
+      est.bat = limitar(est.bat - consumo + 1.6 * irr * (1 - 0.75 * nube) * panel * rendimiento * absorcion, 0, 100);
       const encendido = est.bat >= 2;
       // --- señal Wi-Fi hacia el gateway del corral
       const dist = Math.hypot(x - CORRAL_M[0], y - CORRAL_M[1]);

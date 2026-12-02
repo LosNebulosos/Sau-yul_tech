@@ -3,7 +3,7 @@
  * Versión 4: Caché optimizado y resolución directa de imágenes Google Drive
  */
 
-const CACHE_NAME = 'sauyultech-pwa-v2026-v41-tema';
+const CACHE_NAME = 'sauyultech-pwa-v2026-v42-tema';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

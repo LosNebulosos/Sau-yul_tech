@@ -324,6 +324,14 @@
       const e = this.estadoAnimal(i);
       return e === 'atencion' ? 'alerta' : e === 'observacion' ? 'aviso' : 'normal';
     },
+    // Motivo principal de una tarjeta en alerta o advertencia (texto de la alerta activa de mayor nivel)
+    motivo(i, est) {
+      if (est !== 'alerta' && est !== 'aviso') return '';
+      const al = M.analisis[i].activas.concat(this.alertasPerfil(i));
+      const e = al.find(x => x.nivel === 'alta') || al.find(x => x.nivel === 'media');
+      if (!e || !e.mensaje) return '';
+      return `<div class="cc-motivo ${est}"><i class="fa-solid fa-triangle-exclamation"></i><span>${esc(e.mensaje)}</span></div>`;
+    },
     onda(S, hasta, alerta, nueva) {
       const desde = Math.max(0, hasta - 95), pts = [];
       for (let k = desde; k <= hasta; k++) pts.push(S.con[k] === 1 && S.temp[k] === S.temp[k] ? S.temp[k] : null);
@@ -333,11 +341,13 @@
       const X = j => j * W / (pts.length - 1), Y = v => H - 4 - (v - min) / (max - min) * (H - 14);
       let d = '', abierto = false, ultX = 0;
       pts.forEach((v, j) => { if (v === null) { abierto = false; return; } d += (abierto ? 'L' : 'M') + X(j).toFixed(1) + ' ' + Y(v).toFixed(1); abierto = true; ultX = X(j); });
-      const color = alerta ? 'var(--sy-rojo)' : 'var(--sy-verde)', id = 'g' + Math.random().toString(36).slice(2, 8);
+      // alerta: true / 'alerta' → rojo; 'aviso' → dorado; si no, verde.
+      const tono = alerta === true || alerta === 'alerta' ? '#EF4444' : alerta === 'aviso' ? '#C89844' : '#1FA971';
+      const color = tono, id = 'g' + Math.random().toString(36).slice(2, 8);
       const primero = pts.findIndex(v => v !== null);
       const area = d + `L${ultX.toFixed(1)} ${H} L${X(primero).toFixed(1)} ${H} Z`;
       return `<div class="cc-onda ${nueva ? 'nueva' : ''}"><small>Temperatura superficial · últimas 24 h</small>
-        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${alerta ? '#EF4444' : '#1FA971'}" stop-opacity="0.35"/><stop offset="1" stop-color="${alerta ? '#EF4444' : '#1FA971'}" stop-opacity="0"/></linearGradient></defs>
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${tono}" stop-opacity="0.35"/><stop offset="1" stop-color="${tono}" stop-opacity="0"/></linearGradient></defs>
         <path d="${area}" fill="url(#${id})" stroke="none"/><path class="linea" d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/></svg></div>`;
     },
     vista_collares() {
@@ -381,13 +391,14 @@
             <div class="cc-card-cab"><div><span class="cc-tag">${p.collarId}</span><h3>${esc(p.nombre)}</h3>
               <div class="cc-meta">${esc(D.potreroDeSlot(M.meta.ultimoSlot).nombre)} · ${u ? (u.conectado ? 'Wi-Fi ' + u.rssi + ' dBm' : 'sin señal desde ' + fh(u.ts)) : 'sin datos'}<br>Última lectura ${u ? fh(u.ts) : '—'}</div></div>
               <span class="cc-chip ${est}"><i></i>${etq[est]}</span></div>
+            ${this.motivo(i, est)}
             <div class="cc-ind">
               <div><small>Temp. superficial</small><strong class="${tempAlta ? 'mal' : 'ok'}">${u ? num(u.temp, 1) + ' °C' : '—'}</strong><em>Sensor MAX30205</em></div>
               <div><small>Actividad</small><strong class="${actBaja ? 'mal' : actAlta ? 'aviso' : ''}">${u ? u.act + ' / 100' : '—'}</strong><em>Índice de movimiento</em></div>
               <div><small>Batería</small><strong class="${u && u.bat < 20 ? 'mal' : u && u.bat < 40 ? 'aviso' : 'ok'}">${u ? u.bat + ' %' : '—'}</strong><em>Nivel de carga</em></div>
               <div><small>Señal</small><strong class="${u && u.rssi < -90 ? 'aviso' : ''}">${u ? u.rssi + ' dBm' : '—'}</strong><em>Intensidad Wi-Fi</em></div>
             </div>
-            ${this.onda(a.serie, M.meta.ultimoSlot, tempAlta, nueva)}
+            ${this.onda(a.serie, M.meta.ultimoSlot, tempAlta || est === 'alerta' ? 'alerta' : est === 'aviso' ? 'aviso' : false, nueva)}
           </button>`;
         }).join('') || '<p class="dp-vacio">Ningún collar con este filtro.</p>'}</div>
       </div>`;
@@ -570,6 +581,7 @@
           <div class="cc-card-cab"><div><span class="cc-tag">${esc(c.collarId)}</span><h3>${esc(c.name)}</h3>
             <div class="cc-meta">${esc(c.zone)} · ${u ? 'última lectura ' + fh(u.ts) : 'sin datos'}</div></div>
             <span class="cc-chip ${est}"><i></i>${etq[est]}</span></div>
+          ${panel.motivo(i, est)}
           <div class="cc-ind">
             <div><small>Temp. superficial</small><strong class="${tempAlta ? 'mal' : 'ok'}">${u ? num(u.temp, 1) + ' °C' : '—'}</strong></div>
             <div><small>Actividad</small><strong>${u ? u.act + ' / 100' : '—'}</strong></div>
