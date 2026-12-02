@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "ecomercado-clientes",
+    "site": "sauyultech",
     "public": "frontend/public",
     "ignore": [
       "firebase.json",

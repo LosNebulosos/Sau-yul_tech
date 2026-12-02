@@ -18,7 +18,7 @@ En esta rama Supabase sustituye a Firebase Firestore y Realtime Database. Fireba
 
 - **Authentication → Sign In / Providers → Email**: activo.
 - **Confirm email**: para la demo puede desactivarse (el registro entra directo). Si queda activo, cada persona confirma desde su correo.
-- **Authentication → URL Configuration**: *Site URL* = la URL de prueba; en *Redirect URLs* agregar también `http://localhost:5178`.
+- **Authentication → URL Configuration**: *Site URL* = `https://sauyultech.web.app`; *Redirect URLs* = `https://sauyultech.web.app/**` y `http://localhost:5178/**` (ya configurado en el proyecto `sau-yul-tech`).
 
 ## 4. Conectar la web
 

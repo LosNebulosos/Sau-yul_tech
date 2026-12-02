@@ -1,6 +1,12 @@
 # Demo UNAN — Módulo Pecuario (rama `demo-unan-pecuario`)
 
-Rama de demostración. **No** está publicada y no modifica `main`.
+Rama de demostración. No modifica `main` ni `ecomercado-clientes.web.app`.
+
+**Publicada en <https://sauyultech.web.app>** (sitio propio de Firebase Hosting en el proyecto `ecomercado-clientes`; `firebase.json` de esta rama apunta solo a ese sitio).
+
+- Módulo pecuario: `https://sauyultech.web.app/#app-ganadero` (requiere sesión).
+- Contenido de cada QR: `https://sauyultech.web.app/#bovino/SYT-BOV-001` (no requiere sesión).
+- Publicar de nuevo: `npm run deploy:hosting`.
 
 ## Qué cambia respecto a `main`
 
