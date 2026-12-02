@@ -1,14 +1,15 @@
 {
   "formato": "sauyultech-bovinos",
   "version": 1,
-  "nota": "Datos sintÃ©ticos generados para el entorno de demostraciÃ³n. No provienen de sensores fÃ­sicos ni de animales reales.",
+  "nota": "Datos sintéticos generados para el entorno de demostración. No provienen de sensores físicos ni de animales reales.",
   "generado_por": "demo-datos.js (Claude, Los Nebulosos)",
   "fecha_generacion": "2026-12-01",
   "meta": {
     "origen": "sintetico",
-    "aviso": "Datos sintÃ©ticos generados para el entorno de demostraciÃ³n. No provienen de sensores fÃ­sicos ni de animales reales.",
+    "aviso": "Datos sintéticos generados para el entorno de demostración. No provienen de sensores físicos ni de animales reales.",
     "generador": "demo-datos.js",
     "version": 1,
+    "revisionPerfiles": 2,
     "semilla": "SAU-EL-PORVENIR-2026-v1",
     "zonaHoraria": "America/Managua",
     "pasoMinutos": 15,
@@ -19,48 +20,48 @@
     "fuentes": {
       "temp": {
         "nombre": "Temperatura superficial",
-        "unidad": "Â°C",
+        "unidad": "°C",
         "tipo": "sensor-simulado",
         "compatibleHardware": true,
         "nota": "MAX30205 (contacto con la piel). Valor simulado."
       },
       "act": {
-        "nombre": "Actividad fÃ­sica",
-        "unidad": "Ã­ndice 0â€“100",
+        "nombre": "Actividad física",
+        "unidad": "índice 0–100",
         "tipo": "estimado",
         "compatibleHardware": false,
-        "nota": "El collar actual no tiene acelerÃ³metro."
+        "nota": "El collar actual no tiene acelerómetro."
       },
       "desp": {
         "nombre": "Desplazamiento",
         "unidad": "m / 15 min",
         "tipo": "estimado",
         "compatibleHardware": false,
-        "nota": "Derivado de la posiciÃ³n simulada."
+        "nota": "Derivado de la posición simulada."
       },
       "gps": {
-        "nombre": "UbicaciÃ³n GPS",
+        "nombre": "Ubicación GPS",
         "unidad": "lat/lng",
         "tipo": "sensor-simulado",
         "compatibleHardware": false,
-        "nota": "El firmware actual no tiene mÃ³dulo GPS."
+        "nota": "El firmware actual no tiene módulo GPS."
       },
       "bat": {
-        "nombre": "Nivel de baterÃ­a",
+        "nombre": "Nivel de batería",
         "unidad": "%",
         "tipo": "sensor-simulado",
         "compatibleHardware": false,
-        "nota": "El firmware actual no mide la baterÃ­a (requiere divisor de voltaje en ADC)."
+        "nota": "El firmware actual no mide la batería (requiere divisor de voltaje en ADC)."
       },
       "rssi": {
-        "nombre": "Intensidad de seÃ±al",
+        "nombre": "Intensidad de señal",
         "unidad": "dBm",
         "tipo": "sensor-simulado",
         "compatibleHardware": true,
         "nota": "Compatible con WiFi.RSSI() del ESP32. Valor simulado."
       },
       "con": {
-        "nombre": "Estado de conexiÃ³n",
+        "nombre": "Estado de conexión",
         "unidad": "1/0",
         "tipo": "derivado",
         "compatibleHardware": true,
@@ -71,10 +72,10 @@
         "unidad": "mW",
         "tipo": "sensor-simulado",
         "compatibleHardware": false,
-        "nota": "El collar actual no tiene panel ni mediciÃ³n solar."
+        "nota": "El collar actual no tiene panel ni medición solar."
       },
       "ts": {
-        "nombre": "Ãšltima actualizaciÃ³n",
+        "nombre": "Última actualización",
         "unidad": "fecha-hora",
         "tipo": "derivado",
         "compatibleHardware": true,
@@ -85,7 +86,7 @@
   },
   "finca": {
     "nombre": "El Porvenir",
-    "ubicacion": "Jinotega, Nicaragua (ubicaciÃ³n ficticia)",
+    "ubicacion": "Jinotega, Nicaragua (ubicación ficticia)",
     "lat": 13.1235,
     "lng": -85.9734
   },
@@ -96,7 +97,7 @@
       "arete": "EP-001",
       "rfid": "558000000100001",
       "collarId": "DEMO-COL-01",
-      "raza": "Pardo Suizo Ã— Brahman",
+      "raza": "Pardo Suizo × Brahman",
       "sexo": "H",
       "proposito": "doble",
       "fechaNacimiento": "2020-04-12",
@@ -117,7 +118,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -131,13 +132,13 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           }
         ],
         "tratamientos": [],
-        "observaciones": "Ubre en desarrollo; se trasladarÃ¡ al potrero de maternidad la prÃ³xima semana."
+        "observaciones": "Ubre en desarrollo; se trasladará al potrero de maternidad la próxima semana."
       },
       "reproduccion": {
         "estado": "gestante",
@@ -155,19 +156,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 468,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 476,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 484,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -190,7 +191,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -210,7 +211,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -227,7 +228,7 @@
         },
         {
           "fecha": "2026-11-28",
-          "texto": "Ubre en desarrollo; se trasladarÃ¡ al potrero de maternidad la prÃ³xima semana.",
+          "texto": "Ubre en desarrollo; se trasladará al potrero de maternidad la próxima semana.",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -246,7 +247,7 @@
       "arete": "EP-002",
       "rfid": "558000000100038",
       "collarId": "DEMO-COL-02",
-      "raza": "Reyna (criollo nicaragÃ¼ense)",
+      "raza": "Reyna (criollo nicaragüense)",
       "sexo": "H",
       "proposito": "doble",
       "fechaNacimiento": "2021-02-20",
@@ -267,7 +268,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -281,7 +282,7 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           }
@@ -302,19 +303,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 386,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 392,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 397,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -758,7 +759,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -778,7 +779,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -835,7 +836,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -849,19 +850,19 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           }
         ],
         "tratamientos": [],
-        "observaciones": "GestaciÃ³n de 4 meses y medio. Buena condiciÃ³n."
+        "observaciones": "Gestación de 4 meses y medio. Buena condición."
       },
       "reproduccion": {
         "estado": "gestante",
         "fechaUltimoServicio": "2026-06-20",
         "tipoServicio": "monta",
-        "toroOSemen": "SYT-BOV-004 SultÃ¡n",
+        "toroOSemen": "SYT-BOV-004 Sultán",
         "fechaUltimoParto": "2025-09-28",
         "numeroPartos": 4,
         "diagnosticoGestacion": {
@@ -873,19 +874,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 508,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 515,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 522,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -908,7 +909,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -928,7 +929,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -940,7 +941,7 @@
       "observacionesProductor": [
         {
           "fecha": "2026-11-02",
-          "texto": "GestaciÃ³n de 4 meses y medio. Buena condiciÃ³n.",
+          "texto": "Gestación de 4 meses y medio. Buena condición.",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -955,7 +956,7 @@
     },
     {
       "id": "SYT-BOV-004",
-      "nombre": "SultÃ¡n",
+      "nombre": "Sultán",
       "arete": "EP-004",
       "rfid": "558000000100112",
       "collarId": "DEMO-COL-04",
@@ -980,7 +981,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -994,13 +995,13 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           }
         ],
         "tratamientos": [],
-        "observaciones": "AcompaÃ±Ã³ a Canela durante el celo."
+        "observaciones": "Acompañó a Canela durante el celo."
       },
       "reproduccion": {
         "estado": "no_aplica"
@@ -1009,19 +1010,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 815,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 822,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 826,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -1044,7 +1045,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -1064,7 +1065,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -1076,7 +1077,7 @@
       "observacionesProductor": [
         {
           "fecha": "2026-11-08",
-          "texto": "AcompaÃ±Ã³ a Canela durante el celo.",
+          "texto": "Acompañó a Canela durante el celo.",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -1116,7 +1117,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -1130,7 +1131,7 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           }
@@ -1138,7 +1139,7 @@
         "tratamientos": [
           {
             "fuente": "registro-manual-sintetico",
-            "diagnostico": "RevisiÃ³n veterinaria por temperatura y baja actividad (registro ficticio)",
+            "diagnostico": "Revisión veterinaria por temperatura y baja actividad (registro ficticio)",
             "medicamento": "Tratamiento indicado por el veterinario",
             "fechaInicio": "2026-11-19",
             "fechaFin": "2026-11-23",
@@ -1157,19 +1158,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 452,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 449,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 441,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -1613,7 +1614,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -1633,7 +1634,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -1674,7 +1675,7 @@
       "arete": "EP-006",
       "rfid": "558000000100186",
       "collarId": "DEMO-COL-06",
-      "raza": "Holstein Ã— Brahman",
+      "raza": "Holstein × Brahman",
       "sexo": "H",
       "proposito": "leche",
       "fechaNacimiento": "2022-01-18",
@@ -1695,7 +1696,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -1709,13 +1710,13 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           }
         ],
         "tratamientos": [],
-        "observaciones": "No se vacunÃ³ contra rabia: estaba fuera del corral durante la jornada."
+        "observaciones": "No se vacunó contra rabia: estaba fuera del corral durante la jornada."
       },
       "reproduccion": {
         "estado": "lactando",
@@ -1727,19 +1728,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 398,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 401,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 405,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -2183,7 +2184,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -2203,7 +2204,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -2215,7 +2216,7 @@
       "observacionesProductor": [
         {
           "fecha": "2026-10-24",
-          "texto": "No se vacunÃ³ contra rabia: estaba fuera del corral durante la jornada.",
+          "texto": "No se vacunó contra rabia: estaba fuera del corral durante la jornada.",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -2234,7 +2235,7 @@
       "arete": "EP-007",
       "rfid": "558000000100223",
       "collarId": "DEMO-COL-07",
-      "raza": "Reyna (criollo nicaragÃ¼ense)",
+      "raza": "Reyna (criollo nicaragüense)",
       "sexo": "H",
       "proposito": "doble",
       "fechaNacimiento": "2016-05-30",
@@ -2255,7 +2256,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -2269,7 +2270,7 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           },
@@ -2281,7 +2282,7 @@
           }
         ],
         "tratamientos": [],
-        "observaciones": "Sigue perdiendo peso. Desparasitada y apartada para revisiÃ³n veterinaria."
+        "observaciones": "Sigue perdiendo peso. Desparasitada y apartada para revisión veterinaria."
       },
       "reproduccion": {
         "estado": "vacia",
@@ -2292,19 +2293,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 431,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 418,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 404,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -2327,7 +2328,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -2347,7 +2348,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -2359,12 +2360,12 @@
       "observacionesProductor": [
         {
           "fecha": "2026-11-02",
-          "texto": "BajÃ³ 13 kg desde el pesaje anterior.",
+          "texto": "Bajó 13 kg desde el pesaje anterior.",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
-          "texto": "Sigue perdiendo peso. Desparasitada y apartada para revisiÃ³n veterinaria.",
+          "texto": "Sigue perdiendo peso. Desparasitada y apartada para revisión veterinaria.",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -2383,7 +2384,7 @@
       "arete": "EP-008",
       "rfid": "558000000100260",
       "collarId": "DEMO-COL-08",
-      "raza": "Brahman Ã— Pardo Suizo",
+      "raza": "Brahman × Pardo Suizo",
       "sexo": "H",
       "proposito": "reproductor",
       "fechaNacimiento": "2024-03-10",
@@ -2404,7 +2405,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -2423,13 +2424,13 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           }
         ],
         "tratamientos": [],
-        "observaciones": "AmaneciÃ³ cerca de la cerca este, que tenÃ­a un alambre caÃ­do. Se reparÃ³ a las 08:00."
+        "observaciones": "Amaneció cerca de la cerca este, que tenía un alambre caído. Se reparó a las 08:00."
       },
       "reproduccion": {
         "estado": "vacia"
@@ -2438,19 +2439,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 286,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 300,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 313,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -2473,7 +2474,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -2493,7 +2494,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -2505,7 +2506,7 @@
       "observacionesProductor": [
         {
           "fecha": "2026-11-30",
-          "texto": "AmaneciÃ³ cerca de la cerca este, que tenÃ­a un alambre caÃ­do. Se reparÃ³ a las 08:00.",
+          "texto": "Amaneció cerca de la cerca este, que tenía un alambre caído. Se reparó a las 08:00.",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -2545,7 +2546,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -2559,13 +2560,13 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           }
         ],
         "tratamientos": [],
-        "observaciones": "Collar sin reportar unas horas; el animal se veÃ­a bien en el potrero."
+        "observaciones": "Collar sin reportar unas horas; el animal se veía bien en el potrero."
       },
       "reproduccion": {
         "estado": "servida",
@@ -2580,19 +2581,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 444,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 446,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 449,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -3036,7 +3037,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -3056,7 +3057,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -3068,7 +3069,7 @@
       "observacionesProductor": [
         {
           "fecha": "2026-11-26",
-          "texto": "Collar sin reportar unas horas; el animal se veÃ­a bien en el potrero.",
+          "texto": "Collar sin reportar unas horas; el animal se veía bien en el potrero.",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -3087,7 +3088,7 @@
       "arete": "EP-010",
       "rfid": "558000000100334",
       "collarId": "DEMO-COL-10",
-      "raza": "Holstein Ã— Brahman",
+      "raza": "Holstein × Brahman",
       "sexo": "H",
       "proposito": "leche",
       "fechaNacimiento": "2019-12-01",
@@ -3108,7 +3109,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -3122,7 +3123,7 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           }
@@ -3130,13 +3131,13 @@
         "tratamientos": [
           {
             "fuente": "registro-manual-sintetico",
-            "diagnostico": "RevisiÃ³n posparto (registro ficticio)",
+            "diagnostico": "Revisión posparto (registro ficticio)",
             "medicamento": "Vitaminas ADE",
             "fechaInicio": "2026-10-09",
             "fechaFin": "2026-10-09"
           }
         ],
-        "observaciones": "RevisiÃ³n posparto sin novedad."
+        "observaciones": "Revisión posparto sin novedad."
       },
       "reproduccion": {
         "estado": "lactando",
@@ -3147,19 +3148,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 462,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 451,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 457,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -3561,7 +3562,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -3581,7 +3582,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -3598,7 +3599,7 @@
         },
         {
           "fecha": "2026-10-09",
-          "texto": "RevisiÃ³n posparto sin novedad.",
+          "texto": "Revisión posparto sin novedad.",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -3638,7 +3639,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -3652,7 +3653,7 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           }
@@ -3665,7 +3666,7 @@
         "fechaUltimoCelo": "2026-10-25",
         "fechaUltimoServicio": "2026-10-26",
         "tipoServicio": "monta",
-        "toroOSemen": "SYT-BOV-004 SultÃ¡n",
+        "toroOSemen": "SYT-BOV-004 Sultán",
         "fechaUltimoParto": "2026-06-15",
         "numeroPartos": 2
       },
@@ -3673,19 +3674,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 498,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 503,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 507,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -4129,7 +4130,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -4149,7 +4150,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -4180,7 +4181,7 @@
       "arete": "EP-012",
       "rfid": "558000000100408",
       "collarId": "DEMO-COL-12",
-      "raza": "Reyna (criollo nicaragÃ¼ense)",
+      "raza": "Reyna (criollo nicaragüense)",
       "sexo": "H",
       "proposito": "reproductor",
       "fechaNacimiento": "2024-08-02",
@@ -4201,7 +4202,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -4220,13 +4221,13 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           }
         ],
         "tratamientos": [],
-        "observaciones": "Primer celo observado. AÃºn no tiene la edad ni el peso para el servicio."
+        "observaciones": "Primer celo observado. Aún no tiene la edad ni el peso para el servicio."
       },
       "reproduccion": {
         "estado": "vacia",
@@ -4236,19 +4237,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 258,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 271,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 284,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -4271,7 +4272,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -4291,7 +4292,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -4303,7 +4304,7 @@
       "observacionesProductor": [
         {
           "fecha": "2026-11-15",
-          "texto": "Primer celo observado. AÃºn no tiene la edad ni el peso para el servicio.",
+          "texto": "Primer celo observado. Aún no tiene la edad ni el peso para el servicio.",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -4322,7 +4323,7 @@
       "arete": "EP-013",
       "rfid": "558000000100445",
       "collarId": "DEMO-COL-13",
-      "raza": "Brahman Ã— Pardo Suizo",
+      "raza": "Brahman × Pardo Suizo",
       "sexo": "M",
       "proposito": "carne",
       "fechaNacimiento": "2025-09-28",
@@ -4344,7 +4345,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -4358,7 +4359,7 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           },
@@ -4379,19 +4380,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 214,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 232,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 250,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -4414,7 +4415,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -4434,7 +4435,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -4446,7 +4447,7 @@
       "observacionesProductor": [
         {
           "fecha": "2026-10-20",
-          "texto": "Destetado. Se separÃ³ de Estrella.",
+          "texto": "Destetado. Se separó de Estrella.",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -4491,7 +4492,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -4505,7 +4506,7 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           }
@@ -4529,19 +4530,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 519,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 524,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 531,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -4564,7 +4565,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -4584,7 +4585,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -4615,7 +4616,7 @@
       "arete": "EP-015",
       "rfid": "558000000100519",
       "collarId": "DEMO-COL-15",
-      "raza": "Reyna Ã— Brahman",
+      "raza": "Reyna × Brahman",
       "sexo": "H",
       "proposito": "doble",
       "fechaNacimiento": "2021-11-11",
@@ -4636,7 +4637,7 @@
           },
           {
             "fuente": "registro-manual-sintetico",
-            "nombre": "Ãntrax (carbunco bacteridiano)",
+            "nombre": "Ántrax (carbunco bacteridiano)",
             "fecha": "2026-10-20",
             "proximaDosis": "2027-10-20"
           },
@@ -4650,13 +4651,13 @@
         "desparasitaciones": [
           {
             "fuente": "registro-manual-sintetico",
-            "producto": "Ivermectina 1 % (subcutÃ¡nea)",
+            "producto": "Ivermectina 1 % (subcutánea)",
             "fecha": "2026-10-06",
             "proximaDosis": "2027-01-04"
           }
         ],
         "tratamientos": [],
-        "observaciones": "El panel solar del collar estÃ¡ sucio; pendiente de limpiar."
+        "observaciones": "El panel solar del collar está sucio; pendiente de limpiar."
       },
       "reproduccion": {
         "estado": "vacia",
@@ -4666,19 +4667,19 @@
         {
           "fecha": "2026-10-05",
           "pesoKg": 409,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-02",
           "pesoKg": 412,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         },
         {
           "fecha": "2026-11-30",
           "pesoKg": 416,
-          "metodo": "bÃ¡scula",
+          "metodo": "báscula",
           "fuente": "registro-manual-sintetico"
         }
       ],
@@ -4701,7 +4702,7 @@
         },
         {
           "desde": "2026-10-24",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -4721,7 +4722,7 @@
         },
         {
           "desde": "2026-11-21",
-          "potrero": "Potrero D (El JÃ­caro)",
+          "potrero": "Potrero D (El Jícaro)",
           "fuente": "registro-manual-sintetico"
         },
         {
@@ -4738,7 +4739,7 @@
         },
         {
           "fecha": "2026-11-25",
-          "texto": "El panel solar del collar estÃ¡ sucio; pendiente de limpiar.",
+          "texto": "El panel solar del collar está sucio; pendiente de limpiar.",
           "fuente": "registro-manual-sintetico"
         }
       ],

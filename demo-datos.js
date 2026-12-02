@@ -1,12 +1,12 @@
 /**
- * Sau Yul-Tech â€” Generador de datos SINTÃ‰TICOS del entorno de demostraciÃ³n pecuario
- * Finca ficticia "El Porvenir" (Jinotega, Nicaragua) Â· 15 bovinos Â· telemetrÃ­a cada 15 min.
+ * Sau Yul-Tech — Generador de datos SINTÉTICOS del entorno de demostración pecuario
+ * Finca ficticia "El Porvenir" (Jinotega, Nicaragua) · 15 bovinos · telemetría cada 15 min.
  *
  * - Determinista: la misma semilla produce exactamente los mismos datos (sin Math.random).
- * - Cada lectura depende de la anterior (posiciÃ³n, baterÃ­a) y de patrones diarios,
- *   diferencias individuales y eventos programados (celo, incidencia tÃ©rmica, fuga, etc.).
- * - Sin DOM: funciona en el navegador (window.SauDatosDemo) y en Node (pruebas, exportaciÃ³n).
- * NINGÃšN dato de este archivo proviene de sensores fÃ­sicos ni de animales reales.
+ * - Cada lectura depende de la anterior (posición, batería) y de patrones diarios,
+ *   diferencias individuales y eventos programados (celo, incidencia térmica, fuga, etc.).
+ * - Sin DOM: funciona en el navegador (window.SauDatosDemo) y en Node (pruebas, exportación).
+ * NINGÚN dato de este archivo proviene de sensores físicos ni de animales reales.
  */
 (function (root, factory) {
   const api = factory();
@@ -19,37 +19,38 @@
   const VERSION = 1;
   const SEMILLA = 'SAU-EL-PORVENIR-2026-v1';
   const ZONA_HORARIA = 'America/Managua';
-  const OFFSET_H = -6;                       // Managua: UTC-6 todo el aÃ±o (sin horario de verano)
+  const OFFSET_H = -6;                       // Managua: UTC-6 todo el año (sin horario de verano)
   const PASO_MIN = 15;
   const SLOT_MS = PASO_MIN * 60000;
   const SLOTS_DIA = 96;
   const INICIO_MS = Date.UTC(2026, 9, 3, 6, 0);    // 2026-10-03 00:00 hora de Managua
-  const DIAS_HISTORICO = 60;                        // 3 oct â€“ 1 dic 2026
+  const DIAS_HISTORICO = 60;                        // 3 oct – 1 dic 2026
   const FIN_HISTORICO_MS = INICIO_MS + DIAS_HISTORICO * SLOTS_DIA * SLOT_MS; // 2026-12-02 00:00 Managua (exclusivo)
   const HOY_REFERENCIA = '2026-12-01';              // fecha de los registros manuales
 
   const META = {
     origen: 'sintetico',
-    aviso: 'Datos sintÃ©ticos generados para el entorno de demostraciÃ³n. No provienen de sensores fÃ­sicos ni de animales reales.',
+    aviso: 'Datos sintéticos generados para el entorno de demostración. No provienen de sensores físicos ni de animales reales.',
     generador: 'demo-datos.js',
     version: VERSION,
+    revisionPerfiles: 2,   // sube cuando cambian textos de los perfiles (los navegadores los reinstalan)
     semilla: SEMILLA,
     zonaHoraria: ZONA_HORARIA,
     pasoMinutos: PASO_MIN,
     periodoHistorico: { desde: '2026-10-03', hasta: '2026-12-01' }
   };
 
-  // QuÃ© variable se simula y si el hardware actual del proyecto puede medirla
+  // Qué variable se simula y si el hardware actual del proyecto puede medirla
   const FUENTES = {
-    temp:   { nombre: 'Temperatura superficial', unidad: 'Â°C', tipo: 'sensor-simulado', compatibleHardware: true, nota: 'MAX30205 (contacto con la piel). Valor simulado.' },
-    act:    { nombre: 'Actividad fÃ­sica', unidad: 'Ã­ndice 0â€“100', tipo: 'estimado', compatibleHardware: false, nota: 'El collar actual no tiene acelerÃ³metro.' },
-    desp:   { nombre: 'Desplazamiento', unidad: 'm / 15 min', tipo: 'estimado', compatibleHardware: false, nota: 'Derivado de la posiciÃ³n simulada.' },
-    gps:    { nombre: 'UbicaciÃ³n GPS', unidad: 'lat/lng', tipo: 'sensor-simulado', compatibleHardware: false, nota: 'El firmware actual no tiene mÃ³dulo GPS.' },
-    bat:    { nombre: 'Nivel de baterÃ­a', unidad: '%', tipo: 'sensor-simulado', compatibleHardware: false, nota: 'El firmware actual no mide la baterÃ­a (requiere divisor de voltaje en ADC).' },
-    rssi:   { nombre: 'Intensidad de seÃ±al', unidad: 'dBm', tipo: 'sensor-simulado', compatibleHardware: true, nota: 'Compatible con WiFi.RSSI() del ESP32. Valor simulado.' },
-    con:    { nombre: 'Estado de conexiÃ³n', unidad: '1/0', tipo: 'derivado', compatibleHardware: true, nota: 'Se deriva de la llegada de lecturas.' },
-    solar:  { nombre: 'Recarga solar', unidad: 'mW', tipo: 'sensor-simulado', compatibleHardware: false, nota: 'El collar actual no tiene panel ni mediciÃ³n solar.' },
-    ts:     { nombre: 'Ãšltima actualizaciÃ³n', unidad: 'fecha-hora', tipo: 'derivado', compatibleHardware: true, nota: 'NTP del ESP32.' }
+    temp:   { nombre: 'Temperatura superficial', unidad: '°C', tipo: 'sensor-simulado', compatibleHardware: true, nota: 'MAX30205 (contacto con la piel). Valor simulado.' },
+    act:    { nombre: 'Actividad física', unidad: 'índice 0–100', tipo: 'estimado', compatibleHardware: false, nota: 'El collar actual no tiene acelerómetro.' },
+    desp:   { nombre: 'Desplazamiento', unidad: 'm / 15 min', tipo: 'estimado', compatibleHardware: false, nota: 'Derivado de la posición simulada.' },
+    gps:    { nombre: 'Ubicación GPS', unidad: 'lat/lng', tipo: 'sensor-simulado', compatibleHardware: false, nota: 'El firmware actual no tiene módulo GPS.' },
+    bat:    { nombre: 'Nivel de batería', unidad: '%', tipo: 'sensor-simulado', compatibleHardware: false, nota: 'El firmware actual no mide la batería (requiere divisor de voltaje en ADC).' },
+    rssi:   { nombre: 'Intensidad de señal', unidad: 'dBm', tipo: 'sensor-simulado', compatibleHardware: true, nota: 'Compatible con WiFi.RSSI() del ESP32. Valor simulado.' },
+    con:    { nombre: 'Estado de conexión', unidad: '1/0', tipo: 'derivado', compatibleHardware: true, nota: 'Se deriva de la llegada de lecturas.' },
+    solar:  { nombre: 'Recarga solar', unidad: 'mW', tipo: 'sensor-simulado', compatibleHardware: false, nota: 'El collar actual no tiene panel ni medición solar.' },
+    ts:     { nombre: 'Última actualización', unidad: 'fecha-hora', tipo: 'derivado', compatibleHardware: true, nota: 'NTP del ESP32.' }
   };
 
   // ------------------------------------------------------------------ azar determinista
@@ -93,7 +94,7 @@
   }
   function horaLocal(ts) { const d = new Date(ts + OFFSET_H * 3600000); return d.getUTCHours() + d.getUTCMinutes() / 60; }
   function textoLocal(ts) { const d = new Date(ts + OFFSET_H * 3600000); return d.toISOString().slice(0, 16).replace('T', ' '); }
-  // 'AAAA-MM-DD HH:MM' (hora de Managua) â†’ ms UTC
+  // 'AAAA-MM-DD HH:MM' (hora de Managua) → ms UTC
   function L(texto) {
     const [f, h = '00:00'] = texto.split(' ');
     const [y, m, d] = f.split('-').map(Number); const [hh, mm] = h.split(':').map(Number);
@@ -102,19 +103,19 @@
   const diaDeSlot = s => Math.floor(s / SLOTS_DIA);
   const fechaDeDia = d => fechaLocal(INICIO_MS + d * SLOTS_DIA * SLOT_MS);
 
-  // ------------------------------------------------------------------ geografÃ­a ficticia (metros locales)
+  // ------------------------------------------------------------------ geografía ficticia (metros locales)
   // Origen cerca de la casa de la finca. x = este, y = norte. Coordenadas inventadas.
   const ORIGEN = { lat: 13.1235, lng: -85.9734 };
   const M_LAT = 1 / 110600, M_LNG = 1 / 108413;
   const aLatLng = (x, y) => [+(ORIGEN.lat + y * M_LAT).toFixed(6), +(ORIGEN.lng + x * M_LNG).toFixed(6)];
-  const PERIMETRO_M = [[-320, 280], [330, 300], [350, -270], [-340, -300]];   // â‰ˆ 39 ha
-  const CORRAL_M = [0, -235];       // corral, sala de ordeÃ±o y gateway del collar
+  const PERIMETRO_M = [[-320, 280], [330, 300], [350, -270], [-340, -300]];   // ≈ 39 ha
+  const CORRAL_M = [0, -235];       // corral, sala de ordeño y gateway del collar
   const POTREROS = [
-    // RectÃ¡ngulos interiores al perÃ­metro (dejan ~15 m de margen a la cerca exterior)
+    // Rectángulos interiores al perímetro (dejan ~15 m de margen a la cerca exterior)
     { id: 'A', nombre: 'Potrero A (La Loma)',   x0: -305, x1: -10, y0: 10,   y1: 265 },
     { id: 'B', nombre: 'Potrero B (El Roble)',  x0: 10,   x1: 315, y0: 10,   y1: 280 },
     { id: 'C', nombre: 'Potrero C (La Quebrada)', x0: 10, x1: 325, y0: -260, y1: -10 },
-    { id: 'D', nombre: 'Potrero D (El JÃ­caro)', x0: -315, x1: -10, y0: -270, y1: -10 }
+    { id: 'D', nombre: 'Potrero D (El Jícaro)', x0: -315, x1: -10, y0: -270, y1: -10 }
   ];
   function dentroPoligono(x, y, pol) {
     let dentro = false;
@@ -138,14 +139,14 @@
   };
   function fueraDePerimetro(lat, lng) { const [x, y] = latLngAM(lat, lng); return !dentroPoligono(x, y, PERIMETRO_M); }
 
-  // ------------------------------------------------------------------ rebaÃ±o (ficticio)
+  // ------------------------------------------------------------------ rebaño (ficticio)
   // Escenarios (horas de Managua). Ver docs/ENTORNO_DEMO_PECUARIO.md.
   const VACUNAS_HATO = [
     { nombre: 'Clostridiales (pierna negra, edema maligno)', fecha: '2026-10-10', proximaDosis: '2027-04-10' },
-    { nombre: 'Ãntrax (carbunco bacteridiano)', fecha: '2026-10-20', proximaDosis: '2027-10-20' }
+    { nombre: 'Ántrax (carbunco bacteridiano)', fecha: '2026-10-20', proximaDosis: '2027-10-20' }
   ];
   const RABIA = { nombre: 'Rabia paresiante', fecha: '2026-10-24', proximaDosis: '2027-10-24' };
-  const DESPARASITACION = { producto: 'Ivermectina 1 % (subcutÃ¡nea)', fecha: '2026-10-06', proximaDosis: '2027-01-04' };
+  const DESPARASITACION = { producto: 'Ivermectina 1 % (subcutánea)', fecha: '2026-10-06', proximaDosis: '2027-01-04' };
 
   const A = (o) => Object.assign({
     sexo: 'H', proposito: 'doble', lactando: false, partoReciente: null, celos: [], cicloActivo: false,
@@ -155,82 +156,82 @@
   }, o);
 
   const REBANO = [
-    A({ nombre: 'Luna', raza: 'Pardo Suizo Ã— Brahman', nacimiento: '2020-04-12', pesos: [468, 476, 484], baseTemp: 36.8, factorAct: 0.95,
+    A({ nombre: 'Luna', raza: 'Pardo Suizo × Brahman', nacimiento: '2020-04-12', pesos: [468, 476, 484], baseTemp: 36.8, factorAct: 0.95,
       reproduccion: { estado: 'gestante', fechaUltimoServicio: '2026-03-05', tipoServicio: 'IA', toroOSemen: 'Pajilla Pardo Suizo (ficticia)', fechaUltimoParto: '2025-03-30', numeroPartos: 3, diagnosticoGestacion: { fecha: '2026-04-16', resultado: 'positivo' } },
       eventos: [{ tipo: 'preparto', desde: L('2026-11-24 00:00'), fpp: L('2026-12-13 00:00') }],
-      observaciones: [['2026-10-15', 'Secada para preparar el parto.'], ['2026-11-28', 'Ubre en desarrollo; se trasladarÃ¡ al potrero de maternidad la prÃ³xima semana.']] }),
-    A({ nombre: 'Canela', raza: 'Reyna (criollo nicaragÃ¼ense)', nacimiento: '2021-02-20', pesos: [386, 392, 397], baseTemp: 36.6, factorAct: 1.08, lactando: true, partoReciente: '2026-06-01', leche: { pico: 7.5 },
+      observaciones: [['2026-10-15', 'Secada para preparar el parto.'], ['2026-11-28', 'Ubre en desarrollo; se trasladará al potrero de maternidad la próxima semana.']] }),
+    A({ nombre: 'Canela', raza: 'Reyna (criollo nicaragüense)', nacimiento: '2021-02-20', pesos: [386, 392, 397], baseTemp: 36.6, factorAct: 1.08, lactando: true, partoReciente: '2026-06-01', leche: { pico: 7.5 },
       celos: [L('2026-10-17 07:00'), L('2026-11-07 18:00'), L('2026-11-28 05:00')],
       reproduccion: { estado: 'servida', fechaUltimoCelo: '2026-11-28', fechaUltimoServicio: '2026-11-29', tipoServicio: 'IA', toroOSemen: 'Pajilla Brahman rojo (ficticia)', fechaUltimoParto: '2026-06-01', numeroPartos: 2 },
       observaciones: [['2026-11-28', 'Monta entre vacas y mucosa cristalina. Coincide con alta actividad registrada.'], ['2026-11-29', 'Inseminada a las 07:30.']] }),
     A({ nombre: 'Estrella', raza: 'Brahman', nacimiento: '2019-09-03', pesos: [508, 515, 522], proposito: 'carne', baseTemp: 36.9, factorAct: 0.9,
-      reproduccion: { estado: 'gestante', fechaUltimoServicio: '2026-06-20', tipoServicio: 'monta', toroOSemen: 'SYT-BOV-004 SultÃ¡n', fechaUltimoParto: '2025-09-28', numeroPartos: 4, diagnosticoGestacion: { fecha: '2026-08-05', resultado: 'positivo' } },
-      observaciones: [['2026-11-02', 'GestaciÃ³n de 4 meses y medio. Buena condiciÃ³n.']] }),
-    A({ nombre: 'SultÃ¡n', raza: 'Brahman', sexo: 'M', proposito: 'reproductor', nacimiento: '2018-11-15', pesos: [815, 822, 826], baseTemp: 37.0, factorAct: 1.05, batInicial: 92,
+      reproduccion: { estado: 'gestante', fechaUltimoServicio: '2026-06-20', tipoServicio: 'monta', toroOSemen: 'SYT-BOV-004 Sultán', fechaUltimoParto: '2025-09-28', numeroPartos: 4, diagnosticoGestacion: { fecha: '2026-08-05', resultado: 'positivo' } },
+      observaciones: [['2026-11-02', 'Gestación de 4 meses y medio. Buena condición.']] }),
+    A({ nombre: 'Sultán', raza: 'Brahman', sexo: 'M', proposito: 'reproductor', nacimiento: '2018-11-15', pesos: [815, 822, 826], baseTemp: 37.0, factorAct: 1.05, batInicial: 92,
       vacunas: VACUNAS_HATO.concat([RABIA]),
-      observaciones: [['2026-11-08', 'AcompaÃ±Ã³ a Canela durante el celo.']] }),
+      observaciones: [['2026-11-08', 'Acompañó a Canela durante el celo.']] }),
     A({ nombre: 'Mora', raza: 'Pardo Suizo', nacimiento: '2020-10-01', pesos: [452, 449, 441], proposito: 'leche', lactando: true, partoReciente: '2026-08-10', leche: { pico: 11.5 }, baseTemp: 36.7,
       celos: [L('2026-10-28 16:00')],
       reproduccion: { estado: 'lactando', fechaUltimoCelo: '2026-10-28', fechaUltimoParto: '2026-08-10', numeroPartos: 3 },
       eventos: [{ tipo: 'incidencia', desde: L('2026-11-18 04:00'), pico: L('2026-11-19 02:00'), tratamiento: L('2026-11-19 10:00'), hasta: L('2026-11-21 20:00'), deltaTemp: 1.45, factorAct: 0.42 }],
-      tratamientos: [{ diagnostico: 'RevisiÃ³n veterinaria por temperatura y baja actividad (registro ficticio)', medicamento: 'Tratamiento indicado por el veterinario', fechaInicio: '2026-11-19', fechaFin: '2026-11-23', retiroHasta: '2026-11-26' }],
+      tratamientos: [{ diagnostico: 'Revisión veterinaria por temperatura y baja actividad (registro ficticio)', medicamento: 'Tratamiento indicado por el veterinario', fechaInicio: '2026-11-19', fechaFin: '2026-11-23', retiroHasta: '2026-11-26' }],
       observaciones: [['2026-11-18', 'Come poco y se aparta del grupo.'], ['2026-11-19', 'Revisada por el veterinario. Leche descartada durante el retiro.'], ['2026-11-22', 'Vuelve a pastar con normalidad.']] }),
-    A({ nombre: 'Paloma', raza: 'Holstein Ã— Brahman', nacimiento: '2022-01-18', pesos: [398, 401, 405], proposito: 'leche', lactando: true, partoReciente: '2026-09-02', leche: { pico: 12.5 }, baseTemp: 36.6, factorAct: 1.02,
+    A({ nombre: 'Paloma', raza: 'Holstein × Brahman', nacimiento: '2022-01-18', pesos: [398, 401, 405], proposito: 'leche', lactando: true, partoReciente: '2026-09-02', leche: { pico: 12.5 }, baseTemp: 36.6, factorAct: 1.02,
       celos: [L('2026-10-20 06:00'), L('2026-11-10 10:00'), L('2026-12-01 15:00')], cicloActivo: true,
       vacunas: VACUNAS_HATO.concat([{ nombre: 'Rabia paresiante', fecha: '2025-11-24', proximaDosis: '2026-11-24' }]),
       reproduccion: { estado: 'lactando', fechaUltimoCelo: '2026-11-10', fechaUltimoParto: '2026-09-02', numeroPartos: 1 },
-      observaciones: [['2026-10-24', 'No se vacunÃ³ contra rabia: estaba fuera del corral durante la jornada.']] }),
-    A({ nombre: 'Negra', raza: 'Reyna (criollo nicaragÃ¼ense)', nacimiento: '2016-05-30', pesos: [431, 418, 404], baseTemp: 36.5, factorAct: 0.92, condicionCorporal: 2,
+      observaciones: [['2026-10-24', 'No se vacunó contra rabia: estaba fuera del corral durante la jornada.']] }),
+    A({ nombre: 'Negra', raza: 'Reyna (criollo nicaragüense)', nacimiento: '2016-05-30', pesos: [431, 418, 404], baseTemp: 36.5, factorAct: 0.92, condicionCorporal: 2,
       reproduccion: { estado: 'vacia', fechaUltimoParto: '2025-12-12', numeroPartos: 6 },
       eventos: [{ tipo: 'decaimiento', desde: L('2026-11-01 00:00'), hasta: L('2026-12-01 23:59'), factorFinal: 0.8 }],
       desparasitaciones: [DESPARASITACION, { producto: 'Albendazol 10 % (oral)', fecha: '2026-11-30', proximaDosis: '2027-02-28' }],
-      observaciones: [['2026-11-02', 'BajÃ³ 13 kg desde el pesaje anterior.'], ['2026-11-30', 'Sigue perdiendo peso. Desparasitada y apartada para revisiÃ³n veterinaria.']] }),
-    A({ nombre: 'Chispa', raza: 'Brahman Ã— Pardo Suizo', nacimiento: '2024-03-10', pesos: [286, 300, 313], proposito: 'reproductor', baseTemp: 36.8, factorAct: 1.15,
+      observaciones: [['2026-11-02', 'Bajó 13 kg desde el pesaje anterior.'], ['2026-11-30', 'Sigue perdiendo peso. Desparasitada y apartada para revisión veterinaria.']] }),
+    A({ nombre: 'Chispa', raza: 'Brahman × Pardo Suizo', nacimiento: '2024-03-10', pesos: [286, 300, 313], proposito: 'reproductor', baseTemp: 36.8, factorAct: 1.15,
       vacunas: VACUNAS_HATO.concat([RABIA, { nombre: 'Brucelosis (cepa RB51)', fecha: '2026-10-10' }]),
       reproduccion: { estado: 'vacia' },
       eventos: [{ tipo: 'fuga', desde: L('2026-11-30 02:15'), afuera: L('2026-11-30 03:15'), regreso: L('2026-11-30 04:00'), hasta: L('2026-11-30 04:45'), destino: [575, 30] }],
-      observaciones: [['2026-11-30', 'AmaneciÃ³ cerca de la cerca este, que tenÃ­a un alambre caÃ­do. Se reparÃ³ a las 08:00.']] }),
+      observaciones: [['2026-11-30', 'Amaneció cerca de la cerca este, que tenía un alambre caído. Se reparó a las 08:00.']] }),
     A({ nombre: 'Bonita', raza: 'Pardo Suizo', nacimiento: '2021-07-07', pesos: [444, 446, 449], proposito: 'leche', lactando: true, partoReciente: '2026-07-20', leche: { pico: 10.5 }, baseTemp: 36.7,
       celos: [L('2026-10-29 05:00')],
       reproduccion: { estado: 'servida', fechaUltimoCelo: '2026-10-29', fechaUltimoServicio: '2026-10-30', tipoServicio: 'IA', toroOSemen: 'Pajilla Pardo Suizo (ficticia)', fechaUltimoParto: '2026-07-20', numeroPartos: 2 },
       eventos: [{ tipo: 'sin_senal', desde: L('2026-11-26 10:00'), hasta: L('2026-11-26 16:00') }],
-      observaciones: [['2026-11-26', 'Collar sin reportar unas horas; el animal se veÃ­a bien en el potrero.']] }),
-    A({ nombre: 'Pinta', raza: 'Holstein Ã— Brahman', nacimiento: '2019-12-01', pesos: [462, 451, 457], proposito: 'leche', lactando: true, partoReciente: '2026-10-08', leche: { pico: 13 }, baseTemp: 36.6,
+      observaciones: [['2026-11-26', 'Collar sin reportar unas horas; el animal se veía bien en el potrero.']] }),
+    A({ nombre: 'Pinta', raza: 'Holstein × Brahman', nacimiento: '2019-12-01', pesos: [462, 451, 457], proposito: 'leche', lactando: true, partoReciente: '2026-10-08', leche: { pico: 13 }, baseTemp: 36.6,
       eventos: [{ tipo: 'parto', desde: L('2026-10-08 03:30') }],
       reproduccion: { estado: 'lactando', fechaUltimoParto: '2026-10-08', numeroPartos: 3 },
-      tratamientos: [{ diagnostico: 'RevisiÃ³n posparto (registro ficticio)', medicamento: 'Vitaminas ADE', fechaInicio: '2026-10-09', fechaFin: '2026-10-09' }],
-      observaciones: [['2026-10-08', 'Parto normal en la madrugada; becerra sana.'], ['2026-10-09', 'RevisiÃ³n posparto sin novedad.']] }),
+      tratamientos: [{ diagnostico: 'Revisión posparto (registro ficticio)', medicamento: 'Vitaminas ADE', fechaInicio: '2026-10-09', fechaFin: '2026-10-09' }],
+      observaciones: [['2026-10-08', 'Parto normal en la madrugada; becerra sana.'], ['2026-10-09', 'Revisión posparto sin novedad.']] }),
     A({ nombre: 'Rubia', raza: 'Simbrah', nacimiento: '2020-06-22', pesos: [498, 503, 507], lactando: true, partoReciente: '2026-06-15', leche: { pico: 9 }, baseTemp: 36.8,
       celos: [L('2026-10-25 06:00')],
-      reproduccion: { estado: 'servida', fechaUltimoCelo: '2026-10-25', fechaUltimoServicio: '2026-10-26', tipoServicio: 'monta', toroOSemen: 'SYT-BOV-004 SultÃ¡n', fechaUltimoParto: '2026-06-15', numeroPartos: 2 },
+      reproduccion: { estado: 'servida', fechaUltimoCelo: '2026-10-25', fechaUltimoServicio: '2026-10-26', tipoServicio: 'monta', toroOSemen: 'SYT-BOV-004 Sultán', fechaUltimoParto: '2026-06-15', numeroPartos: 2 },
       observaciones: [['2026-10-26', 'Servida por monta natural.']] }),
-    A({ nombre: 'Perla', raza: 'Reyna (criollo nicaragÃ¼ense)', nacimiento: '2024-08-02', pesos: [258, 271, 284], proposito: 'reproductor', baseTemp: 36.7, factorAct: 1.1,
+    A({ nombre: 'Perla', raza: 'Reyna (criollo nicaragüense)', nacimiento: '2024-08-02', pesos: [258, 271, 284], proposito: 'reproductor', baseTemp: 36.7, factorAct: 1.1,
       celos: [L('2026-11-15 08:00')], cicloActivo: true,
       vacunas: VACUNAS_HATO.concat([RABIA, { nombre: 'Brucelosis (cepa RB51)', fecha: '2026-10-10' }]),
       reproduccion: { estado: 'vacia', fechaUltimoCelo: '2026-11-15' },
-      observaciones: [['2026-11-15', 'Primer celo observado. AÃºn no tiene la edad ni el peso para el servicio.']] }),
-    A({ nombre: 'Trueno', raza: 'Brahman Ã— Pardo Suizo', sexo: 'M', proposito: 'carne', nacimiento: '2025-09-28', pesos: [214, 232, 250], baseTemp: 36.9, factorAct: 1.2, madreId: 'SYT-BOV-003',
+      observaciones: [['2026-11-15', 'Primer celo observado. Aún no tiene la edad ni el peso para el servicio.']] }),
+    A({ nombre: 'Trueno', raza: 'Brahman × Pardo Suizo', sexo: 'M', proposito: 'carne', nacimiento: '2025-09-28', pesos: [214, 232, 250], baseTemp: 36.9, factorAct: 1.2, madreId: 'SYT-BOV-003',
       eventos: [{ tipo: 'destete', desde: L('2026-10-20 06:00'), hasta: L('2026-10-23 18:00') }],
       desparasitaciones: [DESPARASITACION, { producto: 'Albendazol 10 % (oral)', fecha: '2026-11-05', proximaDosis: '2027-02-03' }],
-      observaciones: [['2026-10-20', 'Destetado. Se separÃ³ de Estrella.'], ['2026-10-24', 'Ya come bien en el potrero.']] }),
+      observaciones: [['2026-10-20', 'Destetado. Se separó de Estrella.'], ['2026-10-24', 'Ya come bien en el potrero.']] }),
     A({ nombre: 'Dulce', raza: 'Pardo Suizo', nacimiento: '2017-03-14', pesos: [519, 524, 531], proposito: 'leche', baseTemp: 36.6, factorAct: 0.9,
       reproduccion: { estado: 'seca', fechaUltimoServicio: '2026-04-02', tipoServicio: 'IA', toroOSemen: 'Pajilla Pardo Suizo (ficticia)', fechaUltimoParto: '2025-05-20', numeroPartos: 5, diagnosticoGestacion: { fecha: '2026-05-14', resultado: 'positivo' } },
       observaciones: [['2026-10-15', 'Secada. Parto esperado para enero.']] }),
-    A({ nombre: 'Gitana', raza: 'Reyna Ã— Brahman', nacimiento: '2021-11-11', pesos: [409, 412, 416], baseTemp: 36.7, factorAct: 1.05, batInicial: 90,
+    A({ nombre: 'Gitana', raza: 'Reyna × Brahman', nacimiento: '2021-11-11', pesos: [409, 412, 416], baseTemp: 36.7, factorAct: 1.05, batInicial: 90,
       celos: [L('2026-10-12 06:00'), L('2026-11-02 17:00'), L('2026-11-23 05:00')], cicloActivo: true,
       reproduccion: { estado: 'vacia', fechaUltimoCelo: '2026-11-23' },
       eventos: [{ tipo: 'panel_degradado', desde: L('2026-11-10 00:00'), eficiencia: 0.58 }, { tipo: 'nocturno', desde: L('2026-11-22 01:00'), hasta: L('2026-11-22 02:30') }],
-      observaciones: [['2026-11-22', 'Por la madrugada se oyeron perros cerca del potrero.'], ['2026-11-25', 'El panel solar del collar estÃ¡ sucio; pendiente de limpiar.']] })
+      observaciones: [['2026-11-22', 'Por la madrugada se oyeron perros cerca del potrero.'], ['2026-11-25', 'El panel solar del collar está sucio; pendiente de limpiar.']] })
   ];
 
   // Collar de 15 animales: ids propios del entorno demo (nunca los de los collares reales, Collar_XX)
   const idBovino = i => 'SYT-BOV-' + String(i + 1).padStart(3, '0');
   const idCollar = i => 'DEMO-COL-' + String(i + 1).padStart(2, '0');
   const rfid = i => '558000000' + String(100001 + i * 37).padStart(6, '0'); // 558 = Nicaragua (ISO 3166). Ficticio.
-  // Cinco animales con QR impreso para la demostraciÃ³n (escenarios mÃ¡s ilustrativos)
+  // Cinco animales con QR impreso para la demostración (escenarios más ilustrativos)
   const QR_DEMO = ['SYT-BOV-001', 'SYT-BOV-002', 'SYT-BOV-005', 'SYT-BOV-008', 'SYT-BOV-009'];
 
-  // ------------------------------------------------------------------ producciÃ³n de leche (registro manual simulado)
+  // ------------------------------------------------------------------ producción de leche (registro manual simulado)
   function diasEntre(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
   function sumarDias(f, n) { return new Date(Date.parse(f) + n * 86400000).toISOString().slice(0, 10); }
   function lecheDe(i, a) {
@@ -260,7 +261,7 @@
     return REBANO.map((a, i) => {
       const id = idBovino(i);
       const pesajes = [['2026-10-05', a.pesos[0]], ['2026-11-02', a.pesos[1]], ['2026-11-30', a.pesos[2]]]
-        .map(([fecha, pesoKg]) => ({ fecha, pesoKg, metodo: 'bÃ¡scula', fuente: 'registro-manual-sintetico' }));
+        .map(([fecha, pesoKg]) => ({ fecha, pesoKg, metodo: 'báscula', fuente: 'registro-manual-sintetico' }));
       const repro = Object.assign({}, a.reproduccion);
       if (a.sexo === 'M') repro.estado = 'no_aplica';
       const potreros = [];
@@ -299,15 +300,15 @@
       generado_por: 'demo-datos.js (Claude, Los Nebulosos)',
       fecha_generacion: HOY_REFERENCIA,
       meta: Object.assign({}, META, { fuentes: FUENTES, qrUrlBase: baseUrl || 'https://sauyultech.web.app' }),
-      finca: { nombre: 'El Porvenir', ubicacion: 'Jinotega, Nicaragua (ubicaciÃ³n ficticia)', lat: ORIGEN.lat, lng: ORIGEN.lng },
+      finca: { nombre: 'El Porvenir', ubicacion: 'Jinotega, Nicaragua (ubicación ficticia)', lat: ORIGEN.lat, lng: ORIGEN.lng },
       bovinos: perfiles
     };
   }
 
-  // ------------------------------------------------------------------ modelo de telemetrÃ­a
+  // ------------------------------------------------------------------ modelo de telemetría
   function celoActivo(a, ts) {
     let lista = a.celos;
-    if (a.cicloActivo && a.celos.length) { // ciclos futuros (motor continuo): cada 21 dÃ­as Â± 1 dÃ­a determinista
+    if (a.cicloActivo && a.celos.length) { // ciclos futuros (motor continuo): cada 21 días ± 1 día determinista
       const ultimo = a.celos[a.celos.length - 1];
       if (ts > ultimo + 20 * 86400000) {
         const n = Math.floor((ts - ultimo) / (21 * 86400000));
@@ -331,13 +332,13 @@
     const ang = 2 * Math.PI * u(i, 1, 0, 0), rad = 25 + 85 * u(i, 2, 0, 0);
     let x = cx + Math.cos(ang) * rad + 120 * ruidoSuave(i, 3, s / 4, 5);
     let y = cy + Math.sin(ang) * rad + 110 * ruidoSuave(i, 4, s / 4, 6);
-    if (esNoche(h)) { // dormidero: esquina del potrero mÃ¡s cercana al corral
+    if (esNoche(h)) { // dormidero: esquina del potrero más cercana al corral
       const ex = Math.abs(p.x0 - CORRAL_M[0]) < Math.abs(p.x1 - CORRAL_M[0]) ? p.x0 + 40 : p.x1 - 40;
       const ey = Math.abs(p.y0 - CORRAL_M[1]) < Math.abs(p.y1 - CORRAL_M[1]) ? p.y0 + 40 : p.y1 - 40;
       x = ex + Math.cos(ang) * (8 + rad * 0.3); y = ey + Math.sin(ang) * (8 + rad * 0.3);
     }
     if (enOrdeno(a, h)) { x = CORRAL_M[0] + 6 * Math.cos(ang); y = CORRAL_M[1] + 10 + 6 * Math.sin(ang); }
-    if (a.nombre === 'SultÃ¡n' && algunaEnCelo(ts)) { // el toro sigue a la vaca en celo
+    if (a.nombre === 'Sultán' && algunaEnCelo(ts)) { // el toro sigue a la vaca en celo
       const j = REBANO.findIndex(o => o.sexo === 'H' && celoActivo(o, ts) > 0.5);
       if (j >= 0) { const [ox, oy] = anclaDe(j, REBANO[j], s, ts, h); x = ox + 12; y = oy + 6; }
     }
@@ -371,7 +372,7 @@
       let fAct = a.factorAct * (1 + 0.3 * ruidoSuave(i, 10, horas, 9)), dTemp = 0, panel = a.panel, sinSenal = false, nocturno = false;
       const celo = a.sexo === 'H' ? celoActivo(a, ts) : 0;
       if (celo) { fAct *= 1 + 1.35 * celo; dTemp += 0.28 * celo; }
-      if (a.nombre === 'SultÃ¡n' && algunaEnCelo(ts)) fAct *= 1.45;
+      if (a.nombre === 'Sultán' && algunaEnCelo(ts)) fAct *= 1.45;
       let fuga = null;
       for (const e of a.eventos) {
         if (e.tipo === 'incidencia' && ts >= e.desde && ts <= e.hasta) {
@@ -391,10 +392,10 @@
         if (e.tipo === 'nocturno' && ts >= e.desde && ts < e.hasta) nocturno = true;
         if (e.tipo === 'fuga' && ts >= e.desde && ts <= e.hasta) fuga = e;
       }
-      // --- actividad (Ã­ndice estimado)
+      // --- actividad (índice estimado)
       let act = actividadBase(h, a) * fAct * (1 + 0.12 * gauss(i, 11, s));
       if (nocturno) act = 72 + 10 * gauss(i, 12, s);
-      // --- posiciÃ³n (paseo aleatorio con memoria alrededor de un ancla)
+      // --- posición (paseo aleatorio con memoria alrededor de un ancla)
       let [ax, ay] = anclaDe(i, a, s, ts, h);
       if (fuga) {
         const [dx, dy] = fuga.destino;
@@ -427,13 +428,13 @@
       let temp = a.baseTemp + 0.5 * Math.sin(2 * Math.PI * (h - 9) / 24) - 0.18 * nube
         + 0.28 * (act / 100) + 0.3 * ruidoSuave(i, 31, horas, 7) + 0.05 * gauss(i, 32, s) + dTemp;
       temp = Math.round(temp * 100) / 100;
-      // --- energÃ­a: consumo constante y recarga solar diurna
+      // --- energía: consumo constante y recarga solar diurna
       const irr = h >= 6 && h <= 17.5 ? Math.sin(Math.PI * (h - 6) / 11.5) : 0;
       const solar = Math.round(450 * irr * (1 - 0.75 * nube) * panel * (0.9 + 0.2 * u(i, 33, s, 0)));
-      // Consumo â‰ˆ 19 %/dÃ­a; recarga diaria â‰ˆ 25â€“30 % con panel limpio segÃºn la nubosidad
+      // Consumo ≈ 19 %/día; recarga diaria ≈ 25–30 % con panel limpio según la nubosidad
       est.bat = limitar(est.bat - 0.2 + 1.6 * irr * (1 - 0.75 * nube) * panel, 0, 100);
       const encendido = est.bat >= 2;
-      // --- seÃ±al Wi-Fi hacia el gateway del corral
+      // --- señal Wi-Fi hacia el gateway del corral
       const dist = Math.hypot(x - CORRAL_M[0], y - CORRAL_M[1]);
       let rssi = Math.round(-45 - 22 * Math.log10(Math.max(dist, 5) / 5) + 2.5 * gauss(i, 34, s));
       const caida = rssi < -93 && u(i, 35, s, 0) < 0.5;
@@ -446,7 +447,7 @@
     return { lecturas, estado: est };
   }
 
-  // ------------------------------------------------------------------ bloques diarios (900 registros diarios en el histÃ³rico)
+  // ------------------------------------------------------------------ bloques diarios (900 registros diarios en el histórico)
   const COLS = ['temp', 'act', 'desp', 'lat', 'lng', 'bat', 'rssi', 'con', 'solar'];
   function bloqueVacio(i, d) {
     return { animal: i, dia: d, fecha: fechaDeDia(d), n: 0, temp: new Float32Array(96).fill(NaN), act: new Int16Array(96).fill(-1), desp: new Int32Array(96).fill(-1),
@@ -477,7 +478,7 @@
     return b;
   }
 
-  /** Genera el histÃ³rico completo (o hasta `hastaTs`) como bloques diarios. */
+  /** Genera el histórico completo (o hasta `hastaTs`) como bloques diarios. */
   function generarHistorico(hastaTs) {
     const hastaSlot = Math.min(tsASlot(Math.min(hastaTs || FIN_HISTORICO_MS - 1, Date.now())) + 1, DIAS_HISTORICO * SLOTS_DIA);
     return extender(REBANO.map((_, i) => ESTADO_INICIAL(i)), [], hastaSlot);

@@ -1,0 +1,139 @@
+/* =========================================================================================
+ * Sau Yul-Tech — Tema visual corporativo (rama demo-unan-pecuario)
+ * Centraliza colores, degradados, sombras y bordes. Se carga después de styles.css y
+ * reemplaza el amarillo oliva (#909051) por la paleta oficial. Solo apariencia: no cambia
+ * datos, autenticación ni comunicación con el hardware.
+ * ========================================================================================= */
+:root {
+  /* Paleta oficial */
+  --sy-negro: #000000;
+  --sy-cafe: #907151;
+  --sy-ceramica: #CEBDA3;
+  --sy-dorado: #C89844;
+  --sy-verde: #1FA971;
+  /* Derivados */
+  --sy-ceramica-clara: #E8DBC7;
+  --sy-cafe-oscuro: #493625;
+  --sy-cafe-texto: #302217;
+  --sy-verde-oscuro: #168759;
+  --sy-rojo: #EF4444;
+  --sy-gris: #6E6A63;
+  /* Superficies */
+  --sy-fondo: #000000;
+  --sy-contenedor: #141612;
+  --sy-superficie: #1B1C17;
+  --sy-texto: #F5F0E8;
+  --sy-texto-2: #CEBDA3;
+  --sy-borde: rgba(144, 113, 81, 0.32);
+  --sy-borde-suave: rgba(144, 113, 81, 0.18);
+  /* Degradados y sombras */
+  --sy-grad-menu: linear-gradient(180deg, #E8DBC7 0%, #CEBDA3 60%, #907151 85%, #493625 100%);
+  --sy-grad-verde: linear-gradient(135deg, #168759 0%, #1FA971 100%);
+  --sy-grad-cafe: linear-gradient(135deg, #907151 0%, #5C4530 100%);
+  --sy-grad-tarjeta: linear-gradient(160deg, #111510 0%, #0A0D0A 100%);
+  --sy-grad-indicador: linear-gradient(145deg, #443628 0%, #292117 100%);
+  --sy-grad-foto: linear-gradient(90deg, #080A08 0%, rgba(8, 10, 8, 0.95) 35%, rgba(8, 10, 8, 0.30) 75%, transparent 100%);
+  --sy-sombra: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --sy-radio: 14px;
+  --sy-radio-tarjeta: 20px;
+}
+
+/* ---------------------------------------------------------------- Tipografía (solo Montserrat) */
+html.demo-pecuario body,
+html.demo-pecuario body *:not(i):not(.fa):not([class*="fa-"]):not(code):not(pre) {
+  font-family: 'Montserrat', system-ui, sans-serif !important;
+}
+html.demo-pecuario h1, html.demo-pecuario h2, html.demo-pecuario h3 { font-weight: 700; }
+
+/* ---------------------------------------------------------------- Fondo general */
+html.demo-pecuario body,
+html.demo-pecuario #appPrivateShell,
+html.demo-pecuario .app-content-area { background: var(--sy-fondo) !important; background-image: none !important; }
+
+/* ---------------------------------------------------------------- Menú lateral */
+html.demo-pecuario #mainAppSidebar {
+  background: url('img/menu-paisaje.webp') center bottom / cover no-repeat, var(--sy-grad-menu) !important;
+  border-right: 1px solid rgba(73, 54, 37, 0.55) !important;
+  box-shadow: 6px 0 28px rgba(0, 0, 0, 0.55) !important;
+  color: var(--sy-cafe-texto) !important;
+}
+html.demo-pecuario #mainAppSidebar .sidebar-logo-box { border-bottom: 1px solid rgba(73, 54, 37, 0.22) !important; }
+html.demo-pecuario #mainAppSidebar .sidebar-logo-box img { filter: none !important; }
+html.demo-pecuario #mainAppSidebar .sidebar-collapse-toggle {
+  background: rgba(255, 255, 255, 0.55) !important; color: var(--sy-cafe-texto) !important; border: 1px solid rgba(73, 54, 37, 0.35) !important;
+}
+html.demo-pecuario #mainAppSidebar .sidebar-user-pill {
+  background: rgba(255, 255, 255, 0.5) !important; border: 1px solid rgba(144, 113, 81, 0.6) !important;
+  color: var(--sy-cafe-texto) !important; box-shadow: none !important; font-weight: 600 !important;
+}
+html.demo-pecuario #mainAppSidebar .sidebar-user-pill span,
+html.demo-pecuario #mainAppSidebar .sidebar-user-pill i { color: var(--sy-cafe-texto) !important; }
+html.demo-pecuario #mainAppSidebar .sidebar-menu-title {
+  color: var(--sy-cafe-texto) !important; opacity: 0.7 !important; text-shadow: none !important; font-weight: 700 !important;
+}
+html.demo-pecuario #mainAppSidebar .sidebar-nav-btn {
+  color: var(--sy-cafe-texto) !important; text-shadow: none !important; font-weight: 600 !important;
+  background: transparent !important; box-shadow: none !important; border: 0 !important;
+}
+html.demo-pecuario #mainAppSidebar .sidebar-nav-btn i { color: var(--sy-cafe-oscuro) !important; }
+html.demo-pecuario #mainAppSidebar .sidebar-nav-btn:hover { background: rgba(73, 54, 37, 0.12) !important; color: var(--sy-cafe-texto) !important; }
+html.demo-pecuario #mainAppSidebar .sidebar-nav-btn.active {
+  background: var(--sy-grad-verde) !important; color: #FFFFFF !important; font-weight: 700 !important;
+  box-shadow: 0 6px 16px rgba(22, 135, 89, 0.35) !important;
+}
+html.demo-pecuario #mainAppSidebar .sidebar-nav-btn.active i,
+html.demo-pecuario #mainAppSidebar .sidebar-nav-btn.active span { color: #FFFFFF !important; }
+html.demo-pecuario #mainAppSidebar .sidebar-badge { background: var(--sy-verde) !important; color: #fff !important; }
+/* Un único botón de cerrar sesión, abajo, en café */
+html.demo-pecuario #mainAppSidebar .sidebar-logo-box .sidebar-luxury-exit-btn { display: none !important; }
+html.demo-pecuario #sidebarLogoutBtn {
+  background: var(--sy-grad-cafe) !important; border: 1px solid rgba(48, 34, 23, 0.8) !important; color: #FFFFFF !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45) !important; font-weight: 700 !important; border-radius: 12px !important;
+  width: 100%; justify-content: center;
+}
+html.demo-pecuario #sidebarLogoutBtn:hover { background: linear-gradient(135deg, #7d6146 0%, #493625 100%) !important; }
+html.demo-pecuario #sidebarLogoutBtn i { color: #FFFFFF !important; }
+
+/* ---------------------------------------------------------------- Encabezados (privado y público) */
+html.demo-pecuario .marketplace-top-header,
+html.demo-pecuario #publicNavbar,
+html.demo-pecuario .main-app-navbar {
+  background: linear-gradient(180deg, #0C0D0B 0%, #070806 100%) !important;
+  border-bottom: 1px solid var(--sy-borde) !important; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5) !important;
+}
+html.demo-pecuario .marketplace-top-header .marketplace-action-pill-btn,
+html.demo-pecuario .marketplace-top-header .header-menu-toggle-btn {
+  background: var(--sy-superficie) !important; border: 1px solid var(--sy-borde) !important; color: var(--sy-ceramica) !important;
+}
+html.demo-pecuario #publicNavbar .nav-app-btn,
+html.demo-pecuario .main-app-navbar .nav-app-btn {
+  background: transparent !important; border: 1px solid var(--sy-borde) !important; color: var(--sy-ceramica) !important; text-shadow: none !important;
+}
+html.demo-pecuario #publicNavbar .nav-app-btn.active,
+html.demo-pecuario .main-app-navbar .nav-app-btn.active { background: var(--sy-grad-verde) !important; border-color: transparent !important; color: #fff !important; }
+html.demo-pecuario #publicNavbar .btn-gold-action,
+html.demo-pecuario .main-app-navbar .btn-gold-action {
+  background: var(--sy-grad-cafe) !important; border: 1px solid rgba(48, 34, 23, 0.8) !important; color: #fff !important;
+}
+html.demo-pecuario .demo-entorno-badge { border-color: rgba(200, 152, 68, 0.6); color: var(--sy-dorado); background: rgba(0, 0, 0, 0.4); }
+
+/* ---------------------------------------------------------------- Botones de acción */
+html.demo-pecuario .sy-btn-verde {
+  display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; border-radius: 12px;
+  background: var(--sy-grad-verde); color: #fff; font-weight: 700; padding: 12px 20px; box-shadow: 0 8px 20px rgba(22, 135, 89, 0.35);
+}
+html.demo-pecuario .sy-btn-verde:hover { filter: brightness(1.08); }
+
+/* ---------------------------------------------------------------- Navegación inferior móvil */
+html.demo-pecuario #mobileBottomDock {
+  background: linear-gradient(180deg, #110F0C 0%, #0A0907 100%) !important; border-top: 1px solid var(--sy-borde) !important;
+}
+html.demo-pecuario #mobileBottomDock .mobile-dock-item { color: var(--sy-ceramica) !important; background: transparent !important; }
+html.demo-pecuario #mobileBottomDock .mobile-dock-item i { color: var(--sy-ceramica) !important; }
+html.demo-pecuario #mobileBottomDock .mobile-dock-item.active,
+html.demo-pecuario #mobileBottomDock .mobile-dock-item.active i { color: var(--sy-verde) !important; }
+
+@media (max-width: 900px) {
+  html.demo-pecuario, html.demo-pecuario body { overflow-x: hidden; }
+  html.demo-pecuario #mainAppSidebar { background-size: cover !important; }
+}

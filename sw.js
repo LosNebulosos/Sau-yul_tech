@@ -3,7 +3,7 @@
  * Versión 4: Caché optimizado y resolución directa de imágenes Google Drive
  */
 
-const CACHE_NAME = 'sauyultech-pwa-v2026-v39-entorno-demo';
+const CACHE_NAME = 'sauyultech-pwa-v2026-v40-tema';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -22,6 +22,9 @@ const STATIC_ASSETS = [
   '/demo-motor.js',
   '/demo-panel.js',
   '/demo-panel.css',
+  '/sau-tema.css',
+  '/img/menu-paisaje.webp',
+  '/img/encabezado-bovino.webp',
   '/data/bovinos_unan.ejemplo.json'
 ];
 // Opcionales: el archivo oficial (si ya existe) y la librería de Supabase (CDN) para uso sin conexión

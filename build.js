@@ -36,7 +36,8 @@ const essentialFiles = [
   'demo-alertas.js',
   'demo-motor.js',
   'demo-panel.js',
-  'demo-panel.css'
+  'demo-panel.css',
+  'sau-tema.css'
 ];
 
 // Directorios de recursos

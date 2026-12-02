@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Sau Yul Tech | Tecnología que conecta, ganado que progresa</title>
-  <meta name="description" content="Plataforma líder en tecnología agropecuaria, IoT, cartografía satelital HD, trazabilidad bovina con QR/RFID y asistente clínico veterinario con IA.">
+  <meta name="description" content="Plataforma líder en tecnología agropecuaria, IoT, cartografía satelital HD y trazabilidad bovina con QR/RFID.">
   
   <link rel="icon" type="image/png" href="logo.png?v=20261009_v21_new_logo">
   <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1M3WFvn9I1zgVLyfgkhLTDAdvS7ObcxLo">
@@ -26,8 +26,10 @@
   <!-- Estilos Maestros Enterprise -->
   <link rel="stylesheet" href="styles.css?v=20261009_v27_squarish_cards">
   <!-- Demo UNAN Pecuario (rama demo-unan-pecuario) -->
-  <link rel="stylesheet" href="demo-unan.css?v=20261202_demo2">
-  <link rel="stylesheet" href="demo-panel.css?v=20261202_demo2">
+  <link rel="stylesheet" href="demo-unan.css?v=20261202_tema1">
+  <link rel="stylesheet" href="demo-panel.css?v=20261202_tema1">
+  <!-- Tema visual corporativo: tokens, menú lateral, fondos y estados -->
+  <link rel="stylesheet" href="sau-tema.css?v=20261202_tema1">
   <!-- html2pdf para exportación de Cartas Oficiales -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
@@ -100,7 +102,7 @@
             <!-- Fase 6: Subtítulo y Botones de Acción -->
             <div class="hero-subcontent-animated" style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
               <p style="font-size: 1.2rem; color: var(--ceramica-suave); max-width: 820px; line-height: 1.65; text-shadow: 0 2px 10px rgba(0,0,0,0.7);">
-                Integramos herramientas tecnológicas para la <strong>gestión y monitoreo del ganado</strong>, <strong>IA veterinaria</strong> como herramienta de análisis y apoyo, y <strong>trazabilidad sanitaria y reproductiva</strong> de cada animal.
+                Integramos herramientas tecnológicas para la <strong>gestión y monitoreo del ganado</strong>, <strong>alertas preventivas</strong> basadas en datos, y <strong>trazabilidad sanitaria y reproductiva</strong> de cada animal.
               </p>
               
               <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 4px;">
@@ -440,7 +442,7 @@
             <div class="ecosystem-nodes-row">
               <div class="ecosystem-node">
                 <div class="ecosystem-node-icon"><i class="fa-solid fa-satellite-dish"></i></div>
-                <strong style="font-size:1.15rem; color:#FFFFFF;">1. 📡 IoT Recopila</strong>
+                <strong style="font-size:1.15rem; color:#FFFFFF;">1. IoT Recopila</strong>
                 <small style="color:var(--ceramica-suave);">Sensores capturan temperatura, ubicación, rumia y humedad en tiempo real.</small>
               </div>
 
@@ -448,7 +450,7 @@
 
               <div class="ecosystem-node">
                 <div class="ecosystem-node-icon"><i class="fa-solid fa-microchip"></i></div>
-                <strong style="font-size:1.15rem; color:#FFFFFF;">2. 🤖 IA Analiza</strong>
+                <strong style="font-size:1.15rem; color:#FFFFFF;">2. Datos Analizados</strong>
                 <small style="color:var(--ceramica-suave);">Algoritmos detectan patrones inusuales y generan alertas preventivas tempranas.</small>
               </div>
 
@@ -456,7 +458,7 @@
 
               <div class="ecosystem-node">
                 <div class="ecosystem-node-icon"><i class="fa-solid fa-bell"></i></div>
-                <strong style="font-size:1.15rem; color:#FFFFFF;">3. 🔔 Alertas que Actúan</strong>
+                <strong style="font-size:1.15rem; color:#FFFFFF;">3. Alertas que Actúan</strong>
                 <small style="color:var(--ceramica-suave);">El ganadero recibe alertas sanitarias y reproductivas para actuar a tiempo.</small>
               </div>
             </div>
@@ -4078,13 +4080,13 @@
 
   <!-- Demo UNAN Pecuario: núcleo de perfiles bovinos + capa de demostración -->
   <script src="bovinos-core.js?v=20261202_demo2"></script>
-  <script src="demo-unan.js?v=20261202_demo2"></script>
+  <script src="demo-unan.js?v=20261202_tema1"></script>
 
   <!-- Entorno de demostración pecuario (datos sintéticos, IndexedDB, motor cada 15 min) -->
   <script src="demo-datos.js?v=20261202_demo2"></script>
   <script src="demo-alertas.js?v=20261202_demo2"></script>
   <script src="demo-motor.js?v=20261202_demo2"></script>
-  <script src="demo-panel.js?v=20261202_demo3"></script>
+  <script src="demo-panel.js?v=20261202_tema1"></script>
 
   <!-- Service Worker PWA -->
   <script>

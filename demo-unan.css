@@ -11,7 +11,17 @@
 .demo-pecuario .cart-action-btn,
 .demo-pecuario .mobile-dock-item[data-view="app-market"],
 .demo-pecuario .mobile-dock-item[data-view="app-agricultor"],
-.demo-pecuario .demo-oculto { display: none !important; }
+.demo-pecuario .demo-oculto,
+/* IA veterinaria retirada */
+.demo-pecuario #navBtn-veterinary,
+.demo-pecuario #sideBtn-veterinary,
+.demo-pecuario #view-public-veterinary,
+.demo-pecuario #view-app-veterinary,
+/* Perfil: cambio de rol (mercado) y cuentas bancarias */
+.demo-pecuario #tabProfBtn-roles,
+.demo-pecuario #tabProfBtn-banking,
+.demo-pecuario #profTab-roles,
+.demo-pecuario #profTab-banking { display: none !important; }
 
 /* Panel */
 .demo-unan-panel {

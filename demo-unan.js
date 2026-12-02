@@ -19,7 +19,9 @@
   const DATA_OFICIAL = 'data/bovinos_unan.json';
   const DATA_EJEMPLO = 'data/bovinos_unan.ejemplo.json';
   const RUTAS_MERCADO = ['public-market', 'app-market', 'app-market-ganadero', 'app-catalog', 'app-categories',
-    'app-offers', 'app-favorites', 'app-tracking', 'app-payment-methods', 'app-pedidos', 'app-agricultor', 'app-ventas'];
+    'app-offers', 'app-favorites', 'app-tracking', 'app-payment-methods', 'app-pedidos', 'app-agricultor', 'app-ventas',
+    // IA veterinaria retirada de la demostración
+    'public-veterinary', 'app-veterinary'];
 
   document.documentElement.classList.add('demo-pecuario');
 
@@ -346,8 +348,8 @@
         if (/eco-?mercado/i.test(t.textContent) && t.parentElement) t.parentElement.classList.add('demo-oculto');
       });
       // Portada: tarjetas y puntos de lista propios del comercio agrícola
-      const delMercado = /eco-?mercado|productores agrícolas|post-cosecha|intermediarios|transparencia de precios/i;
-      document.querySelectorAll('.audience-card-item, .problem-list li, .solution-list li').forEach(el => {
+      const delMercado = /eco-?mercado|productores agrícolas|consumidores|mayoristas|post-cosecha|intermediarios|transparencia|sostenibilidad|ia veterinaria/i;
+      document.querySelectorAll('.audience-card-item, .problem-list li, .solution-list li, .value-card-item').forEach(el => {
         if (delMercado.test(el.textContent)) el.classList.add('demo-oculto');
       });
       const tituloGanadero = document.querySelector('#sidebarSectionGanadero .sidebar-menu-title');

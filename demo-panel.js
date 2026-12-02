@@ -11,7 +11,7 @@
   const VISTA = 'app-panel-pecuario';
   const FILTROS = { '24h': { slots: 96, paso: 1, nombre: '24 h' }, '7d': { slots: 672, paso: 4, nombre: '7 días' }, '30d': { slots: 2880, paso: 16, nombre: '30 días' }, '60d': { slots: 5760, paso: 24, nombre: '60 días' } };
   const PESTANAS = [['resumen', 'Resumen'], ['inventario', 'Inventario'], ['mapa', 'Mapa'], ['collares', 'Collares'], ['sanidad', 'Sanidad'], ['reproduccion', 'Reproducción'], ['trazabilidad', 'Trazabilidad QR/RFID'], ['reportes', 'Reportes']];
-  const COLOR = { verde: '#1FA971', dorado: '#C89844', cafe: '#907151', ceramica: '#CEBDA3', rojo: '#E25C4B', ambar: '#E0A23A', azul: '#6FA8DC' };
+  const COLOR = { verde: '#1FA971', dorado: '#C89844', cafe: '#907151', ceramica: '#CEBDA3', rojo: '#EF4444', ambar: '#C89844', azul: '#CEBDA3' };
   const NIVEL = { alta: 0, media: 1, info: 2 };
   const ETQ_NIVEL = { alta: 'Atención', media: 'Observación', info: 'Información' };
   const ETQ_ESTADO = { atencion: 'Atención', observacion: 'En observación', normal: 'Normal' };
@@ -67,7 +67,7 @@
         b.onclick = () => appRouter.navigate(VISTA);
         dock.prepend(b);
       }
-      M.on(tipo => { if (tipo !== 'estado-motor') this.sincronizarHato(); if (this.visible()) this.render(); });
+      M.on(tipo => { if (tipo === 'nuevas-lecturas') this._animar = true; if (tipo !== 'estado-motor') this.sincronizarHato(); if (this.visible()) this.render(); });
       setInterval(() => { if (this.visible()) this.actualizarReloj(); }, 1000);
     },
     visible() { return state.activeView === VISTA; },
@@ -92,7 +92,8 @@
         });
       });
       if (typeof cowsController !== 'undefined') { try { cowsController.saveCowsToStorage(); cowsController.renderTable(); cowsController.updateStats(); if (cowsController.mapInstance) cowsController.renderCowsOnMap(); } catch (e) {} }
-      if (window.demoUnan && demoUnan.instalarLocal && (!demoUnan.datos || !demoUnan.datos.meta || demoUnan.datos.meta.origen !== 'sintetico')) {
+      const meta = window.demoUnan && demoUnan.datos && demoUnan.datos.meta;
+      if (window.demoUnan && demoUnan.instalarLocal && (!meta || meta.origen !== 'sintetico' || meta.revisionPerfiles !== D.META.revisionPerfiles)) {
         demoUnan.instalarLocal(D.crearDocumentoImportacion(location.origin), 'entorno de demostración');
       }
       // Si la ficha QR se abrió antes de terminar el arranque, mostrarla con la lectura sintética
@@ -185,6 +186,10 @@
       const cont = sec.querySelector('#dpContenido');
       sec.querySelectorAll('.dp-pestana').forEach(b => b.classList.toggle('activa', b.dataset.p === this.pestana && this.sel === null));
       sec.querySelectorAll('.dp-filtro').forEach(b => b.classList.toggle('activa', b.dataset.f === this.filtro));
+      // El menú lateral marca "Collares IoT" cuando se ve el centro de control
+      const enCollares = this.pestana === 'collares' && this.sel === null;
+      document.getElementById('sideBtn-iot')?.classList.toggle('active', enCollares);
+      document.getElementById('sideBtn-panel-pecuario')?.classList.toggle('active', !enCollares);
       const t0 = performance.now();
       if (this.pestana !== 'mapa' && this.mapa) { this.mapa.remove(); this.mapa = null; }
       cont.innerHTML = this.sel !== null ? this.vistaFicha(this.sel) : this['vista_' + this.pestana]();
@@ -307,20 +312,81 @@
       });
     },
 
+    // Centro de control de collares (rediseño): encabezado, indicadores y una tarjeta por bovino
+    filtroCollar: 'todos',
+    estadoCollar(i) {
+      const u = M.analisis[i].ultima;
+      if (!u || !u.conectado) return 'sin';
+      const e = this.estadoAnimal(i);
+      return e === 'atencion' ? 'alerta' : e === 'observacion' ? 'aviso' : 'normal';
+    },
+    onda(S, hasta, alerta, nueva) {
+      const desde = Math.max(0, hasta - 95), pts = [];
+      for (let k = desde; k <= hasta; k++) pts.push(S.con[k] === 1 && S.temp[k] === S.temp[k] ? S.temp[k] : null);
+      const vals = pts.filter(v => v !== null);
+      if (vals.length < 2) return '<div class="cc-onda"><small>Sin lecturas en las últimas 24 h</small></div>';
+      const min = Math.min(...vals) - 0.1, max = Math.max(...vals) + 0.1, W = 300, H = 56;
+      const X = j => j * W / (pts.length - 1), Y = v => H - 4 - (v - min) / (max - min) * (H - 14);
+      let d = '', abierto = false, ultX = 0;
+      pts.forEach((v, j) => { if (v === null) { abierto = false; return; } d += (abierto ? 'L' : 'M') + X(j).toFixed(1) + ' ' + Y(v).toFixed(1); abierto = true; ultX = X(j); });
+      const color = alerta ? 'var(--sy-rojo)' : 'var(--sy-verde)', id = 'g' + Math.random().toString(36).slice(2, 8);
+      const primero = pts.findIndex(v => v !== null);
+      const area = d + `L${ultX.toFixed(1)} ${H} L${X(primero).toFixed(1)} ${H} Z`;
+      return `<div class="cc-onda ${nueva ? 'nueva' : ''}"><small>Temperatura superficial · últimas 24 h</small>
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${alerta ? '#EF4444' : '#1FA971'}" stop-opacity="0.35"/><stop offset="1" stop-color="${alerta ? '#EF4444' : '#1FA971'}" stop-opacity="0"/></linearGradient></defs>
+        <path d="${area}" fill="url(#${id})" stroke="none"/><path class="linea" d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/></svg></div>`;
+    },
     vista_collares() {
-      const porAnimal = M.porAnimal();
-      return `<div class="dp-caja"><h2>Estado de collares</h2><div class="dp-collares">${M.perfiles.map((p, i) => {
-        const u = M.analisis[i].ultima, bl = porAnimal[i][porAnimal[i].length - 1];
-        const k = bl ? bl.n - 1 : -1, solar = bl && bl.con[k] === 1 ? bl.solar[k] : null;
-        const conectado = u && u.conectado;
-        const r = this.rango(); let recibidas = 0; const S = M.analisis[i].serie; for (let q = r.desde; q <= r.hasta; q++) if (S.con[q] === 1) recibidas++;
-        return `<button type="button" class="dp-collar ${conectado ? '' : 'sin'}" onclick="demoPanel.ficha(${i})">
-          <div class="dp-collar-cab"><code>${p.collarId}</code><span class="dp-etq ${conectado ? 'e-normal' : 'e-atencion'}">${conectado ? 'Con señal' : 'Sin señal'}</span></div>
-          <strong>${esc(p.nombre)}</strong>
-          <div class="dp-bat"><div style="width:${u ? u.bat : 0}%;background:${u && u.bat < 20 ? COLOR.rojo : u && u.bat < 50 ? COLOR.ambar : COLOR.verde}"></div></div>
-          <dl><dt>Batería</dt><dd>${u ? u.bat + ' %' : '—'}</dd><dt>Señal</dt><dd>${u ? u.rssi + ' dBm' : '—'}</dd><dt>Recarga solar</dt><dd>${solar !== null ? solar + ' mW' : '—'}</dd>
-          <dt>Recepción (${FILTROS[this.filtro].nombre})</dt><dd>${Math.round(recibidas / (r.hasta - r.desde + 1) * 100)} %</dd><dt>Última actualización</dt><dd>${u ? fh(u.ts) : '—'}</dd></dl></button>`;
-      }).join('')}</div><p class="dp-nota">Valores simulados. Del hardware actual solo la señal (RSSI) y la hora de la última lectura son medibles hoy; batería y recarga solar requieren cambios en el collar.</p></div>`;
+      const ico = {
+        collar: '<svg viewBox="0 0 24 24" fill="none" stroke="#CEBDA3" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><rect x="9" y="9" width="6" height="6" rx="1.2" stroke="#1FA971"/></svg>',
+        reloj: '<svg viewBox="0 0 24 24" fill="none" stroke="#CEBDA3" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2" stroke-linecap="round"/></svg>',
+        bateria: '<svg viewBox="0 0 24 24" fill="none" stroke="#CEBDA3" stroke-width="1.8"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3" stroke-linecap="round"/><rect x="5.5" y="9.5" width="8" height="5" rx="0.8" fill="#1FA971" stroke="none"/></svg>',
+        pin: '<svg viewBox="0 0 24 24" fill="none" stroke="#CEBDA3" stroke-width="1.8"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>'
+      };
+      const estados = M.perfiles.map((_, i) => this.estadoCollar(i));
+      const conSenal = estados.filter(e => e !== 'sin').length;
+      const bats = M.analisis.filter(a => a.ultima).map(a => a.ultima.bat);
+      const batBaja = bats.filter(b => b < 20).length;
+      const conPos = M.analisis.filter(a => a.ultima && a.ultima.lat === a.ultima.lat).length;
+      const filtros = [['todos', `Todos (${estados.length})`], ['normal', 'Normal'], ['aviso', 'Advertencia'], ['alerta', 'Atención'], ['sin', 'Sin señal']];
+      const visibles = M.perfiles.map((p, i) => i).filter(i => this.filtroCollar === 'todos' || estados[i] === this.filtroCollar);
+      const nueva = this._animar; this._animar = false;
+      const etq = { normal: 'Normal', aviso: 'Advertencia', alerta: 'Atención', sin: 'Sin señal' };
+      return `<div class="cc">
+        <section class="cc-hero">
+          <div class="cc-hero-txt">
+            <span class="cc-estado"><i></i> Telemetría sintética activa · entorno de demostración</span>
+            <h1>Centro de Control y Collares <span>IoT</span></h1>
+            <p>Temperatura superficial, actividad, batería y señal de cada collar de la Finca El Porvenir, actualizadas cada 15 minutos.</p>
+          </div>
+          <button type="button" class="sy-btn-verde" onclick="cowsController.openRegisterCowModal()"><i class="fa-solid fa-plus"></i> Vincular nuevo collar</button>
+        </section>
+        <div class="cc-kpis">
+          <div class="cc-kpi verde"><div class="cc-kpi-ico">${ico.collar}</div><div><small>Collares vinculados</small><strong>${estados.length} activos</strong><em>${conSenal} con señal ahora</em></div></div>
+          <div class="cc-kpi cafe"><div class="cc-kpi-ico">${ico.reloj}</div><div><small>Frecuencia de transmisión</small><strong>Cada 15 min</strong><em>Lecturas sintéticas programadas</em></div></div>
+          <div class="cc-kpi verde"><div class="cc-kpi-ico">${ico.bateria}</div><div><small>Salud de baterías</small><strong>${Math.round(bats.reduce((a, b) => a + b, 0) / Math.max(1, bats.length))} % promedio</strong><em>${batBaja ? batBaja + ' con batería baja' : 'Ninguna por debajo del 20 %'}</em></div></div>
+          <div class="cc-kpi cafe"><div class="cc-kpi-ico">${ico.pin}</div><div><small>Ubicación</small><strong>${conPos}/${estados.length}</strong><em>Posición simulada · el collar actual no tiene GPS</em></div></div>
+        </div>
+        <div class="cc-cab"><div><h2>Dispositivos y telemetría</h2><p>Valores del entorno de demostración; no proceden de collares conectados.</p></div>
+          <div class="cc-filtros">${filtros.map(([k, t]) => `<button type="button" class="${this.filtroCollar === k ? 'activa' : ''}" onclick="demoPanel.filtroCollar='${k}'; demoPanel.render();">${t}</button>`).join('')}</div></div>
+        <div class="cc-grid">${visibles.map(i => {
+          const p = M.perfiles[i], a = M.analisis[i], u = a.ultima, est = estados[i];
+          const tempAlta = a.activas.some(x => x.codigo === 'TEMP_SUPERFICIAL_ELEVADA');
+          const actBaja = a.activas.some(x => x.codigo === 'ACTIVIDAD_BAJA'), actAlta = a.activas.some(x => ['POSIBLE_CELO', 'ACTIVIDAD_ELEVADA'].includes(x.codigo));
+          return `<button type="button" class="cc-card ${est}" onclick="demoPanel.ficha(${i})">
+            <div class="cc-card-cab"><div><span class="cc-tag">${p.collarId}</span><h3>${esc(p.nombre)}</h3>
+              <div class="cc-meta">${esc(D.potreroDeSlot(M.meta.ultimoSlot).nombre)} · ${u ? (u.conectado ? 'Wi-Fi ' + u.rssi + ' dBm' : 'sin señal desde ' + fh(u.ts)) : 'sin datos'}<br>Última lectura ${u ? fh(u.ts) : '—'}</div></div>
+              <span class="cc-chip ${est}"><i></i>${etq[est]}</span></div>
+            <div class="cc-ind">
+              <div><small>Temp. superficial</small><strong class="${tempAlta ? 'mal' : 'ok'}">${u ? num(u.temp, 1) + ' °C' : '—'}</strong><em>Sensor simulado</em></div>
+              <div><small>Actividad</small><strong class="${actBaja ? 'mal' : actAlta ? 'aviso' : ''}">${u ? u.act + ' / 100' : '—'}</strong><em>Estimada · sin pulso medido</em></div>
+              <div><small>Batería</small><strong class="${u && u.bat < 20 ? 'mal' : u && u.bat < 40 ? 'aviso' : 'ok'}">${u ? u.bat + ' %' : '—'}</strong><em>Simulada</em></div>
+              <div><small>Señal</small><strong class="${u && u.rssi < -90 ? 'aviso' : ''}">${u ? u.rssi + ' dBm' : '—'}</strong><em>RSSI simulado</em></div>
+            </div>
+            ${this.onda(a.serie, M.meta.ultimoSlot, tempAlta, nueva)}
+          </button>`;
+        }).join('') || '<p class="dp-vacio">Ningún collar con este filtro.</p>'}</div>
+      </div>`;
     },
 
     vista_sanidad() {
@@ -462,6 +528,22 @@
       return insp.call(this, id);
     };
   }
-  const arrancar = () => { panel.montar(); M.iniciar().then(() => panel.sincronizarHato()).catch(e => console.error('[Entorno demo]', e)); };
+  // Iconografía uniforme: quita los emojis del texto visible (los iconos Font Awesome se mantienen)
+  const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}]️?\s?/gu;
+  function quitarEmojis(raiz) {
+    const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+      const p = n.parentNode && n.parentNode.nodeName;
+      return (p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    } });
+    const lista = []; while (w.nextNode()) lista.push(w.currentNode);
+    lista.forEach(n => { if (EMOJI.test(n.nodeValue)) { EMOJI.lastIndex = 0; n.nodeValue = n.nodeValue.replace(EMOJI, ''); } EMOJI.lastIndex = 0; });
+  }
+  let pendientes = new Set(), programado = false;
+  new MutationObserver(muts => {
+    muts.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 || n.nodeType === 3) pendientes.add(n.nodeType === 3 ? n.parentNode : n); }));
+    if (!programado && pendientes.size) { programado = true; requestAnimationFrame(() => { pendientes.forEach(el => el && quitarEmojis(el)); pendientes = new Set(); programado = false; }); }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+  const arrancar = () => { quitarEmojis(document.body); panel.montar(); M.iniciar().then(() => panel.sincronizarHato()).catch(e => console.error('[Entorno demo]', e)); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar); else arrancar();
 })();
