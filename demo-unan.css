@@ -21,7 +21,11 @@
 .demo-pecuario #tabProfBtn-roles,
 .demo-pecuario #tabProfBtn-banking,
 .demo-pecuario #profTab-roles,
-.demo-pecuario #profTab-banking { display: none !important; }
+.demo-pecuario #profTab-banking,
+/* Un único botón de cerrar sesión (menú lateral); sin cambio de rol del mercado */
+.demo-pecuario .profile-logout-banner,
+.demo-pecuario #view-app-profile .admin-luxury-exit-btn,
+.demo-pecuario [onclick*="switchTab('roles')"] { display: none !important; }
 
 /* Panel */
 .demo-unan-panel {
@@ -43,7 +47,7 @@
 }
 .demo-unan-resultado { border-radius: var(--radius); padding: 12px 14px; font-size: 0.85rem; color: #FFFFFF; }
 .demo-unan-resultado.error { background: rgba(229,57,53,0.15); border: 1px solid var(--color-danger); }
-.demo-unan-resultado.warn { background: rgba(245,158,11,0.12); border: 1px solid #F59E0B; }
+.demo-unan-resultado.warn { background: rgba(200,152,68,0.12); border: 1px solid var(--sy-dorado); }
 .demo-unan-resultado ul { margin: 6px 0 0 18px; padding: 0; max-height: 200px; overflow: auto; }
 .demo-unan-filtros { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .demo-unan-filtros button {
@@ -52,7 +56,7 @@
 }
 .demo-unan-filtros button.active { background: var(--dorado); color: #1E1308; border-color: var(--dorado); }
 #demoUnanConteo { margin-left: auto; font-size: 0.85rem; color: var(--ceramica-suave); }
-.n-alta { color: #EF4444; } .n-media { color: #F59E0B; } .n-info { color: #60A5FA; }
+.n-alta { color: #EF4444; } .n-media { color: var(--sy-dorado); } .n-info { color: var(--sy-ceramica); }
 .demo-unan-alertas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
 .demo-unan-alerta {
   display: flex; gap: 10px; align-items: flex-start; text-align: left; width: 100%;
@@ -61,8 +65,8 @@
 }
 .demo-unan-alerta.estatica { cursor: default; margin-bottom: 6px; }
 .demo-unan-alerta.nivel-alta { border-left-color: #EF4444; }
-.demo-unan-alerta.nivel-media { border-left-color: #F59E0B; }
-.demo-unan-alerta.nivel-info { border-left-color: #60A5FA; }
+.demo-unan-alerta.nivel-media { border-left-color: var(--sy-dorado); }
+.demo-unan-alerta.nivel-info { border-left-color: var(--sy-ceramica); }
 .demo-unan-alerta-tipo { font-size: 0.7rem; font-weight: 900; white-space: nowrap; color: var(--dorado); padding-top: 2px; }
 .demo-unan-alerta-texto { font-size: 0.86rem; line-height: 1.4; color: var(--ceramica-suave); }
 .demo-unan-alerta-texto strong { color: #FFFFFF; }

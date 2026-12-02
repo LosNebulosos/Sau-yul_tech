@@ -2983,7 +2983,7 @@ const appRouter = {
     } else if (viewId === 'app-iot') {
       iotHardwareController.renderCollars();
     } else if (viewId === 'app-profile') {
-      profileController.populateProfileForm();
+      profileController.init(); // populateProfileForm no existía: el formulario quedaba vacío
     } else if (viewId === 'public-market') {
       marketController.renderPublicPreview();
     } else if (viewId === 'auth') {

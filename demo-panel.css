@@ -53,7 +53,7 @@
 
 .dp-alerta { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; font: inherit; cursor: pointer; margin-bottom: 8px;
   background: rgba(255, 255, 255, 0.03); border: 1px solid var(--sy-borde); border-left: 5px solid var(--sy-cafe); border-radius: 8px; padding: 10px 12px; color: #fff; }
-.dp-alerta.n-alta { border-left-color: var(--sy-rojo); } .dp-alerta.n-media { border-left-color: var(--sy-ambar); } .dp-alerta.n-info { border-left-color: #6FA8DC; }
+.dp-alerta.n-alta { border-left-color: var(--sy-rojo); } .dp-alerta.n-media { border-left-color: var(--sy-ambar); } .dp-alerta.n-info { border-left-color: var(--sy-ceramica); }
 .dp-alerta-nivel { font-size: 0.7rem; font-weight: 700; color: var(--sy-dorado); text-transform: uppercase; letter-spacing: 0.04em; }
 .dp-alerta-txt { font-size: 0.84rem; line-height: 1.45; color: var(--sy-ceramica); }
 .dp-alerta-txt strong { color: #fff; }
@@ -69,7 +69,7 @@
 .dp-tabla code, .dp-caja code { color: var(--sy-dorado); font-size: 0.78rem; }
 .dp-neg { color: var(--sy-rojo) !important; font-weight: 700; } .dp-pos { color: var(--sy-verde) !important; font-weight: 700; }
 .dp-etq { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; border: 1px solid currentColor; white-space: nowrap; }
-.dp-etq.e-normal { color: var(--sy-verde); } .dp-etq.e-observacion, .dp-etq.n-media { color: var(--sy-ambar); } .dp-etq.e-atencion, .dp-etq.n-alta { color: var(--sy-rojo); } .dp-etq.n-info { color: #6FA8DC; }
+.dp-etq.e-normal { color: var(--sy-verde); } .dp-etq.e-observacion, .dp-etq.n-media { color: var(--sy-ambar); } .dp-etq.e-atencion, .dp-etq.n-alta { color: var(--sy-rojo); } .dp-etq.n-info { color: var(--sy-ceramica); }
 .dp-fuente { display: inline-block; font-size: 0.64rem; font-weight: 700; padding: 1px 7px; border-radius: 4px; letter-spacing: 0.02em; vertical-align: middle; }
 .dp-fuente-sensor { background: rgba(31, 169, 113, 0.15); color: var(--sy-verde); }
 .dp-fuente-estimado { background: rgba(200, 152, 68, 0.15); color: var(--sy-dorado); }

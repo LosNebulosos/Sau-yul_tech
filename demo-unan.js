@@ -352,6 +352,12 @@
       document.querySelectorAll('.audience-card-item, .problem-list li, .solution-list li, .value-card-item').forEach(el => {
         if (delMercado.test(el.textContent)) el.classList.add('demo-oculto');
       });
+      // Aviso de sesión del perfil (tiene display:flex !important en línea; un único "cerrar sesión" en el menú)
+      document.querySelectorAll('.profile-logout-banner').forEach(el => el.style.setProperty('display', 'none', 'important'));
+      // Insignia de verificación que no corresponde a ningún proceso real
+      document.querySelectorAll('#view-app-profile .admin-badge-clean').forEach(el => {
+        if (/verificado/i.test(el.textContent)) el.classList.add('demo-oculto');
+      });
       const tituloGanadero = document.querySelector('#sidebarSectionGanadero .sidebar-menu-title');
       if (tituloGanadero) tituloGanadero.innerHTML = '<i class="fa-solid fa-cow"></i> Ganadería';
     }

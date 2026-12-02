@@ -96,6 +96,8 @@
       if (window.demoUnan && demoUnan.instalarLocal && (!meta || meta.origen !== 'sintetico' || meta.revisionPerfiles !== D.META.revisionPerfiles)) {
         demoUnan.instalarLocal(D.crearDocumentoImportacion(location.origin), 'entorno de demostración');
       }
+      const det = document.getElementById('ganaderoFarmDetails');
+      if (det) det.innerHTML = `Jinotega, Nicaragua (ubicación ficticia) · Coordenadas: <strong>${D.GEO.origen.lat.toFixed(4)}° N, ${Math.abs(D.GEO.origen.lng).toFixed(4)}° O</strong>`;
       // Si la ficha QR se abrió antes de terminar el arranque, mostrarla con la lectura sintética
       const abierta = document.querySelector('#demoUnanFicha.open code');
       if (abierta && window.demoUnan) demoUnan.abrirFicha(abierta.textContent.trim());
@@ -190,6 +192,8 @@
       const enCollares = this.pestana === 'collares' && this.sel === null;
       document.getElementById('sideBtn-iot')?.classList.toggle('active', enCollares);
       document.getElementById('sideBtn-panel-pecuario')?.classList.toggle('active', !enCollares);
+      document.querySelectorAll('#mobileBottomDock .mobile-dock-item').forEach(b =>
+        b.classList.toggle('active', b.dataset.view === (enCollares ? 'app-iot' : VISTA)));
       const t0 = performance.now();
       if (this.pestana !== 'mapa' && this.mapa) { this.mapa.remove(); this.mapa = null; }
       cont.innerHTML = this.sel !== null ? this.vistaFicha(this.sel) : this['vista_' + this.pestana]();

@@ -115,7 +115,21 @@ html.demo-pecuario #publicNavbar .btn-gold-action,
 html.demo-pecuario .main-app-navbar .btn-gold-action {
   background: var(--sy-grad-cafe) !important; border: 1px solid rgba(48, 34, 23, 0.8) !important; color: #fff !important;
 }
+/* El logotipo tiene letras negras: sobre la barra oscura va en una placa cerámica */
+html.demo-pecuario #publicNavbar .app-brand-logo {
+  background: linear-gradient(180deg, #E8DBC7 0%, #CEBDA3 100%) !important; border-radius: 12px !important; padding: 4px 12px !important;
+  border: 1px solid rgba(144, 113, 81, 0.6) !important; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+}
+html.demo-pecuario #publicNavbar .app-brand-logo img { filter: none !important; }
 html.demo-pecuario .demo-entorno-badge { border-color: rgba(200, 152, 68, 0.6); color: var(--sy-dorado); background: rgba(0, 0, 0, 0.4); }
+
+/* ---------------------------------------------------------------- Formularios claros del perfil (texto legible) */
+html.demo-pecuario #view-app-profile input,
+html.demo-pecuario #view-app-profile select,
+html.demo-pecuario #view-app-profile textarea {
+  color: var(--sy-cafe-texto) !important; -webkit-text-fill-color: var(--sy-cafe-texto) !important; caret-color: var(--sy-cafe-texto);
+}
+html.demo-pecuario #view-app-profile input::placeholder { color: rgba(48, 34, 23, 0.5) !important; -webkit-text-fill-color: rgba(48, 34, 23, 0.5) !important; }
 
 /* ---------------------------------------------------------------- Botones de acción */
 html.demo-pecuario .sy-btn-verde {
