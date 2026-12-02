@@ -1,0 +1,89 @@
+/* Sau Yul-Tech — Demo UNAN Pecuario. Usa los tokens visuales existentes de styles.css. */
+
+/* Eco-Mercado oculto temporalmente */
+.demo-pecuario #navBtn-market,
+.demo-pecuario #view-public-market,
+.demo-pecuario #sidebarSectionBuyer,
+.demo-pecuario #sidebarSectionSeller,
+.demo-pecuario #sideBtn-market-ganadero,
+.demo-pecuario #btnFloatingCart,
+.demo-pecuario .mobile-dock-item[data-view="app-market"],
+.demo-pecuario .mobile-dock-item[data-view="app-agricultor"],
+.demo-pecuario .demo-oculto { display: none !important; }
+
+/* Panel */
+.demo-unan-panel {
+  background: var(--negro-card); border: 1.5px solid var(--cafe-borde); border-radius: var(--radius);
+  padding: 22px 24px; box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: 16px;
+}
+.demo-unan-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.demo-unan-head h2 { color: #FFFFFF; margin: 8px 0 4px; font-size: 1.25rem; }
+.demo-unan-head small { color: var(--ceramica-suave); }
+.demo-unan-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.demo-unan-actions label { cursor: pointer; }
+.demo-unan-scan {
+  display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.35);
+  border: 1.5px solid var(--dorado); border-radius: var(--radius); padding: 8px 10px;
+}
+.demo-unan-scan > i { color: var(--dorado); font-size: 1.3rem; }
+.demo-unan-scan input {
+  flex: 1; min-width: 0; background: transparent; border: 0; color: #FFFFFF; font-size: 1rem; font-weight: 700; outline: none;
+}
+.demo-unan-resultado { border-radius: var(--radius); padding: 12px 14px; font-size: 0.85rem; color: #FFFFFF; }
+.demo-unan-resultado.error { background: rgba(229,57,53,0.15); border: 1px solid var(--color-danger); }
+.demo-unan-resultado.warn { background: rgba(245,158,11,0.12); border: 1px solid #F59E0B; }
+.demo-unan-resultado ul { margin: 6px 0 0 18px; padding: 0; max-height: 200px; overflow: auto; }
+.demo-unan-filtros { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.demo-unan-filtros button {
+  background: transparent; color: var(--ceramica-suave); border: 1px solid var(--cafe-borde);
+  border-radius: 999px; padding: 6px 14px; font-weight: 800; cursor: pointer;
+}
+.demo-unan-filtros button.active { background: var(--dorado); color: #1E1308; border-color: var(--dorado); }
+#demoUnanConteo { margin-left: auto; font-size: 0.85rem; color: var(--ceramica-suave); }
+.n-alta { color: #EF4444; } .n-media { color: #F59E0B; } .n-info { color: #60A5FA; }
+.demo-unan-alertas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.demo-unan-alerta {
+  display: flex; gap: 10px; align-items: flex-start; text-align: left; width: 100%;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--cafe-borde); border-left-width: 5px;
+  border-radius: var(--radius); padding: 10px 12px; color: #FFFFFF; cursor: pointer; font: inherit;
+}
+.demo-unan-alerta.estatica { cursor: default; margin-bottom: 6px; }
+.demo-unan-alerta.nivel-alta { border-left-color: #EF4444; }
+.demo-unan-alerta.nivel-media { border-left-color: #F59E0B; }
+.demo-unan-alerta.nivel-info { border-left-color: #60A5FA; }
+.demo-unan-alerta-tipo { font-size: 0.7rem; font-weight: 900; white-space: nowrap; color: var(--dorado); padding-top: 2px; }
+.demo-unan-alerta-texto { font-size: 0.86rem; line-height: 1.4; color: var(--ceramica-suave); }
+.demo-unan-alerta-texto strong { color: #FFFFFF; }
+.demo-unan-vacio { color: var(--ceramica-suave); font-size: 0.85rem; margin: 4px 0; }
+.demo-unan-ficha-btn { width: 100%; justify-content: center; margin-top: 10px; }
+
+/* Ficha */
+.demo-unan-ficha-overlay {
+  position: fixed; inset: 0; z-index: 10050; background: rgba(0,0,0,0.7);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.demo-unan-ficha-overlay.open { display: flex; }
+.demo-unan-ficha {
+  background: var(--negro-card); border: 1.5px solid var(--dorado); border-radius: 14px;
+  width: min(720px, 100%); max-height: 92vh; overflow: auto; padding: 18px 22px; color: #FFFFFF;
+}
+.demo-unan-ficha h3 { margin: 0; font-size: 1.3rem; }
+.demo-unan-ficha h4 { color: var(--dorado); margin: 18px 0 8px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.demo-unan-ficha small { color: var(--ceramica-suave); font-size: 0.75rem; }
+.demo-unan-ficha ul { margin: 4px 0 8px 18px; padding: 0; font-size: 0.86rem; color: var(--ceramica-suave); }
+.demo-unan-ficha-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.demo-unan-ficha-head button { background: none; border: 0; color: var(--ceramica-suave); font-size: 1.3rem; cursor: pointer; }
+.demo-unan-foto { width: 100%; max-height: 220px; object-fit: cover; border-radius: var(--radius); margin-top: 12px; }
+.demo-unan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.demo-unan-grid > div { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 8px 10px; }
+.demo-unan-grid small { display: block; }
+.demo-unan-grid strong { font-size: 0.92rem; word-break: break-word; }
+.demo-unan-qr { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.demo-unan-qr code { background: rgba(0,0,0,0.4); padding: 8px 10px; border-radius: 8px; word-break: break-all; flex: 1; }
+.demo-unan-ficha-foot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
+
+@media (max-width: 768px) {
+  .demo-unan-panel { padding: 16px; }
+  .demo-unan-actions > * { flex: 1 1 45%; justify-content: center; }
+  #demoUnanConteo { margin-left: 0; width: 100%; }
+}

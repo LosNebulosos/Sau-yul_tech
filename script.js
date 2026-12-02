@@ -3318,7 +3318,7 @@ const marketController = {
       return `
         <div class="hot-marquee-card">
           <div class="hot-marquee-img-box">
-            <img src="${photoSrc}" data-gdrive-url="${rawPhoto}" alt="${p.title}" class="hot-marquee-img" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src=this.dataset.gdriveUrl;}">
+            <img loading="lazy" src="${photoSrc}" data-gdrive-url="${rawPhoto}" alt="${p.title}" class="hot-marquee-img" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src=this.dataset.gdriveUrl;}">
             <span class="hot-marquee-badge">🔥 HOT</span>
           </div>
           <div class="hot-marquee-body">
@@ -3465,7 +3465,7 @@ const marketController = {
       const count = state.productsList.filter(p => p.category === c.name && p.status === 'PUBLICADO').length;
       return `
         <div class="category-card-box" onclick="marketController.selectCategoryFromShowcase('${c.name}')">
-          <img src="${getRenderableImageUrl(c.img)}" data-gdrive-url="${c.img}" alt="${c.name}" class="category-card-img" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src=this.dataset.gdriveUrl;}">
+          <img loading="lazy" src="${getRenderableImageUrl(c.img)}" data-gdrive-url="${c.img}" alt="${c.name}" class="category-card-img" onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src=this.dataset.gdriveUrl;}">
           <div class="category-card-info">
             <h3 style="font-size:1.1rem;">${c.icon} ${c.name}</h3>
             <small style="color:var(--text-muted); font-weight:700;">${count} productos disponibles</small>
@@ -3597,7 +3597,7 @@ const marketController = {
         return `
           <div class="search-suggestion-item" onclick="marketController.selectSearchSuggestion('${p.id}')">
             <div style="display:flex; align-items:center; gap:10px;">
-              <img src="${photo}" alt="${p.title}" class="search-suggestion-thumb">
+              <img loading="lazy" src="${photo}" alt="${p.title}" class="search-suggestion-thumb">
               <div>
                 <strong style="color:#FFFFFF; font-size:0.9rem; display:block;">${p.title}</strong>
                 <small style="color:var(--ceramica); font-size:0.76rem;">📍 ${p.department} · ${p.category}</small>
@@ -4186,7 +4186,7 @@ const marketController = {
       return `
         <div class="market-product-card">
           <div class="product-image-container" style="height:150px;">
-            <img src="${photo}" alt="${p.title}">
+            <img loading="lazy" src="${photo}" alt="${p.title}">
             <span class="badge-status ${p.status === 'PUBLICADO' ? 'active' : 'warn'}" style="position:absolute; top:8px; left:8px;">${p.status}</span>
             <span class="badge-market-type ${p.isDescarte ? 'descartes' : 'convencional'}" style="position:absolute; bottom:8px; left:8px;">
               ${p.isDescarte ? '♻️ Aprovechamiento' : '🍎 Convencional'}
@@ -5729,7 +5729,7 @@ const cartManager = {
 
       return `
         <div class="cart-item-card-row">
-          <img src="${photoSrc}" alt="${title}" class="cart-item-card-img">
+          <img loading="lazy" src="${photoSrc}" alt="${title}" class="cart-item-card-img">
           
           <div class="cart-item-card-info">
             <strong class="cart-item-title">${title}</strong>
@@ -6394,7 +6394,8 @@ const firebaseTelemetryService = {
     const mappedCows = entries.map(([key, val], idx) => {
       const collarLabel = key.replace(/_/g, ' ');
       const rawTemp = val.temperatura;
-      const rawIr = val.infrarrojo !== undefined ? val.infrarrojo : 0;
+      // El gateway ESP32 publica el campo "ir"; se mantiene "infrarrojo" por compatibilidad
+      const rawIr = val.ir !== undefined ? val.ir : (val.infrarrojo !== undefined ? val.infrarrojo : 0);
       const rawRed = val.rojo !== undefined ? val.rojo : 0;
       const rawLat = parseFloat(val.latitud) || 0;
       const rawLng = parseFloat(val.longitud) || 0;
@@ -6442,8 +6443,29 @@ const firebaseTelemetryService = {
       };
     });
 
-    // Actualizar state con los datos reales de Firebase
-    state.cowsList = mappedCows;
+    // Actualizar state con los datos reales de Firebase.
+    // Los bovinos con perfil importado (cow.perfil) se conservan y reciben la telemetría
+    // del collar cuyo collarId coincide; los collares sin perfil se agregan como antes.
+    const profiled = (state.cowsList || []).filter(c => c && c.perfil);
+    if (!profiled.length) {
+      state.cowsList = mappedCows;
+    } else {
+      const byCollar = new Map(mappedCows.map(m => [String(m.collarId).toLowerCase(), m]));
+      const merged = profiled.map(c => {
+        const key = c.collarId ? String(c.collarId).toLowerCase() : null;
+        const t = key ? byCollar.get(key) : null;
+        if (!t) return c;
+        byCollar.delete(key);
+        return {
+          ...c,
+          temp: t.temp, rawTemp: t.rawTemp, ir: t.ir, red: t.red,
+          status: t.status, isCalibrating: t.isCalibrating, lastSync: t.lastSync,
+          telemetriaEnVivo: true,
+          ...(t.hasGpsFix ? { lat: t.lat, lng: t.lng, zone: t.zone, hasGpsFix: true } : {})
+        };
+      });
+      state.cowsList = merged.concat(Array.from(byCollar.values()));
+    }
 
     // Refrescar vistas en tiempo real
     if (typeof iotHardwareController !== 'undefined') {
@@ -6511,7 +6533,9 @@ const iotHardwareController = {
       showToast('📡 Simulación IoT en vivo iniciada (telemetría dinámica activa)', 'success');
       this.simulationInterval = setInterval(() => {
         state.cowsList.forEach(c => {
-          c.temp = +(c.temp + (Math.random() - 0.48) * 0.15).toFixed(1);
+          const base = parseFloat(c.temp);
+          if (isNaN(base)) return; // collar calibrando o sin lectura: no simular sobre texto
+          c.temp = +(base + (Math.random() - 0.48) * 0.15).toFixed(1);
           if (c.temp > 40.0) c.temp = 39.8;
           if (c.temp < 38.0) c.temp = 38.2;
           c.hr = Math.floor(68 + Math.random() * 12);
@@ -6683,6 +6707,14 @@ const cowsController = {
     const mapEl = document.getElementById('ganadero-live-satellite-map');
     if (!mapEl || this.mapInstance) return;
 
+    // Sin conexión y sin Leaflet en caché: mostrar tabla y estadísticas sin el mapa
+    if (typeof L === 'undefined') {
+      mapEl.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#CEBDA3;font-weight:700;">🛰️ Mapa satelital no disponible sin conexión.<br>La tabla del hato sigue funcionando.</div>';
+      this.renderTable();
+      this.updateStats();
+      return;
+    }
+
     this.mapInstance = L.map('ganadero-live-satellite-map').setView(this.farmCenter, 16);
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19,
@@ -6751,7 +6783,7 @@ const cowsController = {
       <div style="padding:16px 18px; display:flex; flex-direction:column; gap:14px;">
         <div style="display:flex; gap:14px; align-items:center;">
           <div style="width:72px; height:72px; border-radius:14px; overflow:hidden; border:1.5px solid var(--dorado); flex-shrink:0; box-shadow:0 4px 14px rgba(0,0,0,0.4);">
-            <img src="${cow.photo || 'https://lh3.googleusercontent.com/d/1uoiHi-7MryxDHRVaw_689VlzUHxTFKaA'}" alt="${cow.name}" style="width:100%; height:100%; object-fit:cover;">
+            <img loading="lazy" src="${cow.photo || 'https://lh3.googleusercontent.com/d/1uoiHi-7MryxDHRVaw_689VlzUHxTFKaA'}" alt="${cow.name}" style="width:100%; height:100%; object-fit:cover;">
           </div>
           <div style="flex:1; min-width:0;">
             <div style="color:var(--dorado); font-size:0.82rem; font-weight:800;"><i class="fa-solid fa-microchip"></i> Collar: <code>${cow.collarId}</code></div>
@@ -8209,9 +8241,9 @@ const profileController = {
     const sidebarAvatar = document.getElementById('sidebarUserAvatar');
 
     if (user && user.avatar) {
-      if (avatarBadge) avatarBadge.innerHTML = `<img src="${user.avatar}" alt="Avatar">`;
-      if (headerAvatar) headerAvatar.innerHTML = `<img src="${user.avatar}" alt="Avatar" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
-      if (sidebarAvatar) sidebarAvatar.innerHTML = `<img src="${user.avatar}" alt="Avatar" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+      if (avatarBadge) avatarBadge.innerHTML = `<img loading="lazy" src="${user.avatar}" alt="Avatar">`;
+      if (headerAvatar) headerAvatar.innerHTML = `<img loading="lazy" src="${user.avatar}" alt="Avatar" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+      if (sidebarAvatar) sidebarAvatar.innerHTML = `<img loading="lazy" src="${user.avatar}" alt="Avatar" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
     } else if (user) {
       const initials = (user.name || 'SY').split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
       if (avatarBadge) avatarBadge.textContent = initials;
@@ -9818,7 +9850,7 @@ const cartasController = {
     const printRoot = document.getElementById('cartaPrintRoot');
     if (printRoot) {
       const imgData = canvas.toDataURL('image/png');
-      printRoot.innerHTML = `<img src="${imgData}" style="width:100%; height:100%; object-fit:contain;">`;
+      printRoot.innerHTML = `<img loading="lazy" src="${imgData}" style="width:100%; height:100%; object-fit:contain;">`;
     }
     window.print();
   },

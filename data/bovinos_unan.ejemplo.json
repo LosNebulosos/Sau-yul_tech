@@ -1,0 +1,90 @@
+{
+  "formato": "sauyultech-bovinos",
+  "version": 1,
+  "nota": "EJEMPLO DE FORMATO CON DATOS FICTICIOS. No son animales reales. Reemplazar por data/bovinos_unan.json con los 15 perfiles definitivos.",
+  "generado_por": "Claude (plantilla de prueba)",
+  "fecha_generacion": "2026-12-01",
+  "finca": {
+    "nombre": "Finca Demo UNAN",
+    "ubicacion": "Pendiente de confirmar",
+    "lat": 12.855,
+    "lng": -85.98
+  },
+  "bovinos": [
+    {
+      "id": "SYT-BOV-001",
+      "nombre": "EJEMPLO Luna",
+      "arete": "UNAN-0001",
+      "rfid": "982000000000001",
+      "collarId": "Collar_01",
+      "raza": "Brahman",
+      "sexo": "H",
+      "proposito": "doble",
+      "fechaNacimiento": "2021-03-15",
+      "pesoKg": 420,
+      "color": "Blanco",
+      "zona": "Potrero 1",
+      "signosVitalesBase": { "temperaturaC": 38.6, "frecuenciaCardiaca": 64 },
+      "sanidad": {
+        "condicionCorporal": 3,
+        "vacunas": [
+          { "nombre": "Ántrax", "fecha": "2026-06-10", "proximaDosis": "2026-12-05" }
+        ],
+        "desparasitaciones": [
+          { "producto": "Ivermectina 1%", "fecha": "2026-08-01", "proximaDosis": "2026-11-20" }
+        ],
+        "tratamientos": [],
+        "observaciones": "Ficticio."
+      },
+      "reproduccion": {
+        "estado": "gestante",
+        "fechaUltimoServicio": "2026-03-10",
+        "tipoServicio": "IA",
+        "toroOSemen": "Ficticio",
+        "fechaUltimoParto": "2025-02-01",
+        "numeroPartos": 2,
+        "diagnosticoGestacion": { "fecha": "2026-04-20", "resultado": "positivo" }
+      }
+    },
+    {
+      "id": "SYT-BOV-002",
+      "nombre": "EJEMPLO Canela",
+      "arete": "UNAN-0002",
+      "rfid": "982000000000002",
+      "raza": "Pardo Suizo",
+      "sexo": "H",
+      "proposito": "leche",
+      "fechaNacimiento": "2020-07-02",
+      "pesoKg": 480,
+      "zona": "Potrero 2",
+      "signosVitalesBase": { "temperaturaC": 39.9, "frecuenciaCardiaca": 80 },
+      "sanidad": {
+        "condicionCorporal": 2,
+        "tratamientos": [
+          { "diagnostico": "Mastitis clínica (ficticio)", "medicamento": "Antibiótico intramamario", "fechaInicio": "2026-11-28", "fechaFin": "2026-12-02", "retiroHasta": "2026-12-06" }
+        ]
+      },
+      "reproduccion": {
+        "estado": "servida",
+        "fechaUltimoServicio": "2026-10-01",
+        "tipoServicio": "monta",
+        "fechaUltimoParto": "2026-05-15",
+        "numeroPartos": 3
+      }
+    },
+    {
+      "id": "SYT-BOV-003",
+      "nombre": "EJEMPLO Toro Sultán",
+      "arete": "UNAN-0003",
+      "raza": "Brahman",
+      "sexo": "M",
+      "proposito": "reproductor",
+      "fechaNacimiento": "2019-01-20",
+      "pesoKg": 780,
+      "zona": "Potrero 3",
+      "signosVitalesBase": { "temperaturaC": 38.4 },
+      "sanidad": { "condicionCorporal": 4 },
+      "reproduccion": { "estado": "no_aplica" }
+    }
+  ]
+}

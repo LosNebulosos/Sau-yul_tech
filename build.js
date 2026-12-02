@@ -24,11 +24,15 @@ const essentialFiles = [
   'manifest.json',
   'sw.js',
     '_redirects',
-  '_headers'
+  '_headers',
+  'logo.png',
+  'bovinos-core.js',
+  'demo-unan.js',
+  'demo-unan.css'
 ];
 
 // Directorios de recursos
-const resourceDirs = ['img', 'Cartas Sau Youl-Tech'];
+const resourceDirs = ['img', 'icons', 'Cartas Sau Youl-Tech', 'data'];
 
 // 1. Asegurar directorios destino
 targetDirs.forEach(dir => {

@@ -3,22 +3,29 @@
  * Versión 4: Caché optimizado y resolución directa de imágenes Google Drive
  */
 
-const CACHE_NAME = 'sauyultech-pwa-v2026-v35-squarish-cards';
+const CACHE_NAME = 'sauyultech-pwa-v2026-v36-demo-unan';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/styles.css',
   '/script.js',
   '/manifest.json',
-  '/logo.png'
+  '/logo.png',
+  '/demo-unan.css',
+  '/demo-unan.js',
+  '/bovinos-core.js',
+  '/data/bovinos_unan.ejemplo.json'
 ];
+// Archivo opcional: se precarga solo si ya existe en el servidor
+const OPTIONAL_ASSETS = ['/data/bovinos_unan.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(STATIC_ASSETS).catch(err => {
-        console.warn('[PWA] Precarga parcial completada:', err);
-      });
+      // Precarga individual: un archivo faltante no cancela el resto
+      return Promise.all(STATIC_ASSETS.concat(OPTIONAL_ASSETS).map(u =>
+        cache.add(u).catch(err => console.warn('[PWA] No se pudo precargar', u, err && err.message))
+      ));
     })
   );
   self.skipWaiting();
@@ -70,7 +77,12 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
         }
         return networkResponse;
-      }).catch(() => caches.match(event.request))
+      }).catch(() =>
+        // Sin red: buscar en caché ignorando ?v=… y, para navegaciones, servir index.html
+        caches.match(event.request, { ignoreSearch: true }).then(r =>
+          r || (event.request.mode === 'navigate' ? caches.match('/index.html') : undefined)
+        )
+      )
     );
     return;
   }
