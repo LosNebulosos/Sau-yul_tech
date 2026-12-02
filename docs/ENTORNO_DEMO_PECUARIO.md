@@ -161,6 +161,7 @@ Supabase: cuentas e inicio de sesión (la telemetría sintética se queda en el 
 | Primer arranque total | 1,56 s |
 | Reapertura (lectura de IndexedDB + análisis) | 541–650 ms (lectura: 52–163 ms) |
 | Motor continuo: 2 intervalos pendientes (30 lecturas) | 6 ms |
+| Motor continuo en vivo: lectura de las 00:30 del 02/12 (15 lecturas) | 13 ms; generada a las 00:30, ni antes ni duplicada |
 | Render por pestaña (4 filtros × 8 pestañas) | 1–21 ms |
 | Render de la ficha individual (15 bovinos × 4 filtros) | ≤ 10 ms |
 | Espacio en IndexedDB | 4,0 MB |
