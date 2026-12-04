@@ -263,6 +263,49 @@
     },
 
     // ---------------------------------------------------------------- UI: ficha
+    // La ficha pública se alimenta exclusivamente del generador de demostración.
+    // Nunca mezcla registros de una sesión anterior ni telemetría de una finca.
+    abrirFichaPublica(codigo) {
+      const datosDemo = window.SauDatosDemo;
+      const p = datosDemo && B.buscar(datosDemo.crearPerfiles(), codigo);
+      let ov = document.getElementById('demoUnanFicha');
+      if (!ov) {
+        ov = document.createElement('div');
+        ov.id = 'demoUnanFicha';
+        ov.className = 'demo-unan-ficha-overlay';
+        ov.addEventListener('click', e => { if (e.target === ov) this.cerrarFicha(); });
+        document.body.appendChild(ov);
+      }
+      if (!ov.classList.contains('open')) this.focoAnterior = document.activeElement;
+      ov.dataset.fichaPublica = 'true';
+      const titulo = p ? 'Ficha de ' + p.nombre : 'Ficha no disponible';
+      ov.innerHTML = `
+        <div class="demo-unan-ficha" role="dialog" aria-modal="true" aria-label="${esc(titulo)}">
+          <div class="demo-unan-ficha-head">
+            <h3>${esc(titulo)}</h3>
+            <button type="button" aria-label="Cerrar ficha" autofocus>×</button>
+          </div>
+          ${p ? `<p>Entorno de demostración · Datos de ejemplo, no de animales reales.</p>
+            <div class="demo-unan-grid">
+              <div><small>Identificación</small><strong>${esc(p.id)}</strong></div>
+              <div><small>Raza</small><strong>${esc(p.raza)}</strong></div>
+              <div><small>Peso de ejemplo</small><strong>${esc(p.pesoKg)} kg</strong></div>
+              <div><small>Potrero</small><strong>${esc(p.zona || 'Sin asignar')}</strong></div>
+            </div>` : '<p>Este enlace no corresponde a una ficha pública de la demo. Para ver tu hato, iniciá sesión y buscá el animal por su ID.</p>'}
+          <div class="demo-unan-ficha-foot"><button type="button" class="secondary-btn">Cerrar</button></div>
+        </div>`;
+      const botones = [...ov.querySelectorAll('button')];
+      botones.forEach(b => b.addEventListener('click', () => this.cerrarFicha()));
+      ov.onkeydown = e => {
+        if (e.key !== 'Tab') return;
+        const primero = botones[0], ultimo = botones[botones.length - 1];
+        if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+        if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+      };
+      ov.classList.add('open');
+      botones[0].focus();
+    },
+
     abrirFicha(id) {
       const p = this.perfiles().find(x => x.id === id);
       let ov = document.getElementById('demoUnanFicha');
@@ -273,6 +316,8 @@
         ov.addEventListener('click', e => { if (e.target === ov) this.cerrarFicha(); });
         document.body.appendChild(ov);
       }
+      delete ov.dataset.fichaPublica;
+      ov.onkeydown = null;
       if (!p) {
         ov.innerHTML = `<div class="demo-unan-ficha"><div class="demo-unan-ficha-head"><h3>Perfil no encontrado</h3>
           <button type="button" onclick="demoUnan.cerrarFicha()" aria-label="Cerrar">✕</button></div>
@@ -333,7 +378,17 @@
     },
     cerrarFicha() {
       const ov = document.getElementById('demoUnanFicha');
-      if (ov) ov.classList.remove('open');
+      if (!ov || !ov.classList.contains('open')) return;
+      ov.classList.remove('open');
+      if (ov.dataset.fichaPublica === 'true') {
+        if (location.hash.startsWith('#bovino/')) {
+          history.replaceState(history.state, '', '#' + (state.activeView || 'public-iot'));
+        }
+        if (this.focoAnterior && this.focoAnterior.isConnected && this.focoAnterior !== document.body) {
+          this.focoAnterior.focus();
+        }
+        this.focoAnterior = null;
+      }
     },
 
     // ---------------------------------------------------------------- ocultar Eco-Mercado
@@ -379,7 +434,14 @@
     appRouter.navigate = function (viewId) {
       viewId = String(viewId || '');
       if (viewId.startsWith('bovino/')) {
-        const codigo = decodeURIComponent(viewId.slice(7));
+        let codigo = '';
+        try { codigo = decodeURIComponent(viewId.slice(7)); } catch (_) { /* URL mal formada */ }
+        if (!state.currentSession) {
+          if (!state.activeView) navegarOriginal('public-iot');
+          history.replaceState(history.state, '', '#' + viewId);
+          demo.abrirFichaPublica(codigo);
+          return;
+        }
         if (!state.activeView || state.activeView === 'public-home') {
           navegarOriginal(state.currentSession ? 'app-ganadero' : 'public-iot');
         }
