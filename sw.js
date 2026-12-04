@@ -3,7 +3,7 @@
  * Versión 4: Caché optimizado y resolución directa de imágenes Google Drive
  */
 
-const CACHE_NAME = 'sauyultech-pwa-v2026-v42-tema';
+const CACHE_NAME = 'sauyultech-pwa-v2026-v43-pecuario';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -52,7 +52,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(keys => {
       return Promise.all(
         keys.map(key => {
-          if (key !== CACHE_NAME) {
+          if (key.startsWith('sauyultech-pwa-') && key !== CACHE_NAME) {
             console.log('[PWA] Eliminando caché antigua:', key);
             return caches.delete(key);
           }
@@ -96,8 +96,10 @@ self.addEventListener('fetch', event => {
         return networkResponse;
       }).catch(() =>
         // Sin red: buscar en caché ignorando ?v=… y, para navegaciones, servir index.html
-        caches.match(event.request, { ignoreSearch: true }).then(r =>
-          r || (event.request.mode === 'navigate' ? caches.match('/index.html') : undefined)
+        caches.open(CACHE_NAME).then(cache => cache.match(event.request, { ignoreSearch: true })).then(r =>
+          r || (event.request.mode === 'navigate'
+            ? caches.open(CACHE_NAME).then(cache => cache.match('/index.html')).then(page => page || Response.error())
+            : Response.error())
         )
       )
     );
