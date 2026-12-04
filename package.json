@@ -8,7 +8,7 @@
     "build": "node build.js",
     "start": "node backend/server.js",
     "dev": "node backend/server.js",
-    "deploy:hosting": "node build.js && firebase deploy --only hosting --project ecomercado-clientes"
+    "deploy:hosting": "node build.js && firebase deploy --only hosting --project sauyultech"
   },
   "engines": {
     "node": ">=18.0.0"
