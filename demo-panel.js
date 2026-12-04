@@ -99,7 +99,7 @@
       const det = document.getElementById('ganaderoFarmDetails');
       if (det) det.innerHTML = `Jinotega, Nicaragua · Coordenadas: <strong>${D.GEO.origen.lat.toFixed(4)}° N, ${Math.abs(D.GEO.origen.lng).toFixed(4)}° O</strong>`;
       // Si la ficha QR se abrió antes de terminar el arranque, mostrarla con la lectura sintética
-      const abierta = document.querySelector('#demoUnanFicha.open code');
+      const abierta = document.querySelector('#demoUnanFicha.open:not([data-ficha-publica]) code');
       if (abierta && window.demoUnan) demoUnan.abrirFicha(abierta.textContent.trim());
     },
 
